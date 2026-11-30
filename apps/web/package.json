@@ -7,8 +7,8 @@
   },
   "scripts": {
     "dev": "react-router dev",
-    "build": "react-router build",
-    "start": "node --experimental-strip-types server/app.ts",
+    "build": "echo \"[probe] NODE_ENV at build: ${NODE_ENV:-(unset)}\" && react-router build",
+    "start": "echo \"[probe] NODE_ENV at start: ${NODE_ENV:-(unset)}\" && node --experimental-strip-types server/app.ts",
     "typecheck": "react-router typegen && tsc"
   },
   "dependencies": {
