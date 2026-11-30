@@ -42,12 +42,21 @@ if (DEVELOPMENT) {
   const { handleRequest } = await import("./dist/server/index.js");
 
   const gzip = compression();
-  // Everything under dist/client is Vite-content-hashed (no public/ dir in
-  // this app), so a one-year immutable cache is always safe.
+  // Two kinds of file in dist/client. Vite's own output under /assets/ carries
+  // a content hash in its name — a changed file is a new URL — so a year,
+  // immutable, is always safe. What comes from public/ keeps its name (the
+  // login mail's logo, /img/logo-email.png): a day, then the ETag answers the
+  // revalidation, so a replaced file reaches everyone by the next day.
   const serveAssets = sirv(path.join(import.meta.dirname, "dist/client"), {
     etag: true,
-    maxAge: 31536000,
-    immutable: true,
+    setHeaders(res, pathname) {
+      res.setHeader(
+        "Cache-Control",
+        pathname.startsWith("/assets/")
+          ? "public, max-age=31536000, immutable"
+          : "public, max-age=86400",
+      );
+    },
   });
 
   server.on("request", (req, res) => {
