@@ -69,6 +69,7 @@ Two consequences, both accepted:
 
 > **Update 2026-11-29: both lifted, one kept by choice.** The custom server now
 > serves development too (see [01-chat.md](./01-chat.md)), so `server/app.ts`
+> (now `app/handler.server.ts`)
 > is part of the Vite SSR build. One `context.ts` again: the report names the
 > logged-in user (`Angemeldet: Name (#id)` or `Nicht angemeldet`). And the hook
 > _could_ run in development now — it does not, on purpose: `withErrorReporting`

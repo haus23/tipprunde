@@ -14,10 +14,11 @@ This app reads and writes the DB with drizzle-orm. No drizzle-kit setup here.
 
 ## Architecture
 
-**Stack:** React Router 8 (Framework Mode) + React Aria Components + Tailwind CSS 4 + Drizzle ORM + Turso (libSQL/SQLite), served by a custom Node server on Railway — `server.js` owns the `http.Server` in development (Vite middleware mode, HMR) and production alike, `server/app.ts` is the request handling and is built with the app
+**Stack:** React Router 8 (Framework Mode) + React Aria Components + Tailwind CSS 4 + Drizzle ORM + Turso (libSQL/SQLite), served by a custom Node server on Railway — `server.js` owns the `http.Server` in development (Vite middleware mode, HMR) and production alike, `app/handler.server.ts` is the request handling (it starts nothing) and is built with the app
 
 **App directory layout (`app/`):**
 
+- `handler.server.ts` — The app's request handler, run by `../server.js`: React Router's handler plus `trustProxy` and the production error hook. Not a page, not a route; later also the chat's WebSocket `upgrade`
 - `root.tsx` — Document only (html/head, color scheme attribute, last-resort error boundary) + session middleware. No visible chrome.
 - `routes.ts` — Programmatic route config (RouteConfig). The folder mirrors the URL tree: `routes/public/*` serves the root, `routes/manager/*` serves `/manager`, and `routes/_resources/*` holds the endpoint routes (no UI, targeted by forms and fetchers)
 - An `_` prefix marks a file that is **not a page of its own** — `_layout.tsx`, `_not-found.tsx`, and co-located private components like `spiele/_match-switch.tsx`. Anything without it is a URL you can visit
@@ -104,7 +105,7 @@ mail and code settings, not just the DB:
 `RESEND_API_KEY`, `FROM_EMAIL`, `TOTP_EXPIRES_IN`, `TOTP_MAX_ATTEMPTS`,
 `SESSION_DURATION_DEFAULT`, `SESSION_DURATION_REMEMBER`
 
-`ALERT_EMAIL` is production-only — `server/app.ts` injects the error hook only
+`ALERT_EMAIL` is production-only — `app/handler.server.ts` injects the error hook only
 when `NODE_ENV` is `production`, so errors in development go to the console even
 with the variable in `.env`.
 

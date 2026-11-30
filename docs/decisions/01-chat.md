@@ -215,7 +215,8 @@ plain long-lived WebSocket without Durable Objects. That shapes the phases:
 > `vite.config.ts` — a top-level `build.rollupOptions.input`, as the
 > custom-server templates still have it, is silently overridden and the build
 > ships without the server. `apps/web/server.js` owns the `http.Server` in
-> both modes (Vite's HMR socket shares it), `server/app.ts` exports the
+> both modes (Vite's HMR socket shares it), `server/app.ts` (renamed to
+> `app/handler.server.ts` the same day — it starts no server) exports the
 > request listener, `pnpm dev` runs `NODE_ENV=development node --env-file=.env
 > --conditions development server.js`, `pnpm start` sets `NODE_ENV=production`
 > itself rather than trusting the host to. The error report now names the user

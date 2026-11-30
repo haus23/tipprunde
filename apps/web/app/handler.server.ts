@@ -6,7 +6,8 @@ import { createRequestHandler, RouterContextProvider, type ServerBuild } from "r
 import { userContext } from "#/lib/context.ts";
 import { reportServerError } from "#/lib/error-report.server.ts";
 
-// The app's request handling, as a plain Node listener. Built by Vite as part
+// The app's request handling, as a plain Node listener — not a server: it
+// starts nothing and listens nowhere, `../server.js` does that. Built by Vite as part
 // of the SSR build (an input in vite.config.ts), so it shares one module graph
 // with the app — one `context.ts`, so `userContext` read here is the same one
 // the root middleware sets. The HTTP server around it lives in `../server.js`,
