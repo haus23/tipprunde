@@ -67,6 +67,16 @@ Two consequences, both accepted:
   `server/app.ts`, that file joins the Vite SSR build and there is only one
   `context.ts` again — see [01-chat.md](./01-chat.md).
 
+> **Update 2026-11-29: both lifted, one kept by choice.** The custom server now
+> serves development too (see [01-chat.md](./01-chat.md)), so `server/app.ts`
+> is part of the Vite SSR build. One `context.ts` again: the report names the
+> logged-in user (`Angemeldet: Name (#id)` or `Nicht angemeldet`). And the hook
+> _could_ run in development now — it does not, on purpose: `withErrorReporting`
+> only injects it when `NODE_ENV` is `production`, because nobody wants an
+> alert mail for every typo in a loader and `apps/web/.env` may well carry an
+> `ALERT_EMAIL`. The paragraph below about Node loading the file directly no
+> longer applies.
+
 `error-report.server.ts` is therefore loaded by Node directly, with type
 stripping: no JSX, no `import.meta.env`, and relative imports need their file
 extension, which the rest of `lib/` gets away without only because Vite

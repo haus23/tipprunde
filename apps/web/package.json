@@ -6,9 +6,9 @@
     "#/*": "./app/*"
   },
   "scripts": {
-    "dev": "react-router dev",
+    "dev": "NODE_ENV=development node --env-file=.env --conditions development server.js",
     "build": "react-router build",
-    "start": "node --experimental-strip-types server/app.ts",
+    "start": "NODE_ENV=production node server.js",
     "typecheck": "react-router typegen && tsc"
   },
   "dependencies": {

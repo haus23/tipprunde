@@ -91,6 +91,35 @@ kept as it was.
 >
 > Unchanged either way: **Railway app sleeping must stay off.**
 
+> **Update 2026-11-29: the chat database, and who wrote what.**
+>
+> - **The chat database is a Reylo pilot, not Drizzle.** It is new, small
+>   (one table to start), and deliberately apart from the domain database —
+>   the place to try a SQL-first approach, and to learn from it, without
+>   touching anything that exists. [Reylo](https://reylo.dev/): queries in
+>   `.sql` files, parameter and row types inferred from a live dev database,
+>   the schema as `schema.sql`, migrations as plain SQL (`reylo migrate`);
+>   SQLite and libSQL are supported. **Codegen mode** (`reylo generate
+>   typescript`, one committed `.ts` file, regenerated when a query or the
+>   schema changes) — no TypeScript 7.1 beta, no content mapper, no live
+>   database at type-check time, and editors that do not hand `.sql` files
+>   to the TS server (Zed) keep working. A schema that settles after the
+>   build phase suits codegen for good. The domain database stays on Drizzle;
+>   whether it ever follows is a question for after the pilot. Not checked
+>   yet: licence and maintainer (Reylo was at v0.9, its first releases a week
+>   old) — look at the `reylosql` repository before adopting.
+> - **A message stores the `userId` only**, a plain value — the "no
+>   cross-DB foreign key" below, made concrete. Everything shown about a
+>   sender comes from the domain database: the server loads `id → { name,
+>   slug }` (the `users` table is a few dozen rows — load them all), joins it
+>   onto messages server-side, keeps it in memory for the WebSocket
+>   broadcasts (the name goes along with each new message), and reloads it
+>   when a name changes (manager, `/konto`). Only what the chat shows: no
+>   e-mails, sessions or other users' roles in chat payloads. **Names are not
+>   copied into messages:** players are never deleted, only inactive, and
+>   renames happen (a suffix added when a second "Kay" joins) — the history
+>   should show today's name. Your own user comes from the session.
+
 Chat lands in the single RR8 app (`apps/web`) — the merge that made it single
 is done ([04-app-merge.md](./04-app-merge.md)). The shell/layout side (docked rail vs.
 drawer, keep-mounted constraint) is specced in
@@ -180,6 +209,18 @@ plain long-lived WebSocket without Durable Objects. That shapes the phases:
   to Railway — only revisit if that changes.
 
 ### Consequence (noted 2026-09-08): the dev server has to move too
+
+> **Done 2026-11-29**, as planned below with one correction: React Router 8
+> takes the SSR input from `environments.ssr.build.rollupOptions.input` in
+> `vite.config.ts` — a top-level `build.rollupOptions.input`, as the
+> custom-server templates still have it, is silently overridden and the build
+> ships without the server. `apps/web/server.js` owns the `http.Server` in
+> both modes (Vite's HMR socket shares it), `server/app.ts` exports the
+> request listener, `pnpm dev` runs `NODE_ENV=development node --env-file=.env
+> --conditions development server.js`, `pnpm start` sets `NODE_ENV=production`
+> itself rather than trusting the host to. The error report now names the user
+> (see [07-observability.md](./07-observability.md)); alert mails stay
+> production-only by choice.
 
 WebSockets need the raw `http.Server` to handle `upgrade`. In production
 `server/app.ts` already owns it. **In development nothing does** — `pnpm dev`

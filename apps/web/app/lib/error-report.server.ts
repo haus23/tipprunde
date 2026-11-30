@@ -1,15 +1,13 @@
 import { isRouteErrorResponse } from "react-router";
 
+import type { User } from "./context.ts";
 import { opsMail, sendMail } from "./mail.server.ts";
 
 /**
  * Mails unhandled server errors to whoever runs the site.
  *
- * Imported from `server/app.ts`, which Node runs directly with type stripping
- * — so this file and everything it reaches must stay free of JSX, `import.meta.env`
- * and anything else only Vite understands. Relative imports need their file
- * extension here for the same reason — Node's resolver does not guess it, and
- * the rest of `lib/` gets away without one only because Vite resolves it.
+ * Called from `server/app.ts`, which Vite builds together with the app — so,
+ * unlike before, it shares the app's module graph and can name the user.
  *
  * Until now nobody found out about a server error unless a user mentioned it.
  * The error page says "Bitte versuche es später noch einmal", which asks for
@@ -58,7 +56,7 @@ function shouldSend(key: string): boolean {
   return true;
 }
 
-export function reportServerError(error: unknown, request: Request): void {
+export function reportServerError(error: unknown, request: Request, user: User | null): void {
   // A visitor navigating away mid-request aborts it. Nothing is wrong.
   if (request.signal.aborted) return;
 
@@ -92,6 +90,9 @@ export function reportServerError(error: unknown, request: Request): void {
     message,
     "",
     `${request.method} ${url.pathname}${url.search}`,
+    // Who hit it, if anyone was logged in — the name and id only, which the
+    // site's operator can see in the manager anyway.
+    user ? `Angemeldet: ${user.name} (#${user.id})` : "Nicht angemeldet",
     new Date().toLocaleString("de-DE", { timeZone: "Europe/Berlin" }),
     "",
     stack,

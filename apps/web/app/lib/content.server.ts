@@ -10,7 +10,7 @@ import { parse as parseYaml } from "yaml";
 // Resolved via `process.cwd()`, not `import.meta.dirname`: this file gets
 // bundled into `dist/server` for production, where its own location no
 // longer matches the source tree, but `pnpm dev`/`pnpm start` always run
-// with the package root (`apps/web`) as cwd — see `server/app.ts` for the
+// with the package root (`apps/web`) as cwd — see `server.js` for the
 // opposite tradeoff, where the *unbundled* entry file can trust its own
 // location instead.
 const CONTENT_DIR = path.join(process.cwd(), "content");

@@ -14,7 +14,7 @@ This app reads and writes the DB with drizzle-orm. No drizzle-kit setup here.
 
 ## Architecture
 
-**Stack:** React Router 8 (Framework Mode) + React Aria Components + Tailwind CSS 4 + Drizzle ORM + Turso (libSQL/SQLite), served by a custom Node server (`server/app.ts`) on Railway
+**Stack:** React Router 8 (Framework Mode) + React Aria Components + Tailwind CSS 4 + Drizzle ORM + Turso (libSQL/SQLite), served by a custom Node server on Railway — `server.js` owns the `http.Server` in development (Vite middleware mode, HMR) and production alike, `server/app.ts` is the request handling and is built with the app
 
 **App directory layout (`app/`):**
 
@@ -104,8 +104,9 @@ mail and code settings, not just the DB:
 `RESEND_API_KEY`, `FROM_EMAIL`, `TOTP_EXPIRES_IN`, `TOTP_MAX_ATTEMPTS`,
 `SESSION_DURATION_DEFAULT`, `SESSION_DURATION_REMEMBER`
 
-`ALERT_EMAIL` is production-only — it is read by `server/app.ts`, which
-`react-router dev` never runs. Errors in development go to the console.
+`ALERT_EMAIL` is production-only — `server/app.ts` injects the error hook only
+when `NODE_ENV` is `production`, so errors in development go to the console even
+with the variable in `.env`.
 
 `CHAT` is the chat's feature flag while it is being built (unset = off,
 `admins`, `on`) — see `lib/chat.server.ts`. Set `CHAT=admins` locally to see it.
