@@ -9,7 +9,7 @@ export default defineConfig({
   // dist/server/index.js. See server.js. React Router 8 takes the input from
   // the ssr environment; a top-level `build.rollupOptions.input`, as older
   // custom-server templates have it, is silently overridden.
-  environments: { ssr: { build: { rollupOptions: { input: "./server/app.ts" } } } },
+  environments: { ssr: { build: { rollupOptions: { input: "./app/handler.server.ts" } } } },
   plugins: [
     reactRouter(),
     tailwindcss(),

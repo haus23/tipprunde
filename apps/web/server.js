@@ -1,5 +1,5 @@
 // The HTTP server, for development and production alike — a thin shell around
-// `server/app.ts`, which holds the app's request handling. Plain JavaScript and
+// `app/handler.server.ts`, which holds the app's request handling. Plain JavaScript and
 // outside the build on purpose: it is what loads the build, in development
 // through Vite (middleware mode, the app reloaded on every change), in
 // production from `dist/`. Owning the `http.Server` here is what will let the
@@ -26,7 +26,7 @@ if (DEVELOPMENT) {
   server.on("request", (req, res) => {
     devServer.middlewares(req, res, async () => {
       try {
-        const { handleRequest } = await devServer.ssrLoadModule("./server/app.ts");
+        const { handleRequest } = await devServer.ssrLoadModule("./app/handler.server.ts");
         handleRequest(req, res);
       } catch (error) {
         if (error instanceof Error) devServer.ssrFixStacktrace(error);

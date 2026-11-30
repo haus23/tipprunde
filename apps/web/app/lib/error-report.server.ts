@@ -6,7 +6,7 @@ import { opsMail, sendMail } from "./mail.server.ts";
 /**
  * Mails unhandled server errors to whoever runs the site.
  *
- * Called from `server/app.ts`, which Vite builds together with the app — so,
+ * Called from `app/handler.server.ts`, which Vite builds together with the app — so,
  * unlike before, it shares the app's module graph and can name the user.
  *
  * Until now nobody found out about a server error unless a user mentioned it.

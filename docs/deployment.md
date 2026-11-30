@@ -2,7 +2,7 @@
 
 The app runs as a **single Node service on Railway** (`tipprunde`), serving the
 custom server: `apps/web/server.js` owns the HTTP server (gzip, static assets,
-then the app), `apps/web/server/app.ts` is the app's request handling, built
+then the app), `apps/web/app/handler.server.ts` is the app's request handling, built
 into `dist/server` with the rest. The same `server.js` serves development
 through Vite's middleware mode. The Cloudflare Workers deployment it
 used to have is gone — `@cloudflare/vite-plugin` and `wrangler.jsonc` were
