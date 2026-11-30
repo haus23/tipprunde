@@ -1,0 +1,66 @@
+// The HTTP server, for development and production alike — a thin shell around
+// `server/app.ts`, which holds the app's request handling. Plain JavaScript and
+// outside the build on purpose: it is what loads the build, in development
+// through Vite (middleware mode, the app reloaded on every change), in
+// production from `dist/`. Owning the `http.Server` here is what will let the
+// chat attach its WebSocket `upgrade` in both. See docs/decisions/01-chat.md.
+//
+// Deliberately no Express: Vite's middleware is Connect-style `(req, res,
+// next)`, the same shape as `compression` and `sirv`, chained by hand.
+import { createServer } from "node:http";
+import path from "node:path";
+
+const DEVELOPMENT = process.env.NODE_ENV === "development";
+// Railway injects PORT; locally development keeps Vite's familiar 5173.
+const PORT = Number(process.env.PORT) || (DEVELOPMENT ? 5173 : 3000);
+
+const server = createServer();
+
+if (DEVELOPMENT) {
+  const vite = await import("vite");
+  const devServer = await vite.createServer({
+    // Vite's HMR socket shares this server instead of opening its own port.
+    server: { middlewareMode: true, hmr: { server } },
+  });
+
+  server.on("request", (req, res) => {
+    devServer.middlewares(req, res, async () => {
+      try {
+        const { handleRequest } = await devServer.ssrLoadModule("./server/app.ts");
+        handleRequest(req, res);
+      } catch (error) {
+        if (error instanceof Error) devServer.ssrFixStacktrace(error);
+        console.error(error);
+        res.statusCode = 500;
+        res.end(error instanceof Error ? error.stack : String(error));
+      }
+    });
+  });
+} else {
+  const { default: compression } = await import("compression");
+  const { default: sirv } = await import("sirv");
+  const { handleRequest } = await import("./dist/server/index.js");
+
+  const gzip = compression();
+  // Everything under dist/client is Vite-content-hashed (no public/ dir in
+  // this app), so a one-year immutable cache is always safe.
+  const serveAssets = sirv(path.join(import.meta.dirname, "dist/client"), {
+    etag: true,
+    maxAge: 31536000,
+    immutable: true,
+  });
+
+  server.on("request", (req, res) => {
+    gzip(req, res, () => {
+      serveAssets(req, res, () => {
+        handleRequest(req, res);
+      });
+    });
+  });
+}
+
+server.listen(PORT, () => {
+  console.log(
+    `Server listening on http://localhost:${PORT} (${DEVELOPMENT ? "development" : "production"})`,
+  );
+});

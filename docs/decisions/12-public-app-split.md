@@ -176,7 +176,8 @@ the back office and the login.
 - **A local dev setup running both** — the custom server with the React
   Router part mounted through Vite's middleware mode, since
   `react-router dev` never runs `server/app.ts`. Already solved in practice
-  in another project of the same author.
+  in another project of the same author — and, since 2026-11-29, in this one:
+  `apps/web/server.js` (see [01-chat.md](./01-chat.md)).
 
 **In the repo** the public site would be its own package (e.g.
 `apps/public` or `packages/public-site`) that `server/app.ts` imports,

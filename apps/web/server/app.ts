@@ -1,64 +1,54 @@
-import { createServer } from "node:http";
-import type { IncomingMessage, ServerResponse } from "node:http";
-import path from "node:path";
+import type { RequestListener } from "node:http";
 
 import { createRequestListener } from "@remix-run/node-fetch-server";
-import compressionMiddleware from "compression";
-import { createRequestHandler, RouterContextProvider } from "react-router";
-import sirv from "sirv";
+import { createRequestHandler, RouterContextProvider, type ServerBuild } from "react-router";
 
+import { userContext } from "#/lib/context.ts";
 import { reportServerError } from "#/lib/error-report.server.ts";
 
-type NodeMiddleware = (req: IncomingMessage, res: ServerResponse, next: () => void) => void;
+// The app's request handling, as a plain Node listener. Built by Vite as part
+// of the SSR build (an input in vite.config.ts), so it shares one module graph
+// with the app — one `context.ts`, so `userContext` read here is the same one
+// the root middleware sets. The HTTP server around it lives in `../server.js`,
+// which runs it through Vite in development and from `dist/server` in
+// production. See docs/decisions/02-hosting-railway.md and 01-chat.md.
 
-// Railway target — replaces the Cloudflare Workers `workers/app.ts` entry.
-// Deliberately a small hand-rolled server, not `@react-router/serve`: chat v2
-// needs raw access to the HTTP server to attach SSE/WS, so this is built once
-// rather than swapped twice. See docs/decisions/02-hosting-railway.md.
-
-const PORT = Number(process.env.PORT) || 3000;
-
-// Resolved from this file's own location, not process.cwd() — correct
-// regardless of where the process is launched from.
-const dir = import.meta.dirname;
-const BUILD_PATH = path.join(dir, "../dist/server/index.js");
-const CLIENT_ASSETS_PATH = path.join(dir, "../dist/client");
-
-const build = await import(BUILD_PATH);
-
-// React Router reads its error hook off the build object — `build.entry.module
-// .handleError`, with a console.error fallback when it is absent — so putting
-// one there covers loaders, actions, resource routes and document rendering
-// alike. The documented route is to reveal `entry.server.tsx` and export it
-// from there, but that means owning 86 lines of streaming, bot detection and
-// timeout handling for the sake of this one hook. The build object is already
-// in our hands, one line above.
-//
-// The trade: this file is production-only (`react-router dev` runs its own
-// Vite server), which suits an alert mail — nobody wants one for every typo in
-// a loader — but does mean the path is exercised by `pnpm build && pnpm start`,
-// not by `pnpm dev`. And `context` cannot be read here: the app's contexts live
-// inside the bundle, so a copy created out here would never match.
-const buildWithErrorReporting = {
-  ...build,
-  entry: {
-    ...build.entry,
-    module: {
-      ...build.entry.module,
-      handleError: (error: unknown, { request }: { request: Request }) => {
-        reportServerError(error, request);
+/**
+ * React Router reads its error hook off the build object — `build.entry.module
+ * .handleError`, with a console.error fallback when it is absent — so putting
+ * one there covers loaders, actions, resource routes and document rendering
+ * alike. The documented route is to reveal `entry.server.tsx` and export it
+ * from there, but that means owning 86 lines of streaming, bot detection and
+ * timeout handling for the sake of this one hook.
+ *
+ * Production only: development keeps React Router's console output — nobody
+ * wants an alert mail for every typo in a loader, and `apps/web/.env` may well
+ * carry an `ALERT_EMAIL`.
+ */
+function withErrorReporting(build: ServerBuild): ServerBuild {
+  if (process.env.NODE_ENV !== "production") return build;
+  return {
+    ...build,
+    entry: {
+      ...build.entry,
+      module: {
+        ...build.entry.module,
+        handleError: (error, { request, context }) => {
+          reportServerError(error, request, context.get(userContext));
+        },
       },
     },
-  },
-};
+  };
+}
 
-// Everything under dist/client is Vite-content-hashed (no public/ dir in this
-// app), so a one-year immutable cache is always safe.
-const serveAssets = sirv(CLIENT_ASSETS_PATH, {
-  etag: true,
-  maxAge: 31536000,
-  immutable: true,
-});
+// The build is loaded per request rather than once: in development Vite hands
+// out a fresh one after every change, or HMR would never reach the server. In
+// production the import is cached after the first call, so this costs nothing.
+const requestHandler = createRequestHandler(
+  async () =>
+    withErrorReporting((await import("virtual:react-router/server-build")) as ServerBuild),
+  process.env.NODE_ENV,
+);
 
 // Built here rather than with `@react-router/node`'s wrapper, which is the
 // same three lines but passes no listener options — and `trustProxy` is the
@@ -68,25 +58,9 @@ const serveAssets = sirv(CLIENT_ASSETS_PATH, {
 // mismatch as a CSRF attempt and answers every action with 400. Railway
 // overwrites the `X-Forwarded-*` headers, so trusting them is sound; locally
 // nothing sends them and the behaviour is unchanged.
-const requestHandler = createRequestHandler(buildWithErrorReporting, process.env.NODE_ENV);
-
-const handleRequest = createRequestListener(
+export const handleRequest: RequestListener = createRequestListener(
   (request) => requestHandler(request, new RouterContextProvider()),
-  { trustProxy: true },
+  {
+    trustProxy: true,
+  },
 );
-
-// @types/compression assumes an Express req/res; the middleware itself only
-// touches plain Node http properties at runtime, so this is a types-only cast.
-const gzip = compressionMiddleware() as unknown as NodeMiddleware;
-
-const server = createServer((req, res) => {
-  gzip(req, res, () => {
-    serveAssets(req, res, () => {
-      handleRequest(req, res);
-    });
-  });
-});
-
-server.listen(PORT, () => {
-  console.log(`Server listening on port ${PORT}`);
-});

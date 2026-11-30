@@ -1,7 +1,10 @@
 # Deployment
 
 The app runs as a **single Node service on Railway** (`tipprunde`), serving the
-custom server in `apps/web/server/app.ts`. The Cloudflare Workers deployment it
+custom server: `apps/web/server.js` owns the HTTP server (gzip, static assets,
+then the app), `apps/web/server/app.ts` is the app's request handling, built
+into `dist/server` with the rest. The same `server.js` serves development
+through Vite's middleware mode. The Cloudflare Workers deployment it
 used to have is gone — `@cloudflare/vite-plugin` and `wrangler.jsonc` were
 removed with the Node build target, so `main` can no longer produce a Worker at
 all. Background and the steps that got here: [02-hosting-railway.md](./decisions/02-hosting-railway.md).
@@ -14,7 +17,15 @@ all. Background and the steps that got here: [02-hosting-railway.md](./decisions
 | Build Command  | `pnpm --filter web build` |                                                    |
 | Start Command  | `pnpm --filter web start` |                                                    |
 
-Railway injects its own `PORT`; `server/app.ts` uses whatever it is given, so a
+`pnpm start` sets `NODE_ENV=production` itself (`NODE_ENV=production node
+server.js`): the server, React and the draft filter of the Nachspielzeit all
+branch on it. Railway sets it too at runtime — measured 2026-11-29 with a probe
+PR, the deploy log read `production`; the docs do not say so — which makes the
+script's own setting redundant there, but it keeps a local `pnpm start` right
+and does not lean on undocumented host behaviour. The build does not need it:
+`vite build` runs in production mode either way.
+
+Railway injects its own `PORT`; `server.js` uses whatever it is given, so a
 manually set `PORT` variable in the dashboard is dead weight rather than a bug
 if you find the container listening elsewhere than you expected.
 

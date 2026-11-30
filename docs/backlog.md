@@ -116,9 +116,10 @@ README in that folder carries the dependency and build-vs-SSR analysis.
 
 ## Chat
 
-And, unavoidably before it, moving the dev server onto `server/app.ts`. See
-[decisions/01-chat.md](./decisions/01-chat.md); the reasoning is there in full
-and is not repeated here.
+The UI is on `main` behind the `CHAT` flag (v3.13.0), and the dev server runs
+on the custom server (2026-11-29). Next: the chat database (Reylo pilot) and
+the WebSocket transport. See [decisions/01-chat.md](./decisions/01-chat.md);
+the reasoning is there in full and is not repeated here.
 
 ## Apex move as go-live
 
