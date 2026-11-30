@@ -35,7 +35,8 @@ const DARK_ACCENT_TEXT = "#ffa057"; // orangeDark11
  * The white-background variant on purpose: `logo.png` is black on transparent
  * and would vanish against a dark client background. Its white tile is a
  * rounded rectangle with transparent corners, so the img needs no radius of
- * its own — one would clip the tile's own corners a second time.
+ * its own — one would clip the tile's own corners a second time. The two
+ * source images live outside the repo, in `haus23/resources/` beside it.
  */
 const LOGO_URL = "https://runde.tips/img/logo-email.png";
 
