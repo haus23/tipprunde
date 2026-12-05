@@ -89,7 +89,13 @@ is. Superseded, never quietly rewritten:**
 
 ## Skills
 
-AGENTS.md has instructions to find skills beside the autodiscoverable skills in your .claude folder
+Two kinds live in `.claude/skills` and `.agents/skills`. Most are installed with
+the `skills` CLI, committed, and tracked in `skills-lock.json`. Skills that a
+dependency ships in its npm package are linked by pnpm instead: approved under
+`permissions` in `pnpm-workspace.yaml` (today `drizzle-kit` → `drizzle`), linked
+into `node_modules` on every install, ignored through the `# pnpm` block of each
+folder's `.gitignore` — so they follow the installed version and disappear with
+the package.
 
 After adding or changing interactive UI elements (buttons, popovers, accordions, hover states, animations), run the `emil-design-eng` skill to review animation and transition quality.
 
