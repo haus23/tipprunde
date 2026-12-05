@@ -1,42 +1,56 @@
 {
-  "version": 1,
   "skills": {
     "animation-vocabulary": {
-      "source": "emilkowalski/skills",
-      "sourceType": "github",
+      "computedHash": "9c7f01918f4bacf2378c8644155f3cfc875244afba6047feac7e1bda8b65eefd",
       "skillPath": "skills/animation-vocabulary/SKILL.md",
-      "computedHash": "39319fc9a33c15be08666b3685f58666f042ff36bb902b7814c0834a5ba99df4"
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
     },
     "emil-design-eng": {
-      "source": "emilkowalski/skills",
-      "sourceType": "github",
+      "computedHash": "d80dbb053bf35f3ef9f3ffe493054b76d93f4ae5e2c85a97ee1222677471a622",
       "skillPath": "skills/emil-design-eng/SKILL.md",
-      "computedHash": "41b0a4dc1a27164fe297845a6c6850a39e9242c42c9be999967fcee9df2c5974"
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
     },
     "improve-animations": {
-      "source": "emilkowalski/skills",
-      "sourceType": "github",
+      "computedHash": "d1fd903616de3877eb28102be78a19f0585f09e073d719dae2485960317e8c87",
       "skillPath": "skills/improve-animations/SKILL.md",
-      "computedHash": "eeb219a407e325b687af88db25771cc3018e3148245604112f5ac6990b6fd79c"
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
     },
     "react-aria": {
+      "computedHash": "d633a69f70c56e9ed3bbb998e9860f0fbda45f9a0e9a798bf239ff679a095818",
       "source": "react-aria.adobe.com",
-      "sourceUrl": "https://react-aria.adobe.com",
       "sourceType": "well-known",
-      "computedHash": "69a333ca4abfc4c5fd674ef3d505bc74014ee8b1be6e89b44eaa855c81536661",
+      "sourceUrl": "https://react-aria.adobe.com",
       "wellKnownDigest": "sha256:ffc7cd806e4e648bf353d5a5538946bbc882560444a5fae24176e68f239337a3"
     },
     "react-router": {
-      "source": "remix-run/react-router",
-      "sourceType": "github",
+      "computedHash": "06bbe1a320650078d6ad064c38ebe71589bde0775fe2d4417c38929a198c4d60",
       "skillPath": ".agents/skills/react-router/SKILL.md",
-      "computedHash": "ff4d9bc724f0e56a51c453eef5b93caef1c16d3623ac49345d74fc1a5efbc05a"
+      "source": "remix-run/react-router",
+      "sourceType": "github"
     },
     "review-animations": {
-      "source": "emilkowalski/skills",
-      "sourceType": "github",
+      "computedHash": "afcbbacb346bc1ac4e0098ed90cfe53df4b95abcde752fb4865adc815b6c0636",
       "skillPath": "skills/review-animations/SKILL.md",
-      "computedHash": "b9f669af5ae280c19a592a94611520335a81de25c88f225bf60ae4b2d66c8c7c"
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "reylo": {
+      "commit": "b8e44641533d12c19841004505576a997f73ad51",
+      "computedHash": "0a639a1a4b027ea5c74f2c244bc7d45ba4be3e003dd23ea4840bdadb040b828c",
+      "skillPath": "skills/reylo/SKILL.md",
+      "source": "reylosql/reylo",
+      "sourceType": "github"
+    },
+    "reylo-migrate": {
+      "commit": "b8e44641533d12c19841004505576a997f73ad51",
+      "computedHash": "420991c24046d491835ceaa5eb820514611165f3d08cee1366fcedfb2f2e70e9",
+      "skillPath": "skills/reylo-migrate/SKILL.md",
+      "source": "reylosql/reylo",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

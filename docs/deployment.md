@@ -69,6 +69,7 @@ distinction, but the split still matters for where a value may be written down:
 | `FROM_EMAIL`                | `hallo@runde.tips` | Sender of the login code mail      |
 | `ALERT_EMAIL`               | —                  | Where server errors are mailed     |
 | `CHAT`                      | —                  | Chat preview: `admins` or `on`     |
+| `CHAT_DATABASE_PATH`        | `data/chat.db`     | The chat's SQLite file             |
 
 The login flow needs all of them, not just the database pair: without
 `RESEND_API_KEY` or `APP_SECRET` nobody can get a code, and the failure looks
@@ -82,6 +83,11 @@ local development.
 `CHAT` is the chat's feature flag while it is built behind it (see
 `decisions/01-chat.md`): unset is off, `admins` shows it to admins only, `on`
 to every logged-in player. It goes away when the chat ships.
+
+`CHAT_DATABASE_PATH` is where the chat's SQLite file lives, relative to
+`apps/web`. Until production has a volume for it, leave it unset — the file
+then sits in the container and starts empty after every deploy, which is fine
+behind `CHAT=admins` (see `decisions/01-chat.md`).
 
 ## First-deploy bootstrap
 

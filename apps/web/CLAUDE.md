@@ -112,6 +112,12 @@ with the variable in `.env`.
 `CHAT` is the chat's feature flag while it is being built (unset = off,
 `admins`, `on`) — see `lib/chat.server.ts`. Set `CHAT=admins` locally to see it.
 
+`CHAT_DATABASE_PATH` — the chat's SQLite file (default `data/chat.db`, ignored).
+The chat database uses **Reylo, not Drizzle**: schema and migrations in
+`chat/` (`.reylo.yaml`), queries as `.sql` in `app/lib/chat/` with the
+generated `queries.server.ts` beside them — never edit that file, run
+`pnpm --filter web chat:generate`. `chat:check` and `test:chat` verify it.
+
 In production they are set per Railway environment. The first five are
 secrets and never belong in the repo. See `docs/deployment.md`.
 

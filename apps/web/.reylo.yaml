@@ -1,0 +1,6 @@
+# Reylo — the chat database only (docs/decisions/01-chat.md). The domain
+# database stays on Drizzle. The same CHAT_DATABASE_PATH the app opens
+# (lib/chat/db.server.ts); unset, a local file, relative to this one.
+direct_url: sqlite:${CHAT_DATABASE_PATH:-./data/chat.db}
+# schema.sql, the migrations and the lock live here.
+dir: chat

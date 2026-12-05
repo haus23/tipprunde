@@ -1,5 +1,5 @@
 {
   "sortImports": {},
   "sortTailwindcss": {},
-  "ignorePatterns": [".agents/**"]
+  "ignorePatterns": [".agents/**", "apps/web/app/lib/chat/queries.server.ts"]
 }
