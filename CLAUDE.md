@@ -89,8 +89,6 @@ is. Superseded, never quietly rewritten:**
 
 ## Skills
 
-AGENTS.md has instructions to find skills beside the autodiscoverable skills in your .claude folder
-
 Two kinds live in `.claude/skills` and `.agents/skills`. Most are installed with
 the `skills` CLI, committed, and tracked in `skills-lock.json`. Skills that a
 dependency ships in its npm package are linked by pnpm instead: approved under

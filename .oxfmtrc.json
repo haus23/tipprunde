@@ -1,5 +1,5 @@
 {
   "sortImports": {},
   "sortTailwindcss": {},
-  "ignorePatterns": ["AGENTS.md", ".agents/**"]
+  "ignorePatterns": [".agents/**"]
 }
