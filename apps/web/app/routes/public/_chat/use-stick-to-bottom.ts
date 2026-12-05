@@ -77,6 +77,19 @@ export function useStickToBottom() {
     scroller.scrollTo({ top: scroller.scrollHeight, behavior: reduce ? "instant" : behavior });
   }, []);
 
+  /**
+   * Scrolls to `top` and stops following the end. For a jump the code makes
+   * itself, such as up to the "Neu" line: the scroll event that would say so
+   * comes too late — a content resize in between (a page arriving, the line
+   * itself appearing) would pull the view back to the end first.
+   */
+  const scrollToAndRelease = useCallback((top: number) => {
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+    following.current = false;
+    scroller.scrollTop = top;
+  }, []);
+
   const preparePrepend = useCallback(() => {
     const scroller = scrollerRef.current;
     if (!scroller) return;
@@ -87,7 +100,7 @@ export function useStickToBottom() {
     pendingPrepend.current = anchor ? { anchor, offset: offsetIn(scroller, anchor) } : null;
   }, []);
 
-  return { scrollerRef, contentRef, atBottom, scrollToBottom, preparePrepend };
+  return { scrollerRef, contentRef, atBottom, scrollToBottom, scrollToAndRelease, preparePrepend };
 }
 
 /** Distance of an element's top from the scroller's visible top edge. */

@@ -113,6 +113,7 @@ export default [
   // Endpoints: no UI, targeted by forms and fetchers. `logout` and
   // `color-scheme` are shared by both shells — logout must stay reachable for
   // plain players, who never get past the manager's role gate.
+  route("chat", "routes/_resources/chat.tsx"),
   route("color-scheme", "routes/_resources/color-scheme.tsx"),
   route("logout", "routes/_resources/logout.tsx"),
   route("matchday-tips/:userId", "routes/_resources/matchday-tips.tsx"),
