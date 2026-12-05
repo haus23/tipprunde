@@ -120,6 +120,75 @@ kept as it was.
 >   renames happen (a suffix added when a second "Kay" joins) — the history
 >   should show today's name. Your own user comes from the session.
 
+> **Update 2026-12-05: the chat database built, and who sees the chat.**
+>
+> - **The data layer exists** (step 1 of four: data layer, wiring without live
+>   updates, WebSockets, production). Reylo 0.10 — MIT, Colin McDonnell
+>   (`colinhacks`) its author and only maintainer, checked on GitHub and npm.
+>   - `apps/web/.reylo.yaml`: `direct_url: sqlite:${CHAT_DATABASE_PATH:-./data/chat.db}`,
+>     `dir: chat` — `chat/schema.sql`, `chat/migrations/`, `chat/reylo.lock`
+>     (the migrations' order and `schema.sql`'s checksum, which deploys rely
+>     on), and Reylo's git-ignored `.cache/`. The database file lives in `apps/web/data/`,
+>     ignored.
+>   - Two `STRICT` tables: `messages` (`id` autoincrement — cursor and
+>     read bound, never reused — `user_id`, `body` 1–2000 chars,
+>     `created_at` ISO 8601 UTC) and `read_state` (`user_id`, `last_read_id`).
+>     No `deleted_at` until moderation is decided: adding a column later is a
+>     harmless `alter table`.
+>   - Queries as `.sql` beside their generated module in `app/lib/chat/`;
+>     `pnpm --filter web chat:generate` writes `queries.server.ts`, and
+>     `chat:check` fails when it is out of date, and runs `reylo lint`, which
+>     fails on a filter or join no index serves. **Codegen runs on TypeScript
+>     7.0** — no 7.1 needed, checked. The generated file is excluded from
+>     oxfmt, or every regeneration would differ from the commit.
+>   - Driver `node:sqlite`, built into Node: no native dependency.
+>     `openChatDb()` (`lib/chat/db.server.ts`) sets WAL and a busy timeout and
+>     runs the migrations through Reylo's `migrate(db)` on every open — a fresh
+>     file gets its tables before the first query.
+>   - `pnpm --filter web test:chat` runs the queries against an in-memory
+>     database migrated the same way.
+> - **Agent skills:** Reylo's `reylo` and `reylo-migrate`, installed with the
+>   `skills` CLI (not in the npm package). skills.sh's Snyk audit rates both
+>   "high"; the findings are generic patterns (an agent reading `.reylo.yaml`,
+>   which could hold a password in its URL — ours holds none; a mention of
+>   `npx skills add`; destructive commands described), Gen and Socket rate
+>   them safe, and both were read before committing.
+> - **Until production has a volume, the chat database starts empty after
+>   every deploy and every restart**: a Railway container's filesystem is
+>   not kept. Harmless behind `CHAT=admins`; settled before anyone else
+>   writes (step 4): a Railway volume holds the file — at the price of a few
+>   seconds' downtime per deploy, since a volume attaches to one instance at a
+>   time — and Litestream backs it up.
+> - **Readers without a login see the chat, read-only — as the very last
+>   step.** Several players only read, or log in and out again; they should
+>   see what is said. The players know the chat is public (they chatted the
+>   same way in the old PHP app until 2020). Opening it up is also the
+>   invitation to everyone to log in, so it comes last of all. Without a
+>   login: no composer but a "Zum Mitschreiben anmelden" link; reading,
+>   history, docking and the drawer work the same. The server allows history
+>   and, later, the socket without a session; sending checks the session on
+>   the server, not just in the UI. History stays out of the server-rendered
+>   HTML and the endpoints get `noindex`.
+> - **The flag grows a stage** instead of `on` changing its meaning: unset
+>   (nobody), `admins`, `users` (logged-in players read and write), `public`
+>   (everyone reads, logged-in players write). Built today: unset, `admins`,
+>   `on` — `on` becomes `users` with the UI step below. Which of `users` and
+>   `public` carries 4.0.0 is decided then.
+> - **Hiding the chat on wide screens, and remembering it** (not built yet):
+>   - The header's 💬 button stays on every width and toggles: the drawer on
+>     phones, the docked column on desktops. Hidden, the column gives its
+>     24rem back and the page centres as without the chat; the badge shows
+>     what arrives meanwhile. No ✕ in the column that brings back a hidden
+>     button, no handle on the edge.
+>   - **Visibility in a cookie**, the color-scheme pattern: the server must
+>     know whether to reserve the column, or the layout jumps after hydration
+>     — `localStorage` would cause exactly that on every page load. No
+>     cookie: shown with a login, hidden without one. With a cookie, its
+>     value wins either way.
+>   - **Read state where it can live:** logged in, `read_state` on the server
+>     (every device); without a login, `localStorage` (this device). Neither
+>     needs the server render — the panel only loads in the browser.
+
 Chat lands in the single RR8 app (`apps/web`) — the merge that made it single
 is done ([04-app-merge.md](./04-app-merge.md)). The shell/layout side (docked rail vs.
 drawer, keep-mounted constraint) is specced in

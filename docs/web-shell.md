@@ -138,6 +138,15 @@ every other view. See
 > - Only for users who have the chat; everyone else keeps the 896px page as
 >   it was. Pages wider than that (Verlauf, `max-w-5xl`) shrink to the column.
 
+> **Update 2026-12-05: hideable, and visible without a login** (decided, not
+> built; details in [01-chat.md](./decisions/01-chat.md)). The 💬 button
+> stays in the header on every width and toggles the docked column too —
+> hidden, the column's 24rem go back to the page and the badge counts what
+> arrives. The choice lives in a cookie, read in the server render so the
+> column is reserved, or not, before hydration; without a cookie the chat is
+> shown with a login and hidden without one. Readers without a login get the
+> chat read-only, as the very last step of the rollout.
+
 Chat is high priority and **always visible on wide screens** — it is a layout region,
 not a header action. The header "chat toggle" is only the narrow-screen affordance to
 reveal it.
