@@ -60,7 +60,8 @@ type DrawerProps = {
   instant?: boolean;
   /** False until the first open — nothing is loaded before that. */
   mounted: boolean;
-  userName: string;
+  currentUserId: number;
+  initialLastReadId: number;
   initialUnread: number;
   onClose: () => void;
   onUnreadChange: (unread: number) => void;
@@ -84,7 +85,8 @@ export function ChatDrawer({
   docked,
   instant = false,
   mounted,
-  userName,
+  currentUserId,
+  initialLastReadId,
   initialUnread,
   onClose,
   onUnreadChange,
@@ -142,7 +144,8 @@ export function ChatDrawer({
         {mounted && (
           <Suspense fallback={null}>
             <ChatPanel
-              userName={userName}
+              currentUserId={currentUserId}
+              initialLastReadId={initialLastReadId}
               initialUnread={initialUnread}
               open={open}
               onClose={onClose}

@@ -30,3 +30,15 @@ export async function openChatDb(file: string): Promise<DatabaseSync> {
 
 /** `CHAT_DATABASE_PATH`, or the local development file. Relative to `apps/web`. */
 export const chatDbPath = process.env["CHAT_DATABASE_PATH"] ?? "data/chat.db";
+
+let chatDb: Promise<DatabaseSync> | undefined;
+
+/**
+ * The app's one connection to the chat database, opened (and migrated) on
+ * first use. SQLite in WAL mode serves every request from it: reads never wait,
+ * and the rare writes are one short insert each.
+ */
+export function getChatDb(): Promise<DatabaseSync> {
+  chatDb ??= openChatDb(chatDbPath);
+  return chatDb;
+}

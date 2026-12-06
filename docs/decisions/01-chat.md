@@ -120,6 +120,36 @@ kept as it was.
 >   renames happen (a suffix added when a second "Kay" joins) — the history
 >   should show today's name. Your own user comes from the session.
 
+> **Update 2026-12-06: the chat talks to its database (step 2).** The mock is
+> gone; still behind the flag, still without live updates.
+>
+> - **`/chat`** (`routes/_resources/chat.tsx`), only for those the flag lets
+>   in (404 otherwise): `GET ?limit=` the latest page, `?before=` the page
+>   before a message, `?after=` what is new; `POST intent=send` (answers with
+>   everything after the sender's last known message, theirs included) and
+>   `intent=read`. `X-Robots-Tag: noindex`, `Cache-Control: no-store`. Resource
+>   routes skip React Router's CSRF check; the `SameSite=Lax` session cookie
+>   keeps cross-site posts out instead.
+> - **Plain `fetch()`, not fetchers:** a fetcher's action revalidates every
+>   loader of the page — on every message sent.
+> - **Not live yet:** new messages come when the chat opens, when the reader
+>   comes back to it, and with each message they send. WebSockets are step 3.
+> - **Names** come from the domain database per call (the whole `users`
+>   table, a few dozen rows); step 3 keeps them in memory.
+> - **The shell's summary** (`getChatSummary`, in the public layout's loader)
+>   reads `read_state` and counts unread on every page — a local SQLite read.
+>   The first page loads at least every unread message, so the badge, the
+>   count and the "Neu" line agree.
+> - **Read state** goes to the server a second after scrolling settles, and
+>   by `navigator.sendBeacon` when the page is left or hidden — otherwise
+>   leaving right after reading lost the last second (seen in testing).
+> - **Found with real data, missed by the mock:** with many unread the chat
+>   is to open at the "Neu" line, but ended at the bottom. The line was
+>   placed before the freshly loaded page had been scrolled to its end, so it
+>   looked visible; the scroll hook then pulled the view down. The jump now
+>   reads where the line sits in the list, not in the view, and
+>   `scrollToAndRelease()` stops following the end at once.
+
 > **Update 2026-12-05: the chat database built, and who sees the chat.**
 >
 > - **The data layer exists** (step 1 of four: data layer, wiring without live

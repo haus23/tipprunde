@@ -50,9 +50,9 @@ export const links: Route.LinksFunction = () => [
   { rel: "preload", href: antonLatin, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
 ];
 
-export function loader({ context }: Route.LoaderArgs) {
+export async function loader({ context }: Route.LoaderArgs) {
   const user = context.get(userContext);
-  return { user, chat: getChatSummary(user) };
+  return { user, chat: await getChatSummary(user) };
 }
 
 export default function PublicLayout({ loaderData }: Route.ComponentProps) {
@@ -289,7 +289,8 @@ function PublicShell({
           docked={docked}
           instant={chatOpenOnLoad}
           mounted={chatMounted}
-          userName={user.name}
+          currentUserId={user.id}
+          initialLastReadId={chat.lastReadId}
           initialUnread={chat.unread}
           onClose={closeChat}
           onUnreadChange={setUnread}

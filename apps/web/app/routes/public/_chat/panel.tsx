@@ -1,16 +1,17 @@
 import { Button, cx } from "@tipprunde/ui";
 import { ArrowDownIcon, SendHorizontalIcon, XIcon } from "lucide-react";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
-import { type ChatMessage, mockHistory, mockIncoming } from "./mock.ts";
+import type { ChatMessage } from "#/lib/chat/types.ts";
+
 import { useAttention } from "./use-attention.ts";
 import { useStickToBottom } from "./use-stick-to-bottom.ts";
 
 const PAGE_SIZE = 40;
 /** A new author line after this long a pause, even from the same sender. */
 const GROUP_GAP_MS = 5 * 60 * 1000;
-/** Mock only: how often someone else "writes". */
-const INCOMING_EVERY_MS = 25_000;
+/** Read state goes to the server once scrolling settles, not per message. */
+const READ_SYNC_DELAY_MS = 1000;
 
 const timeFormat = new Intl.DateTimeFormat("de-DE", { hour: "2-digit", minute: "2-digit" });
 const dayFormat = new Intl.DateTimeFormat("de-DE", {
@@ -32,9 +33,25 @@ function dayLabel(date: Date) {
   return dayFormat.format(date);
 }
 
+/** Appends what is new, skipping ids already there — a reply may overlap. */
+function appendNew(current: ChatMessage[], incoming: ChatMessage[]): ChatMessage[] {
+  const last = current.at(-1)?.id ?? 0;
+  const fresh = incoming.filter((message) => message.id > last);
+  return fresh.length ? [...current, ...fresh] : current;
+}
+
+async function getJson<T>(url: string): Promise<T> {
+  const response = await fetch(url, { headers: { Accept: "application/json" } });
+  if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+  return (await response.json()) as T;
+}
+
 type Props = {
-  /** The logged-in user's name — shown on their own messages. */
-  userName: string;
+  /** The logged-in user — their own messages sit on the right. */
+  currentUserId: number;
+  /** How far they have read, from the server: the start of "unread" and "Neu". */
+  initialLastReadId: number;
+  /** Unread on the server, so the first page loads all of it. */
   initialUnread: number;
   open: boolean;
   onClose: () => void;
@@ -44,40 +61,86 @@ type Props = {
 /**
  * The chat itself: header, transcript, composer. Rendered inside the shell's
  * drawer and never unmounted once opened, so draft and scroll position
- * survive closing it. Runs on mocked data — no server involved yet.
+ * survive closing it.
+ *
+ * Talks to `/chat` (routes/_resources/chat.tsx) with plain `fetch()`. Not
+ * live yet: what others write arrives when the chat opens, when the reader
+ * comes back to it, and with each message they send — WebSockets are the next
+ * step (docs/decisions/01-chat.md).
  */
 export default function ChatPanel({
-  userName,
+  currentUserId,
+  initialLastReadId,
   initialUnread,
   open,
   onClose,
   onUnreadChange,
 }: Props) {
-  const [messages, setMessages] = useState(() => mockHistory());
-  const [start, setStart] = useState(() => Math.max(0, messages.length - PAGE_SIZE));
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [loaded, setLoaded] = useState(false);
+  const [hasOlder, setHasOlder] = useState(false);
   const [isLoadingOlder, setIsLoadingOlder] = useState(false);
-  const [lastReadId, setLastReadId] = useState(() => {
-    const fromOthers = messages.filter((m) => m.author !== null);
-    return fromOthers.at(-initialUnread - 1)?.id ?? 0;
-  });
+  const [loadError, setLoadError] = useState(false);
+  const [lastReadId, setLastReadId] = useState(initialLastReadId);
   const [draft, setDraft] = useState("");
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
 
-  const { scrollerRef, contentRef, atBottom, scrollToBottom, preparePrepend } = useStickToBottom();
+  const { scrollerRef, contentRef, atBottom, scrollToBottom, scrollToAndRelease, preparePrepend } =
+    useStickToBottom();
   const topRef = useRef<HTMLDivElement>(null);
 
-  const visible = messages.slice(start);
-  const hasOlder = start > 0;
+  const isOwn = useCallback((m: ChatMessage) => m.userId === currentUserId, [currentUserId]);
   const unread = useMemo(
-    () => messages.filter((m) => m.id > lastReadId && m.author !== null).length,
-    [messages, lastReadId],
+    () => messages.filter((m) => m.id > lastReadId && !isOwn(m)).length,
+    [messages, lastReadId, isOwn],
   );
 
-  useEffect(() => onUnreadChange(unread), [unread, onUnreadChange]);
+  // Until the first page is in, the shell keeps the server's count.
+  useEffect(() => {
+    if (loaded) onUnreadChange(unread);
+  }, [loaded, unread, onUnreadChange]);
+
+  // The first page: the latest messages, at least every unread one — so the
+  // "Neu" line and the count have them all.
+  useEffect(() => {
+    const limit = Math.max(PAGE_SIZE, initialUnread + 10);
+    getJson<{ messages: ChatMessage[]; hasOlder: boolean }>(`/chat?limit=${limit}`)
+      .then((page) => {
+        setMessages(page.messages);
+        setHasOlder(page.hasOlder);
+        setLoaded(true);
+      })
+      .catch(() => setLoadError(true));
+    // Once, on mount: the panel stays mounted from then on.
+  }, []);
+
+  // What arrived since the newest loaded message.
+  const messagesRef = useRef(messages);
+  useEffect(() => {
+    messagesRef.current = messages;
+  }, [messages]);
+  const fetchNewer = useCallback(async () => {
+    const after = messagesRef.current.at(-1)?.id ?? 0;
+    try {
+      const { messages: newer } = await getJson<{ messages: ChatMessage[] }>(
+        `/chat?after=${after}`,
+      );
+      setMessages((current) => appendNew(current, newer));
+    } catch {
+      // Not live anyway: the next arrival asks again.
+    }
+  }, []);
 
   // The reader is here: the chat on screen (open, or docked) and the tab
   // visible and focused. Only then does anything count as read.
   const attending = useAttention();
   const present = open && attending;
+
+  // Coming back (or opening) is when something new could be waiting.
+  useEffect(() => {
+    if (present && loaded) void fetchNewer();
+  }, [present, loaded, fetchNewer]);
 
   // "Neu" marks the first message the reader had not seen when they arrived —
   // opening the chat, or coming back to the tab or window (docked, the chat
@@ -85,21 +148,20 @@ export default function ChatPanel({
   // "everything after the last read one": what arrives while the reader
   // watches is read live and gets no line of its own. It stays put while the
   // new messages get read, and moves only on the next arrival; sending clears
-  // it — whoever writes is caught up.
+  // it — whoever writes is caught up. The first page arriving counts as an
+  // arrival, too.
   const lastReadRef = useRef(lastReadId);
-  const messagesRef = useRef(messages);
   useEffect(() => {
     lastReadRef.current = lastReadId;
-    messagesRef.current = messages;
-  }, [lastReadId, messages]);
+  }, [lastReadId]);
   const [markerId, setMarkerId] = useState<number | null>(null);
   useEffect(() => {
-    if (!present) return;
+    if (!present || !loaded) return;
     const firstUnread = messagesRef.current.find(
-      (m) => m.id > lastReadRef.current && m.author !== null,
+      (m) => m.id > lastReadRef.current && m.userId !== currentUserId,
     );
     setMarkerId(firstUnread?.id ?? null);
-  }, [present]);
+  }, [present, loaded, currentUserId]);
 
   // More unread than fit below it: open at the marker, not at the end, so the
   // first new message is not scrolled past unseen.
@@ -107,35 +169,38 @@ export default function ChatPanel({
     const scroller = scrollerRef.current;
     const marker = scroller?.querySelector<HTMLElement>("[data-unread-marker]");
     if (!scroller || !marker) return;
-    const markerTop = marker.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
-    if (markerTop < 0) scroller.scrollTop += markerTop - 8;
+    // Where the line sits in the list, whatever the view shows right now: a
+    // page that just arrived may not have been scrolled to its end yet.
+    const markerAt =
+      marker.getBoundingClientRect().top -
+      scroller.getBoundingClientRect().top +
+      scroller.scrollTop;
+    // Above the last screenful, the end would show none of it: start there.
+    if (markerAt < scroller.scrollHeight - scroller.clientHeight) scrollToAndRelease(markerAt - 8);
     // Only when the marker is (re)placed — not on every new message.
-  }, [scrollerRef, markerId]);
-
-  // Mock only: someone else writes now and then.
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setMessages((current) => [...current, mockIncoming(current.at(-1)!.id + 1)]);
-    }, INCOMING_EVERY_MS);
-    return () => clearInterval(timer);
-  }, []);
+  }, [scrollerRef, scrollToAndRelease, markerId]);
 
   // Older history comes in when the top of the list nears the view.
   useEffect(() => {
     const scroller = scrollerRef.current;
     const top = topRef.current;
-    if (!scroller || !top || !hasOlder || isLoadingOlder) return;
+    if (!scroller || !top || !loaded || !hasOlder || isLoadingOlder) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry?.isIntersecting) return;
+        const before = messagesRef.current[0]?.id;
+        if (before === undefined) return;
         setIsLoadingOlder(true);
-        // Mock latency — about what a local database answers in, so the
-        // feel stays honest.
-        setTimeout(() => {
-          preparePrepend();
-          setStart((current) => Math.max(0, current - PAGE_SIZE));
-          setIsLoadingOlder(false);
-        }, 150);
+        getJson<{ messages: ChatMessage[]; hasOlder: boolean }>(
+          `/chat?before=${before}&limit=${PAGE_SIZE}`,
+        )
+          .then((page) => {
+            preparePrepend();
+            setMessages((current) => [...page.messages, ...current]);
+            setHasOlder(page.hasOlder);
+          })
+          .catch(() => {})
+          .finally(() => setIsLoadingOlder(false));
       },
       // A whole view ahead: the next page should be in before a fast scroll
       // reaches the top. Inserting it then corrects the scroll position, and
@@ -145,7 +210,7 @@ export default function ChatPanel({
     );
     observer.observe(top);
     return () => observer.disconnect();
-  }, [scrollerRef, preparePrepend, hasOlder, isLoadingOlder]);
+  }, [scrollerRef, preparePrepend, loaded, hasOlder, isLoadingOlder]);
 
   // A message counts as read once it has been on screen while the reader was
   // present. Recreated on arrival, so whatever is already in view gets
@@ -164,18 +229,82 @@ export default function ChatPanel({
     );
     for (const row of scroller.querySelectorAll("[data-id]")) observer.observe(row);
     return () => observer.disconnect();
-  }, [present, scrollerRef, visible.length]);
+  }, [present, scrollerRef, messages.length]);
 
-  function send() {
+  // The server learns how far the reader got — the badge on their other
+  // devices, and on the next page load. Once scrolling settles, and only
+  // forward: the server keeps the highest it was told anyway.
+  const syncedReadRef = useRef(initialLastReadId);
+  useEffect(() => {
+    if (lastReadId <= syncedReadRef.current) return;
+    const timer = setTimeout(() => {
+      const body = new FormData();
+      body.set("intent", "read");
+      body.set("lastReadId", String(lastReadId));
+      void fetch("/chat", { method: "POST", body }).then((response) => {
+        if (response.ok) syncedReadRef.current = Math.max(syncedReadRef.current, lastReadId);
+      });
+    }, READ_SYNC_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [lastReadId]);
+
+  // Leaving the page (or the tab going to the background, which on a phone
+  // may be the last thing that happens) must not drop what was read in the
+  // last second: a beacon outlives the page, a pending timer does not.
+  const lastReadForBeacon = useRef(lastReadId);
+  useEffect(() => {
+    lastReadForBeacon.current = lastReadId;
+  }, [lastReadId]);
+  useEffect(() => {
+    function flush() {
+      const id = lastReadForBeacon.current;
+      if (id <= syncedReadRef.current) return;
+      const body = new FormData();
+      body.set("intent", "read");
+      body.set("lastReadId", String(id));
+      if (navigator.sendBeacon("/chat", body)) syncedReadRef.current = id;
+    }
+    function onVisibilityChange() {
+      if (document.visibilityState === "hidden") flush();
+    }
+    window.addEventListener("pagehide", flush);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => {
+      window.removeEventListener("pagehide", flush);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
+  }, []);
+
+  async function send() {
     const body = draft.trim();
-    if (!body) return;
-    const id = messages.at(-1)!.id + 1;
-    setMessages((current) => [...current, { id, author: null, body, createdAt: new Date() }]);
-    setLastReadId(id);
-    setMarkerId(null);
-    setDraft("");
-    // Your own message always brings you back to the end.
-    scrollToBottom();
+    if (!body || sending) return;
+    setSending(true);
+    setSendError(null);
+    const form = new FormData();
+    form.set("intent", "send");
+    form.set("body", body);
+    form.set("after", String(messagesRef.current.at(-1)?.id ?? 0));
+    try {
+      const response = await fetch("/chat", { method: "POST", body: form });
+      const result = (await response.json()) as { messages?: ChatMessage[]; error?: string };
+      if (!response.ok || !result.messages) {
+        setSendError(result.error ?? "Senden hat nicht geklappt. Bitte noch einmal versuchen.");
+        return;
+      }
+      const sent = result.messages;
+      setMessages((current) => appendNew(current, sent));
+      // Whoever writes is caught up: their own message and all before it.
+      const newest = sent.at(-1)?.id;
+      if (newest) setLastReadId((current) => Math.max(current, newest));
+      setMarkerId(null);
+      setDraft("");
+      // Your own message always brings you back to the end.
+      scrollToBottom();
+    } catch {
+      setSendError("Senden hat nicht geklappt. Bitte noch einmal versuchen.");
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -205,16 +334,22 @@ export default function ChatPanel({
             {/* Fixed height whatever it shows: a row changing size above the
                 view would shift everything below it. */}
             <div ref={topRef} className="text-subtle flex h-10 items-center justify-center text-xs">
-              {isLoadingOlder ? "Lädt ältere Nachrichten …" : hasOlder ? "" : "Anfang des Chats"}
+              {loadError
+                ? "Der Chat lässt sich gerade nicht laden."
+                : !loaded || isLoadingOlder
+                  ? "Lädt …"
+                  : hasOlder
+                    ? ""
+                    : "Anfang des Chats"}
             </div>
             <div role="log" aria-label="Nachrichten">
-              {visible.map((message, i) => (
+              {messages.map((message, i) => (
                 <MessageRow
                   key={message.id}
                   message={message}
-                  previous={visible[i - 1]}
+                  previous={messages[i - 1]}
                   isFirstUnread={message.id === markerId}
-                  userName={userName}
+                  isOwn={isOwn(message)}
                 />
               ))}
             </div>
@@ -243,11 +378,16 @@ export default function ChatPanel({
         </Button>
       </div>
 
+      {sendError && (
+        <p role="alert" className="text-error border-subtle shrink-0 border-t px-4 pt-2 text-xs">
+          {sendError}
+        </p>
+      )}
       <form
         className="border-subtle flex shrink-0 items-end gap-2 border-t p-3"
         onSubmit={(event) => {
           event.preventDefault();
-          send();
+          void send();
         }}
       >
         <textarea
@@ -263,7 +403,7 @@ export default function ChatPanel({
               !window.matchMedia("(pointer: coarse)").matches
             ) {
               event.preventDefault();
-              send();
+              void send();
             }
           }}
           rows={1}
@@ -276,7 +416,7 @@ export default function ChatPanel({
         />
         <Button
           type="submit"
-          isDisabled={!draft.trim()}
+          isDisabled={!draft.trim() || sending}
           // Nothing to send reads as neutral, not as a faded accent.
           className="disabled:bg-control disabled:text-subtle size-9 shrink-0 p-0 disabled:opacity-100"
         >
@@ -292,27 +432,28 @@ function MessageRow({
   message,
   previous,
   isFirstUnread,
-  userName,
+  isOwn,
 }: {
   message: ChatMessage;
   previous: ChatMessage | undefined;
   isFirstUnread: boolean;
-  userName: string;
+  isOwn: boolean;
 }) {
-  const isOwn = message.author === null;
-  const newDay = !previous || dayKey(previous.createdAt) !== dayKey(message.createdAt);
+  const createdAt = new Date(message.createdAt);
+  const previousAt = previous && new Date(previous.createdAt);
+  const newDay = !previousAt || dayKey(previousAt) !== dayKey(createdAt);
   const newGroup =
     newDay ||
     isFirstUnread ||
-    previous.author !== message.author ||
-    message.createdAt.getTime() - previous.createdAt.getTime() > GROUP_GAP_MS;
+    previous.userId !== message.userId ||
+    createdAt.getTime() - previousAt.getTime() > GROUP_GAP_MS;
 
   return (
     <div data-id={message.id}>
       {newDay && (
         <div className="text-subtle flex items-center gap-3 pt-4 pb-1 text-xs">
           <span className="border-subtle flex-1 border-t" />
-          {dayLabel(message.createdAt)}
+          {dayLabel(createdAt)}
           <span className="border-subtle flex-1 border-t" />
         </div>
       )}
@@ -334,8 +475,8 @@ function MessageRow({
       >
         {newGroup && (
           <div className="text-subtle mb-1 px-1 text-xs">
-            <span className="text-app font-semibold">{isOwn ? userName : message.author}</span>{" "}
-            {timeFormat.format(message.createdAt)}
+            <span className="text-app font-semibold">{message.author}</span>{" "}
+            {timeFormat.format(createdAt)}
           </div>
         )}
         <p

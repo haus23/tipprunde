@@ -149,6 +149,43 @@ export declare namespace listMessages {
 }
 
 /**
+ * What arrived after :after — the newest message already loaded — oldest
+ * first, so it appends as it comes.
+ *
+ * ```sql
+ * select id, user_id, body, created_at
+ * from messages
+ * where id > :after
+ * order by id
+ * limit :limit
+ * ```
+ */
+export const listNewer = reylo.defineSqliteQuery({
+  sql: "-- What arrived after :after — the newest message already loaded — oldest\n-- first, so it appends as it comes.\nselect id, user_id, body, created_at\nfrom messages\nwhere id > :after\norder by id\nlimit :limit\n",
+  params: ["after","limit"],
+  cardinality: "many",
+  readOnly: true,
+  text: "-- What arrived after :after — the newest message already loaded — oldest\n-- first, so it appends as it comes.\nselect id, user_id, body, created_at\nfrom messages\nwhere id > ?\norder by id\nlimit ?",
+  order: ["after","limit"],
+  marks: [[173,174],[193,194]],
+  inputs: {"after":{"type":{"kind":"integer","bits":64},"kind":"int","nullable":false},"limit":{"type":{"kind":"integer","bits":64},"kind":"int","nullable":false}},
+  columns: [["id","int"],["user_id","int"],["body","text"],["created_at","text"]],
+  row: (v) => ({ "id": v[0], "user_id": v[1], "body": v[2], "created_at": v[3] }),
+  valueChecks: { nonFinite: reylo.nonFiniteCheck },
+  source: "app/lib/chat/list_newer.sql",
+  sqlcommenter: true,
+  drivers: [reylo.knexDriver, reylo.effectSqliteDriver, reylo.durableObjectDriver, reylo.sqliteWasmDriver, reylo.sqlJsDriver, reylo.syncSqliteDriver, reylo.bunSqliteDriver, reylo.libsqlDriver, reylo.tursoDriver, reylo.sqlitePackageDriver, reylo.sqlite3Driver, reylo.d1Driver],
+}) as Query<{ after: number; limit: number }, { id: number; user_id: number; body: string; created_at: string }, "many", "sqlite", import("reylo").SqliteQueryError<{}>> & {
+  readonly source: string;
+  readonly "~standard": { readonly query: { readonly columns: readonly [{ readonly name: "id"; decode(value: string | number | bigint | Uint8Array): number }, { readonly name: "user_id"; decode(value: string | number | bigint | Uint8Array): number }, { readonly name: "body"; decode(value: string | number | bigint | Uint8Array): string }, { readonly name: "created_at"; decode(value: string | number | bigint | Uint8Array): string }] } };
+};
+export declare namespace listNewer {
+  type Params = { after: number; limit: number };
+  type Row = { id: number; user_id: number; body: string; created_at: string };
+  type QueryError = import("reylo").SqliteQueryError<{}>;
+}
+
+/**
  * Read up to :last_read_id. Never moves back: a stale tab reporting an older
  * position must not undo what another device has read since.
  *
