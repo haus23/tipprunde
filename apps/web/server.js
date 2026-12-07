@@ -2,7 +2,7 @@
 // `app/handler.server.ts`, which holds the app's request handling. Plain JavaScript and
 // outside the build on purpose: it is what loads the build, in development
 // through Vite (middleware mode, the app reloaded on every change), in
-// production from `dist/`. Owning the `http.Server` here is what will let the
+// production from `dist/`. Owning the `http.Server` here is what lets the
 // chat attach its WebSocket `upgrade` in both. See docs/decisions/01-chat.md.
 //
 // Deliberately no Express: Vite's middleware is Connect-style `(req, res,
@@ -16,11 +16,29 @@ const PORT = Number(process.env.PORT) || (DEVELOPMENT ? 5173 : 3000);
 
 const server = createServer();
 
+/** The chat's live channel — kept in step with CHAT_SOCKET_PATH in app/lib/chat/live.server.ts. */
+function isChatSocket(req) {
+  return req.url?.split("?")[0] === "/chat/socket";
+}
+
 if (DEVELOPMENT) {
   const vite = await import("vite");
   const devServer = await vite.createServer({
     // Vite's HMR socket shares this server instead of opening its own port.
     server: { middlewareMode: true, hmr: { server } },
+  });
+
+  // The chat's WebSocket. Vite's HMR socket shares this server and handles
+  // its own upgrades; ours is only CHAT_SOCKET_PATH.
+  server.on("upgrade", async (req, socket, head) => {
+    if (!isChatSocket(req)) return;
+    try {
+      const { handleUpgrade } = await devServer.ssrLoadModule("./app/handler.server.ts");
+      await handleUpgrade(req, socket, head);
+    } catch (error) {
+      console.error(error);
+      socket.destroy();
+    }
   });
 
   server.on("request", (req, res) => {
@@ -39,7 +57,7 @@ if (DEVELOPMENT) {
 } else {
   const { default: compression } = await import("compression");
   const { default: sirv } = await import("sirv");
-  const { handleRequest } = await import("./dist/server/index.js");
+  const { handleRequest, handleUpgrade } = await import("./dist/server/index.js");
 
   const gzip = compression();
   // Two kinds of file in dist/client. Vite's own output under /assets/ carries
@@ -57,6 +75,15 @@ if (DEVELOPMENT) {
           : "public, max-age=86400",
       );
     },
+  });
+
+  // The chat's WebSocket; nothing else upgrades in production.
+  server.on("upgrade", (req, socket, head) => {
+    if (!isChatSocket(req)) return void socket.destroy();
+    handleUpgrade(req, socket, head).catch((error) => {
+      console.error(error);
+      socket.destroy();
+    });
   });
 
   server.on("request", (req, res) => {

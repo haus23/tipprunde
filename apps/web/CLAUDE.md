@@ -18,7 +18,7 @@ This app reads and writes the DB with drizzle-orm. No drizzle-kit setup here.
 
 **App directory layout (`app/`):**
 
-- `handler.server.ts` — The app's request handler, run by `../server.js`: React Router's handler plus `trustProxy` and the production error hook. Not a page, not a route; later also the chat's WebSocket `upgrade`
+- `handler.server.ts` — The app's request handler, run by `../server.js`: React Router's handler plus `trustProxy` and the production error hook. Not a page, not a route; also `handleUpgrade`, the chat's WebSocket (origin and session checked, then `lib/chat/live.server.ts`)
 - `root.tsx` — Document only (html/head, color scheme attribute, last-resort error boundary) + session middleware. No visible chrome.
 - `routes.ts` — Programmatic route config (RouteConfig). The folder mirrors the URL tree: `routes/public/*` serves the root, `routes/manager/*` serves `/manager`, and `routes/_resources/*` holds the endpoint routes (no UI, targeted by forms and fetchers)
 - An `_` prefix marks a file that is **not a page of its own** — `_layout.tsx`, `_not-found.tsx`, and co-located private components like `spiele/_match-switch.tsx`. Anything without it is a URL you can visit

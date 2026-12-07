@@ -1,4 +1,5 @@
 import { getChatDb } from "./chat/db.server.ts";
+import { broadcastChatMessages } from "./chat/live.server.ts";
 import {
   countUnread,
   getReadState,
@@ -78,9 +79,11 @@ export async function loadNewerMessages(after: number): Promise<ChatMessage[]> {
 /** The length the schema allows; checked here first for a readable answer. */
 export const CHAT_BODY_MAX = 2000;
 
+/** Stores a message and pushes it to every open chat. */
 export async function postChatMessage(userId: number, body: string): Promise<void> {
   const chat = await getChatDb();
-  await insertMessage.run(chat, { user_id: userId, body });
+  const row = await insertMessage.run(chat, { user_id: userId, body });
+  broadcastChatMessages(await withAuthors([row]));
 }
 
 export async function markChatRead(userId: number, lastReadId: number): Promise<void> {
@@ -91,20 +94,32 @@ export async function markChatRead(userId: number, lastReadId: number): Promise<
 /**
  * The sender of each message, by `user_id`, from the domain database — the
  * chat database keeps the id alone, so a renamed player shows today's name
- * everywhere (docs/decisions/01-chat.md). The users table is a few dozen rows:
- * fetched whole per call. With WebSockets (step 3) this becomes a map the
- * server keeps in memory.
+ * everywhere (docs/decisions/01-chat.md). The users table is a few dozen
+ * rows: kept whole in memory, fetched again after `NAMES_TTL_MS`, or at once
+ * when a message names someone it does not know yet. A rename in the manager
+ * or under /konto shows within that time.
  */
+const NAMES_TTL_MS = 5 * 60 * 1000;
+let names: { map: Map<number, string>; at: number } | undefined;
+
+async function authorNames(ids: number[]): Promise<Map<number, string>> {
+  const stale = !names || Date.now() - names.at > NAMES_TTL_MS;
+  if (stale || ids.some((id) => !names!.map.has(id))) {
+    const users = await db.query.users.findMany({ columns: { id: true, name: true } });
+    names = { map: new Map(users.map((user) => [user.id, user.name])), at: Date.now() };
+  }
+  return names!.map;
+}
+
 async function withAuthors(
   rows: { id: number; user_id: number; body: string; created_at: string }[],
 ): Promise<ChatMessage[]> {
   if (rows.length === 0) return [];
-  const users = await db.query.users.findMany({ columns: { id: true, name: true } });
-  const names = new Map(users.map((user) => [user.id, user.name]));
+  const map = await authorNames(rows.map((row) => row.user_id));
   return rows.map((row) => ({
     id: row.id,
     userId: row.user_id,
-    author: names.get(row.user_id) ?? "Unbekannt",
+    author: map.get(row.user_id) ?? "Unbekannt",
     body: row.body,
     createdAt: row.created_at,
   }));
