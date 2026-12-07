@@ -120,6 +120,36 @@ kept as it was.
 >   renames happen (a suffix added when a second "Kay" joins) — the history
 >   should show today's name. Your own user comes from the session.
 
+> **Update 2026-12-07: live (step 3).** New messages reach every open chat
+> over a WebSocket. Still behind the flag.
+>
+> - **One way only.** The socket carries new messages from the server;
+>   sending and the read state stay `POST /chat`, with its checks.
+> - **`ws`** on the upgrade `server.js` owns (`/chat/socket`; in development
+>   Vite's HMR socket shares the server and handles its own upgrades).
+>   `handleUpgrade` in `app/handler.server.ts` checks the **origin** — a
+>   WebSocket is not bound by the same-origin policy and a handshake carries
+>   cookies, so another site could otherwise open one in a player's name —
+>   and then the **session**, the same gate as `/chat` (403 / 401).
+> - **`lib/chat/live.server.ts`** keeps the sockets (on `globalThis`, so they
+>   survive Vite re-evaluating the module in development), pushes each new
+>   message to all of them, and pings every 30 s to drop connections lost
+>   without a close frame.
+> - **Names in memory**, the whole `users` table, fetched again after five
+>   minutes or when a message names someone unknown: a rename shows within
+>   that time.
+> - **The panel** connects once the first page is in; a message that leaves a
+>   gap, and every reconnect (backing off to 30 s), fetch what is missing.
+>   Opening the chat, coming back to it and each message sent still ask for
+>   what is new — the safety net for a socket that was down. Checked: a
+>   message posted past the panel arrives live with no fetch of its own; a
+>   message written while the server was down arrives four seconds after it
+>   came back.
+> - **Open:** the panel, and so the socket, only exists once the chat was
+>   first opened (or docked). On a phone the header badge is therefore not
+>   live until then. A socket that outlives a logout keeps receiving what
+>   the player could read anyway; the next page load closes it.
+
 > **Update 2026-12-06: the chat talks to its database (step 2).** The mock is
 > gone; still behind the flag, still without live updates.
 >

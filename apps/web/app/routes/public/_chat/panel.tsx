@@ -63,10 +63,10 @@ type Props = {
  * drawer and never unmounted once opened, so draft and scroll position
  * survive closing it.
  *
- * Talks to `/chat` (routes/_resources/chat.tsx) with plain `fetch()`. Not
- * live yet: what others write arrives when the chat opens, when the reader
- * comes back to it, and with each message they send — WebSockets are the next
- * step (docs/decisions/01-chat.md).
+ * Talks to `/chat` (routes/_resources/chat.tsx) with plain `fetch()`, and
+ * hears new messages over a WebSocket. Opening the chat, coming back to it
+ * and each message sent also ask for what is new — the safety net for a
+ * socket that was down (docs/decisions/01-chat.md).
  */
 export default function ChatPanel({
   currentUserId,
@@ -128,9 +128,55 @@ export default function ChatPanel({
       );
       setMessages((current) => appendNew(current, newer));
     } catch {
-      // Not live anyway: the next arrival asks again.
+      // The next arrival, or the socket reconnecting, asks again.
     }
   }, []);
+
+  // Live: every new message, pushed over a WebSocket (lib/chat/live.server.ts).
+  // Only once the first page is in — that page already holds everything
+  // before. A message that leaves a gap after the newest one here (the
+  // socket was down for a moment) fetches what is missing instead. After a
+  // reconnect — a deploy, a dead spot — the same catch-up runs. Retries back
+  // off to half a minute.
+  const loadedRef = useRef(false);
+  useEffect(() => {
+    loadedRef.current = loaded;
+  }, [loaded]);
+  useEffect(() => {
+    let socket: WebSocket | undefined;
+    let retry: ReturnType<typeof setTimeout> | undefined;
+    let attempts = 0;
+    let stopped = false;
+
+    function connect() {
+      const scheme = window.location.protocol === "https:" ? "wss" : "ws";
+      socket = new WebSocket(`${scheme}://${window.location.host}/chat/socket`);
+      socket.addEventListener("open", () => {
+        if (attempts > 0 && loadedRef.current) void fetchNewer();
+        attempts = 0;
+      });
+      socket.addEventListener("message", (event) => {
+        if (!loadedRef.current || typeof event.data !== "string") return;
+        const data = JSON.parse(event.data) as { type: string; messages?: ChatMessage[] };
+        if (data.type !== "messages" || !data.messages?.length) return;
+        const incoming = data.messages;
+        const newest = messagesRef.current.at(-1)?.id ?? 0;
+        if (incoming[0]!.id > newest + 1) void fetchNewer();
+        else setMessages((current) => appendNew(current, incoming));
+      });
+      socket.addEventListener("close", () => {
+        if (stopped) return;
+        retry = setTimeout(connect, Math.min(30_000, 1000 * 2 ** attempts++));
+      });
+    }
+
+    connect();
+    return () => {
+      stopped = true;
+      clearTimeout(retry);
+      socket?.close();
+    };
+  }, [fetchNewer]);
 
   // The reader is here: the chat on screen (open, or docked) and the tab
   // visible and focused. Only then does anything count as read.
