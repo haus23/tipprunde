@@ -120,6 +120,34 @@ kept as it was.
 >   renames happen (a suffix added when a second "Kay" joins) — the history
 >   should show today's name. Your own user comes from the session.
 
+> **Update 2026-12-07, later: the data moves to the shell (step 3b).** The
+> open point from step 3 — on a phone the badge was not live until the chat
+> had been opened, because the socket lived in the panel — is settled.
+>
+> - **`ChatProvider`** (`routes/public/_chat/store.tsx`), rendered by the
+>   public shell for every user the chat is on for, keyed by the user: the
+>   WebSocket, the messages (first page loaded at once), the read state with
+>   its sync and beacon, loading older pages, sending, and `unread`. The
+>   header's badge and the panel both read it (`useChat()`); the panel's
+>   `onUnreadChange` plumbing is gone.
+> - **The panel stays the one chat component**, still loaded lazily, now only
+>   the view: draft, scrolling, the "Neu" line, and marking as read what was
+>   on screen. Only the data layer moved up — what the shell must hold from
+>   the first page view is the connection and the count, not the rendering.
+> - **Logging out closes the socket**: without a user the shell renders no
+>   provider, and unmounting it closes the connection. (Step 3's note said a
+>   socket outlives a logout — imprecise: that holds only for a session ended
+>   on another device, until this one's next page load or reconnect.)
+> - Checked at phone width with the panel never opened: the badge counted a
+>   message from another player live; opening showed the transcript at once,
+>   the "Neu" line in place.
+> - **Decided for the `public` stage:** readers without a login connect too,
+>   right as the page loads, whether they come back or come for the first
+>   time. A returning reader's badge counts from their read state in
+>   `localStorage`; for a new one the badge is an invitation to open the chat
+>   or log in — how it counts then is decided with that step. Nearly every
+>   visitor belongs to the Tipprunde, so the connection is worth it for all.
+
 > **Update 2026-12-07: live (step 3).** New messages reach every open chat
 > over a WebSocket. Still behind the flag.
 >

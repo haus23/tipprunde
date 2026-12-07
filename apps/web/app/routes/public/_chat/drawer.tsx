@@ -2,6 +2,8 @@ import { Button, cx } from "@tipprunde/ui";
 import { MessageCircleIcon } from "lucide-react";
 import { Suspense, lazy, useEffect, useRef } from "react";
 
+import { useChat } from "./store.tsx";
+
 // The panel's code loads on first use, not with every page: most visitors
 // never open the chat, and while it is behind the flag most never can.
 const loadPanel = () => import("./panel.tsx");
@@ -9,13 +11,13 @@ const ChatPanel = lazy(loadPanel);
 
 type ToggleProps = {
   open: boolean;
-  unread: number;
   onToggle: () => void;
   ref?: React.Ref<HTMLButtonElement>;
 };
 
 /** The header's 💬 button, with the unread badge. Warms the panel on intent. */
-export function ChatToggle({ open, unread, onToggle, ref }: ToggleProps) {
+export function ChatToggle({ open, onToggle, ref }: ToggleProps) {
+  const unread = useChat()?.unread ?? 0;
   return (
     <Button
       ref={ref}
@@ -60,11 +62,7 @@ type DrawerProps = {
   instant?: boolean;
   /** False until the first open — nothing is loaded before that. */
   mounted: boolean;
-  currentUserId: number;
-  initialLastReadId: number;
-  initialUnread: number;
   onClose: () => void;
-  onUnreadChange: (unread: number) => void;
 };
 
 /**
@@ -74,23 +72,12 @@ type DrawerProps = {
  * the window crosses the breakpoint. See docs/web-shell.md.
  *
  * Deliberately not a RAC `Modal`: that mounts its content on open and drops
- * it on close, and the chat has to keep its draft and scroll position (later
- * its connection). So the panel stays mounted and only slides; the overlay's
+ * it on close, and the chat has to keep its draft and scroll position. So the panel stays mounted and only slides; the overlay's
  * duties a Modal would bring are done here — focus on open, Escape and the
  * backdrop close, `inert` keeps the closed panel out of reach. The shell
  * makes the page behind inert while it is open.
  */
-export function ChatDrawer({
-  open,
-  docked,
-  instant = false,
-  mounted,
-  currentUserId,
-  initialLastReadId,
-  initialUnread,
-  onClose,
-  onUnreadChange,
-}: DrawerProps) {
+export function ChatDrawer({ open, docked, instant = false, mounted, onClose }: DrawerProps) {
   const panelRef = useRef<HTMLDivElement>(null);
 
   const modal = open && !docked;
@@ -143,14 +130,7 @@ export function ChatDrawer({
       >
         {mounted && (
           <Suspense fallback={null}>
-            <ChatPanel
-              currentUserId={currentUserId}
-              initialLastReadId={initialLastReadId}
-              initialUnread={initialUnread}
-              open={open}
-              onClose={onClose}
-              onUnreadChange={onUnreadChange}
-            />
+            <ChatPanel open={open} onClose={onClose} />
           </Suspense>
         )}
       </div>

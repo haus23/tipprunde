@@ -21,6 +21,7 @@ import type { loader as rootLoader } from "#/root.tsx";
 
 import type { Route } from "./+types/_layout";
 import { ChatDrawer, ChatToggle } from "./_chat/drawer.tsx";
+import { ChatProvider } from "./_chat/store.tsx";
 import { PublicNavLink } from "./_nav-link.tsx";
 import { NavigationProgress } from "./_navigation-progress.tsx";
 import { UserArea } from "./_user-area.tsx";
@@ -153,7 +154,6 @@ function PublicShell({
   // Mounted on first open (or once docked), then kept — see ChatDrawer.
   const [chatMounted, setChatMounted] = useState(false);
   if ((chatOpen || docked) && !chatMounted) setChatMounted(true);
-  const [unread, setUnread] = useState(chat?.unread ?? 0);
   const chatToggleRef = useRef<HTMLButtonElement>(null);
 
   function openChat() {
@@ -218,7 +218,7 @@ function PublicShell({
   const dockHeader = hasChat && "dock:mr-96";
   const dockMain = hasChat && "dock:pr-[25rem]";
 
-  return (
+  const shell = (
     <>
       <NavigationProgress />
       <div className="flex min-h-svh flex-col" inert={overlayOpen}>
@@ -269,7 +269,6 @@ function PublicShell({
                 <ChatToggle
                   ref={chatToggleRef}
                   open={overlayOpen}
-                  unread={unread}
                   onToggle={() => (chatOpen ? closeChat() : openChat())}
                 />
               )}
@@ -289,14 +288,25 @@ function PublicShell({
           docked={docked}
           instant={chatOpenOnLoad}
           mounted={chatMounted}
-          currentUserId={user.id}
-          initialLastReadId={chat.lastReadId}
-          initialUnread={chat.unread}
           onClose={closeChat}
-          onUnreadChange={setUnread}
         />
       )}
     </>
+  );
+
+  // The chat's data — connection, messages, read state — for the header's
+  // badge and the panel alike, from the first page view on. Keyed by the
+  // user: logging in as someone else starts afresh.
+  if (!chat || !user) return shell;
+  return (
+    <ChatProvider
+      key={user.id}
+      currentUserId={user.id}
+      initialLastReadId={chat.lastReadId}
+      initialUnread={chat.unread}
+    >
+      {shell}
+    </ChatProvider>
   );
 }
 
