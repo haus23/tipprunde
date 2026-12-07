@@ -11,6 +11,7 @@
     "start": "NODE_ENV=production node server.js",
     "typecheck": "react-router typegen && tsc",
     "chat:generate": "reylo generate typescript app/lib/chat --out app/lib/chat/queries.server.ts",
+    "chat:clear": "node scripts/chat-clear.ts",
     "chat:check": "pnpm chat:generate && git diff --exit-code app/lib/chat/queries.server.ts && reylo lint app/lib/chat",
     "test:chat": "node --test app/lib/chat/queries.test.ts"
   },
