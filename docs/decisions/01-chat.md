@@ -120,6 +120,35 @@ kept as it was.
 >   renames happen (a suffix added when a second "Kay" joins) — the history
 >   should show today's name. Your own user comes from the session.
 
+> **Update 2026-12-07, last: the chat database is kept (step 4).** Production
+> gets a Railway volume for the file and Litestream backs it up to Cloudflare
+> R2; the previews keep neither.
+>
+> - **A Dockerfile replaces Railpack:** node plus the Litestream binary, as
+>   planned in [02-hosting-railway.md](./02-hosting-railway.md) — the same
+>   image the domain database's move will need. No config file: Railway
+>   builds with a `Dockerfile` at the root whenever it finds one, and its
+>   `railway.json` is deprecated (cut off 2027-01-01).
+> - **`apps/web/scripts/start.sh` decides at start:** it migrates the chat
+>   database (`scripts/chat-migrate.ts`), then runs the server — under
+>   `litestream replicate -exec` only when `LITESTREAM_BUCKET` is set **and**
+>   Railway names the environment `production`, after a `restore
+>   -if-db-not-exists -if-replica-exists` that brings a lost volume back.
+>   The environment check is the guard against a preview that inherited the
+>   variables writing its empty database over production's backup.
+> - **PR previews: no volume, no Litestream, every deploy starts with an empty
+>   chat.** Decided on purpose: every migration runs fresh in a preview, and
+>   nothing outlives the PR. Railway's docs do not say whether a PR
+>   environment would copy a volume of its base, so `pr-base` has none.
+> - **Emptying the chat** before it opens to everyone: `pnpm chat:clear`
+>   (`scripts/chat-clear.ts`) in the container via `railway ssh` — shows the
+>   counts, deletes with `--yes`. A plain `delete`, so Litestream replicates
+>   it; `sqlite_sequence` stays, ids carry on. Deleting the file instead would
+>   need a restart and leave Litestream's replica behind.
+> - **The price:** a few seconds' downtime per production deploy, since only
+>   one deployment may mount the volume at a time (Railway's docs, even with a
+>   healthcheck).
+
 > **Update 2026-12-07, later: the data moves to the shell (step 3b).** The
 > open point from step 3 — on a phone the badge was not live until the chat
 > had been opened, because the socket lived in the panel — is settled.

@@ -11,19 +11,25 @@ all. Background and the steps that got here: [02-hosting-railway.md](./decisions
 
 ## Railway service
 
-| Setting        | Value                     | Why                                                |
-| -------------- | ------------------------- | -------------------------------------------------- |
-| Root Directory | repo root                 | pnpm workspace resolution needs it, not `apps/web` |
-| Build Command  | `pnpm --filter web build` |                                                    |
-| Start Command  | `pnpm --filter web start` |                                                    |
+| Setting        | Value                    | Why                                                |
+| -------------- | ------------------------ | -------------------------------------------------- |
+| Root Directory | repo root                | pnpm workspace resolution needs it, not `apps/web` |
+| Builder        | Dockerfile               | Railway picks it up from `Dockerfile` at the root  |
+| Build Command  | — (empty)                | the Dockerfile builds                              |
+| Start Command  | — (empty)                | would override the image's `scripts/start.sh`      |
+| Volume         | production only, `/data` | the chat database, see below                       |
 
-`pnpm start` sets `NODE_ENV=production` itself (`NODE_ENV=production node
-server.js`): the server, React and the draft filter of the Nachspielzeit all
-branch on it. Railway sets it too at runtime — measured 2026-11-29 with a probe
-PR, the deploy log read `production`; the docs do not say so — which makes the
-script's own setting redundant there, but it keeps a local `pnpm start` right
-and does not lean on undocumented host behaviour. The build does not need it:
-`vite build` runs in production mode either way.
+The image (`Dockerfile`) is node plus the Litestream binary. Its start,
+`apps/web/scripts/start.sh`, migrates the chat database and then runs
+`node server.js` — under Litestream in production only, see
+[Chat database](#chat-database).
+
+The image sets `NODE_ENV=production` (`ENV` in the Dockerfile), and so does
+`pnpm start` for a local run: the server, React and the draft filter of the
+Nachspielzeit all branch on it. Railway sets it too at runtime — measured
+2026-11-29 with a probe PR; the docs do not say so — so the image does not lean
+on undocumented host behaviour. The build does not need it: `vite build` runs
+in production mode either way.
 
 Railway injects its own `PORT`; `server.js` uses whatever it is given, so a
 manually set `PORT` variable in the dashboard is dead weight rather than a bug
@@ -85,9 +91,49 @@ local development.
 to every logged-in player. It goes away when the chat ships.
 
 `CHAT_DATABASE_PATH` is where the chat's SQLite file lives, relative to
-`apps/web`. Until production has a volume for it, leave it unset — the file
-then sits in the container and starts empty after every deploy, which is fine
-behind `CHAT=admins` (see `decisions/01-chat.md`).
+`apps/web` or absolute. Production sets it to the volume, `/data/chat.db`;
+everywhere else it stays unset — see [Chat database](#chat-database).
+
+### Litestream — production only
+
+| Variable                       | Description                                          |
+| ------------------------------ | ---------------------------------------------------- |
+| `LITESTREAM_BUCKET`            | R2 bucket of the backup; set, it turns Litestream on |
+| `LITESTREAM_ENDPOINT`          | `https://<account id>.r2.cloudflarestorage.com`      |
+| `LITESTREAM_ACCESS_KEY_ID`     | R2 API token, access key id (secret)                 |
+| `LITESTREAM_SECRET_ACCESS_KEY` | R2 API token, secret access key (secret)             |
+
+**Never in `pr-base`.** A preview with these would replicate its empty chat
+database over production's backup. `start.sh` refuses to run Litestream unless
+Railway's `RAILWAY_ENVIRONMENT_NAME` is `production`, but that is the second
+line of defence, not the first.
+
+## Chat database
+
+The chat has its own SQLite file (`decisions/01-chat.md`), opened and migrated
+by the app itself — `start.sh` runs the migrations once more before the server
+starts, so the file exists before Litestream watches it.
+
+- **production** — a Railway volume on `/data`, `CHAT_DATABASE_PATH=/data/chat.db`,
+  Litestream replicating it to R2 (`apps/web/litestream.yml`). On start, a
+  missing file is restored from R2 first; with no backup yet, it starts empty.
+  The price of the volume: a few seconds' downtime per deploy, since Railway
+  lets only one deployment mount it at a time.
+- **pr-base and the previews** — no volume, no Litestream. The file sits in
+  the container and every deploy starts with an empty chat, on purpose.
+
+**Emptying the chat** (until it opens to everyone):
+
+```bash
+railway ssh                 # into the production service
+pnpm chat:clear             # shows how many messages and read states there are
+pnpm chat:clear --yes       # deletes them
+```
+
+A plain `delete`: Litestream replicates it like any other write, and the ids
+carry on. Open chats keep showing the old messages until they are reloaded.
+Do not delete the file instead — that needs a restart, and the R2 replica would
+bring it back on the next start of an empty volume.
 
 ## First-deploy bootstrap
 
