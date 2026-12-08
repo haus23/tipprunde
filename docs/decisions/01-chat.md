@@ -142,7 +142,11 @@ kept as it was.
 > - **Decided here — a first-time reader's badge:** someone without a login
 >   and without a stored read state starts at the newest message, so the
 >   badge counts what arrives from then on rather than the whole history.
->   A full badge on the first visit would be noise, not an invitation.
+>   A full badge on the first visit would be noise, not an invitation. The
+>   same holds with a login: an account without a `read_state` row gets one
+>   on its first page, set to the newest message (`getChatSummary`) — found
+>   in the PR environment, where logging in after reading anonymously showed
+>   the whole history as unread.
 > - Checked locally with `CHAT=public`, without and with a login: hiding and
 >   showing on wide screens survives a reload, the badge counts from
 >   `localStorage`, the "Neu" line stands, sending and the read state answer

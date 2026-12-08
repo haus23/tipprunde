@@ -67,7 +67,17 @@ export async function getChatSummary(user: User | null): Promise<ChatSummary | n
   if (!access) return null;
   if (!canWriteChat(user)) return { canWrite: false, unread: 0, lastReadId: null };
   const chat = await getChatDb();
-  const lastReadId = (await getReadState.run(chat, { user_id: user.id }))?.last_read_id ?? 0;
+  const state = await getReadState.run(chat, { user_id: user.id });
+  if (!state) {
+    // A first-time reader starts at the newest message, as readers without a
+    // login do (docs/decisions/01-chat.md) — no badge counting the whole
+    // history. Stored at once, so the count runs from here on every device.
+    const [newest] = await listMessages.run(chat, { before: Number.MAX_SAFE_INTEGER, limit: 1 });
+    const lastReadId = newest?.id ?? 0;
+    await markRead.run(chat, { user_id: user.id, last_read_id: lastReadId });
+    return { canWrite: true, unread: 0, lastReadId };
+  }
+  const lastReadId = state.last_read_id;
   const { unread } = await countUnread.run(chat, { after: lastReadId, user_id: user.id });
   return { canWrite: true, unread, lastReadId };
 }
