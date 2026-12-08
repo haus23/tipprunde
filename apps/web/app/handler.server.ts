@@ -4,11 +4,9 @@ import type { Duplex } from "node:stream";
 import { createRequestListener } from "@remix-run/node-fetch-server";
 import { createRequestHandler, RouterContextProvider, type ServerBuild } from "react-router";
 
-import { chatAccess } from "#/lib/chat.server.ts";
-import { acceptChatSocket, CHAT_SOCKET_PATH, refuseChatSocket } from "#/lib/chat/live.server.ts";
+import { acceptChatSocket, refuseChatSocket } from "#/lib/chat/live.server.ts";
 import { userContext } from "#/lib/context.ts";
 import { reportServerError } from "#/lib/error-report.server.ts";
-import { getSessionUser } from "#/lib/session.server.ts";
 
 // The app's request handling, as a plain Node listener — not a server: it
 // starts nothing and listens nowhere, `../server.js` does that. Built by Vite as part
@@ -73,21 +71,19 @@ export const handleRequest: RequestListener = createRequestListener(
 /**
  * The chat's WebSocket upgrade, run by `../server.js` for `CHAT_SOCKET_PATH`
  * (every other upgrade — Vite's HMR in development — is not passed here).
- * The same gate as reading `/chat`: whoever the chat flag lets read — at
- * `public` also readers without a login. The socket only ever pushes.
+ * Open to everyone, as reading `/chat` is — readers without a login
+ * included. The socket only ever pushes; sending goes through `/chat`, which
+ * wants a session.
  *
- * Two checks before the session:
- * - **Origin.** A WebSocket is not bound by the same-origin policy, and a
- *   handshake carries the browser's cookies — so another site's page could
- *   open one in a logged-in player's name. Only a handshake from this host
- *   is taken. Behind Railway's proxy the public host is `X-Forwarded-Host`,
- *   trusted as `handleRequest` trusts it.
+ * Two checks:
+ * - **Origin.** A WebSocket is not bound by the same-origin policy, so any
+ *   site's page could open one and live off this server's pushes. Only a
+ *   handshake from this host is taken. Behind Railway's proxy the public
+ *   host is `X-Forwarded-Host`, trusted as `handleRequest` trusts it.
  * - **Errors on the raw socket**, before `ws` has it, must not reach the
  *   process.
  *
- * A socket opened stays open past a logout or a revoked session: it only
- * ever receives what the same player could read a moment before, and the
- * next page load closes it.
+ * Async for `../server.js`, which awaits it and catches what it throws.
  */
 export async function handleUpgrade(
   req: IncomingMessage,
@@ -107,12 +103,6 @@ export async function handleUpgrade(
     originHost = undefined;
   }
   if (!host || originHost !== host) return refuseChatSocket(socket, 403, "Forbidden");
-
-  const request = new Request(new URL(req.url ?? CHAT_SOCKET_PATH, `http://${host}`), {
-    headers: { cookie: req.headers.cookie ?? "" },
-  });
-  const user = await getSessionUser(request).catch(() => null);
-  if (!chatAccess(user)) return refuseChatSocket(socket, 401, "Unauthorized");
 
   acceptChatSocket(req, socket, head);
 }

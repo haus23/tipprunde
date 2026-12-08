@@ -7,8 +7,8 @@ Describes the header contents, the navigation strategy, and the planned chat
 panel's docked/drawer behaviour. Breakpoint _values_ live in
 [tokens.md](./tokens.md); this doc describes how the shell uses them.
 
-Built today: header, nav, color-scheme toggle, user area. The chat panel is
-begun behind the `CHAT` flag, on mocked data — see
+Built today: header, nav, color-scheme toggle, user area, and the chat panel
+(open to everyone since 4.0.0) — see
 [01-chat.md](./decisions/01-chat.md) and "Chat as a layout citizen" below. View
 Transitions were considered and postponed — see "View Transitions — postponed"
 below.

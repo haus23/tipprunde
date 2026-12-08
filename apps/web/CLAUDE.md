@@ -18,7 +18,7 @@ This app reads and writes the DB with drizzle-orm. No drizzle-kit setup here.
 
 **App directory layout (`app/`):**
 
-- `handler.server.ts` — The app's request handler, run by `../server.js`: React Router's handler plus `trustProxy` and the production error hook. Not a page, not a route; also `handleUpgrade`, the chat's WebSocket (origin and session checked, then `lib/chat/live.server.ts`)
+- `handler.server.ts` — The app's request handler, run by `../server.js`: React Router's handler plus `trustProxy` and the production error hook. Not a page, not a route; also `handleUpgrade`, the chat's WebSocket (origin checked, then `lib/chat/live.server.ts`)
 - `root.tsx` — Document only (html/head, color scheme attribute, last-resort error boundary) + session middleware. No visible chrome.
 - `routes.ts` — Programmatic route config (RouteConfig). The folder mirrors the URL tree: `routes/public/*` serves the root, `routes/manager/*` serves `/manager`, and `routes/_resources/*` holds the endpoint routes (no UI, targeted by forms and fetchers)
 - An `_` prefix marks a file that is **not a page of its own** — `_layout.tsx`, `_not-found.tsx`, and co-located private components like `spiele/_match-switch.tsx`. Anything without it is a URL you can visit
@@ -108,11 +108,6 @@ mail and code settings, not just the DB:
 `ALERT_EMAIL` is production-only — `app/handler.server.ts` injects the error hook only
 when `NODE_ENV` is `production`, so errors in development go to the console even
 with the variable in `.env`.
-
-`CHAT` is the chat's feature flag while it is being rolled out (unset = off,
-`admins`, `users`, `public` — readers without a login get it read-only) — see
-`lib/chat.server.ts`. Set `CHAT=admins` locally to see it; the launch config
-`web-chat-public` starts the dev server with `CHAT=public`.
 
 `CHAT_DATABASE_PATH` — the chat's SQLite file (default `data/chat.db`, ignored).
 The chat database uses **Reylo, not Drizzle**: schema and migrations in

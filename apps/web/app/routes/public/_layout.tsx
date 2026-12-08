@@ -120,7 +120,7 @@ function PublicShell({
   children,
 }: {
   user: User | null;
-  /** Null while the chat is off for this user (the flag decides). */
+  /** Null only in the error boundary, when this layout's loader did not run. */
   chat: ChatSummary | null;
   /** The docked column is shown on wide screens — from the cookie, see lib/chat/dock.ts. */
   chatDock: boolean;

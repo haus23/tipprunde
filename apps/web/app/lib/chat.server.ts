@@ -13,44 +13,16 @@ import type { User } from "./context.ts";
 import { db } from "./db.server.ts";
 
 /**
- * Feature flag while the chat is being rolled out (see
- * docs/decisions/01-chat.md). Set `CHAT` per environment:
- *
- * - unset → off for everyone
- * - `admins` → admins only, so the work in progress can ride along on `main`
- *   and be tried on a real phone in production without anyone else seeing it
- * - `users` → every logged-in player reads and writes
- * - `public` → everyone reads, logged-in players write — readers without a
- *   login get the chat read-only
- *
- * The flag goes away when the chat ships.
+ * Who may do what (docs/decisions/01-chat.md): everyone reads — readers
+ * without a login get the chat read-only, as an invitation to log in — and
+ * logged-in players write, with their read state kept on the server.
  */
-const CHAT = process.env["CHAT"];
-
-/** What a user may do in the chat: read only, or read and write. */
-export type ChatAccess = "read" | "write";
-
-/** Null while the chat is off for this user. */
-export function chatAccess(user: User | null): ChatAccess | null {
-  switch (CHAT) {
-    case "public":
-      return user ? "write" : "read";
-    case "users":
-      return user ? "write" : null;
-    case "admins":
-      return user?.role === "admin" ? "write" : null;
-    default:
-      return null;
-  }
-}
-
-/** Sending and the server-side read state: a logged-in user the flag lets in. */
 export function canWriteChat(user: User | null): user is User {
-  return chatAccess(user) === "write";
+  return user !== null;
 }
 
 export type ChatSummary = {
-  /** Logged in and let in: may send, and the read state is kept on the server. */
+  /** Logged in: may send, and the read state is kept on the server. */
   canWrite: boolean;
   /** Messages from others the user has not seen yet — drives the header badge. */
   unread: number;
@@ -61,10 +33,8 @@ export type ChatSummary = {
   lastReadId: number | null;
 };
 
-/** For the shell, on every page: null while the chat is off for this user. */
-export async function getChatSummary(user: User | null): Promise<ChatSummary | null> {
-  const access = chatAccess(user);
-  if (!access) return null;
+/** For the shell, on every page. */
+export async function getChatSummary(user: User | null): Promise<ChatSummary> {
   if (!canWriteChat(user)) return { canWrite: false, unread: 0, lastReadId: null };
   const chat = await getChatDb();
   const state = await getReadState.run(chat, { user_id: user.id });
