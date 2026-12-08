@@ -121,13 +121,22 @@ starts, so the file exists before Litestream watches it.
 - **pr-base and the previews** — no volume, no Litestream. The file sits in
   the container and every deploy starts with an empty chat, on purpose.
 
-**Emptying the chat** (until it opens to everyone):
+**Emptying the chat** (done once, right before it opened to everyone — kept
+for a reset):
 
 ```bash
 railway ssh                 # into the production service
-pnpm chat:clear             # shows how many messages and read states there are
+export "$(tr '\0' '\n' < /proc/1/environ | grep '^PATH=')"
+pnpm chat:clear             # shows the file, the messages and read states
 pnpm chat:clear --yes       # deletes them
 ```
+
+The `railway ssh` shell does not get the image's `PATH`, so `node` (under
+`/pnpm/bin`, where `pnpm runtime set node` puts it) is not found; the
+`export` takes the `PATH` of the running server. Check the first line before
+`--yes`: it must name `/data/chat.db`. A bare `data/chat.db` means
+`CHAT_DATABASE_PATH` is missing in the shell too — fetch it the same way —
+or the script empties a fresh file in the container instead of the volume.
 
 A plain `delete`: Litestream replicates it like any other write, and the ids
 carry on. Open chats keep showing the old messages until they are reloaded.

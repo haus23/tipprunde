@@ -1,6 +1,6 @@
-// Empties the chat: every message and every read state. For the time before
-// the chat opens to everyone — run in the container (`railway ssh`), see
-// docs/deployment.md. A plain delete, so Litestream replicates it like any
+// Empties the chat: every message and every read state. Run once before the
+// chat opened to everyone, kept for a reset — in the container (`railway
+// ssh`, mind the `PATH`), see docs/deployment.md. A plain delete, so Litestream replicates it like any
 // other write. `sqlite_sequence` stays: ids carry on, and a browser that still
 // knows an old id never mistakes a new message for one it has read.
 //
