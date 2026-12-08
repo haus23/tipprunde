@@ -74,7 +74,6 @@ distinction, but the split still matters for where a value may be written down:
 | `SESSION_DURATION_REMEMBER` | `2592000`          | Lifetime with "angemeldet bleiben" |
 | `FROM_EMAIL`                | `hallo@runde.tips` | Sender of the login code mail      |
 | `ALERT_EMAIL`               | —                  | Where server errors are mailed     |
-| `CHAT`                      | —                  | Chat: `admins`, `users`, `public`  |
 | `CHAT_DATABASE_PATH`        | `data/chat.db`     | The chat's SQLite file             |
 
 The login flow needs all of them, not just the database pair: without
@@ -86,11 +85,9 @@ a mailbox nobody reads, which is worse than none. Unset, errors are logged and
 no mail goes out. It is only read by the custom server, so it does nothing in
 local development.
 
-`CHAT` is the chat's feature flag while it is rolled out (see
-`decisions/01-chat.md`): unset is off, `admins` shows it to admins only,
-`users` to every logged-in player, `public` to everyone — read-only without a
-login. `on`, the old name for `users`, is gone: it now means off. The flag goes
-away when the chat ships.
+`CHAT`, the chat's rollout flag, is gone since 4.0.0 (see
+`decisions/01-chat.md`): the chat is on for everyone, read-only without a
+login. A leftover variable in an environment does nothing and can be deleted.
 
 `CHAT_DATABASE_PATH` is where the chat's SQLite file lives, relative to
 `apps/web` or absolute. Production sets it to the volume, `/data/chat.db`;
@@ -124,13 +121,22 @@ starts, so the file exists before Litestream watches it.
 - **pr-base and the previews** — no volume, no Litestream. The file sits in
   the container and every deploy starts with an empty chat, on purpose.
 
-**Emptying the chat** (until it opens to everyone):
+**Emptying the chat** (done once, right before it opened to everyone — kept
+for a reset):
 
 ```bash
 railway ssh                 # into the production service
-pnpm chat:clear             # shows how many messages and read states there are
+export "$(tr '\0' '\n' < /proc/1/environ | grep '^PATH=')"
+pnpm chat:clear             # shows the file, the messages and read states
 pnpm chat:clear --yes       # deletes them
 ```
+
+The `railway ssh` shell does not get the image's `PATH`, so `node` (under
+`/pnpm/bin`, where `pnpm runtime set node` puts it) is not found; the
+`export` takes the `PATH` of the running server. Check the first line before
+`--yes`: it must name `/data/chat.db`. A bare `data/chat.db` means
+`CHAT_DATABASE_PATH` is missing in the shell too — fetch it the same way —
+or the script empties a fresh file in the container instead of the volume.
 
 A plain `delete`: Litestream replicates it like any other write, and the ids
 carry on. Open chats keep showing the old messages until they are reloaded.

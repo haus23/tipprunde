@@ -5,7 +5,7 @@ import { Suspense, lazy, useEffect, useRef } from "react";
 import { useChat } from "./store.tsx";
 
 // The panel's code loads on first use, not with every page: most visitors
-// never open the chat, and while it is behind the flag most never can.
+// never open the chat.
 const loadPanel = () => import("./panel.tsx");
 const ChatPanel = lazy(loadPanel);
 

@@ -1,5 +1,44 @@
 # Changelog
 
+## v4.0.0
+
+[compare changes](https://github.com/haus23/tipprunde/compare/v3.13.0...v4.0.0)
+
+### 🚀 Enhancements
+
+- **chat:** Chat database with Reylo — schema, queries, migrations ([4fe11a0](https://github.com/haus23/tipprunde/commit/4fe11a0))
+- **chat:** Talk to the chat database (step 2) ([91b65ac](https://github.com/haus23/tipprunde/commit/91b65ac))
+- **chat:** Live messages over a WebSocket (step 3) ([5f612b9](https://github.com/haus23/tipprunde/commit/5f612b9))
+- **chat:** The chat's data lives in the shell (step 3b) ([c306d17](https://github.com/haus23/tipprunde/commit/c306d17))
+- **chat:** Keep the chat database — volume and Litestream (step 4) ([5f77c6c](https://github.com/haus23/tipprunde/commit/5f77c6c))
+- **chat:** Flag stages, hiding the column, reading without a login ([4091b45](https://github.com/haus23/tipprunde/commit/4091b45))
+- **chat:** The docked column starts hidden until opened ([60b6bdc](https://github.com/haus23/tipprunde/commit/60b6bdc))
+- **chat:** Open the chat to everyone — the flag is gone ([5931376](https://github.com/haus23/tipprunde/commit/5931376))
+
+### 🩹 Fixes
+
+- **web:** Cache public files a day, not a year ([80011a5](https://github.com/haus23/tipprunde/commit/80011a5))
+- **chat:** A first-time reader with a login starts at the newest message ([27c7466](https://github.com/haus23/tipprunde/commit/27c7466))
+- **chat:** A browser read state past the newest message falls back to it ([9b7a59f](https://github.com/haus23/tipprunde/commit/9b7a59f))
+
+### 💅 Refactors
+
+- **web:** Server/app.ts becomes app/handler.server.ts ([e6bb052](https://github.com/haus23/tipprunde/commit/e6bb052))
+
+### 📖 Documentation
+
+- **chat:** The PATH in a railway ssh shell when emptying the chat ([5b5e143](https://github.com/haus23/tipprunde/commit/5b5e143))
+
+### 📦 Build
+
+- **web:** Serve development through the custom server ([511e2aa](https://github.com/haus23/tipprunde/commit/511e2aa))
+
+### 🏡 Chore
+
+- Node 26.14 and pnpm 12.26 ([bfd4085](https://github.com/haus23/tipprunde/commit/bfd4085))
+- Link drizzle-kit's agent skill through pnpm ([4c48957](https://github.com/haus23/tipprunde/commit/4c48957))
+- Drop the TanStack Intent skill lookup ([ce80d88](https://github.com/haus23/tipprunde/commit/ce80d88))
+
 ## v3.13.0
 
 [compare changes](https://github.com/haus23/tipprunde/compare/v3.12.1...v3.13.0)

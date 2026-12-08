@@ -92,8 +92,7 @@ type ProviderProps = {
 };
 
 /**
- * The chat's data layer, held by the public shell for every user the chat is
- * on for — so the connection and the unread count live from the first page
+ * The chat's data layer, held by the public shell for every reader — so the connection and the unread count live from the first page
  * view, not only once the panel was opened (on a phone, the badge in the
  * header is the only sign of the chat until then). The panel, still loaded
  * lazily, only shows what this holds.

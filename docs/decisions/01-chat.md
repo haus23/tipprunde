@@ -1,6 +1,6 @@
 # In-App Chat — Plan
 
-**Status: UI begun on mocked data, behind a feature flag (2026-11-26).**
+**Status: open to everyone since 4.0.0 (2026-12-08) — the `CHAT` flag is gone.**
 This doc records the architecture decisions and reasoning from the 2026-07
 discussion so the feature can start without re-deriving them. The dated
 updates below take precedence over the original text further down, which is
@@ -119,6 +119,16 @@ kept as it was.
 >   copied into messages:** players are never deleted, only inactive, and
 >   renames happen (a suffix added when a second "Kay" joins) — the history
 >   should show today's name. Your own user comes from the session.
+
+> **Update 2026-12-08, last: the chat opens (4.0.0).** The flag is gone; the
+> code fixes what `public` was: everyone reads — readers without a login
+> read-only, as the invitation decided on 2026-12-05 — and logged-in
+> players write. `chatAccess` is gone with it; `canWriteChat(user)` is
+> simply "logged in". `/chat` and the WebSocket take everyone (the socket
+> keeps the origin check, no longer looks at the session); sending and the
+> read state want a session, as before. The production chat is emptied
+> with `pnpm chat:clear --yes` right before the merge, so it opens without
+> the test messages. A `CHAT` variable left in an environment does nothing.
 
 > **Update 2026-12-08: the flag stages, hiding, and reading without a login
 > (the UI step).** Still behind the flag; built as decided on 2026-12-05.

@@ -2,7 +2,6 @@ import {
   CHAT_BODY_MAX,
   CHAT_PAGE_MAX,
   canWriteChat,
-  chatAccess,
   loadChatPage,
   loadNewerMessages,
   markChatRead,
@@ -19,9 +18,9 @@ import type { Route } from "./+types/chat";
  * panel asks for what is new when it opens, when the reader comes back, and
  * with each message it sends (docs/decisions/01-chat.md, step 2).
  *
- * Reading for everyone the flag lets in — at `public` that includes readers
- * without a login. Writing (sending, the read state) only with a session the
- * flag lets in, checked here and not just hidden in the UI. Resource routes
+ * Reading for everyone, readers without a login included. Writing (sending,
+ * the read state) only with a session, checked here and not just hidden in
+ * the UI. Resource routes
  * skip React Router's CSRF check, but the session cookie is `SameSite=Lax`,
  * so a cross-site POST never carries it and fails the gate here.
  *
@@ -44,10 +43,7 @@ function positiveInt(value: string | null): number | undefined {
  * `?after=<id>` — what is new since that message.
  * `?before=<id>&limit=<n>` — the page before it; without `before`, the latest.
  */
-export async function loader({ request, context }: Route.LoaderArgs) {
-  const user = context.get(userContext);
-  if (!chatAccess(user)) return new Response("Not Found", { status: 404, headers: HEADERS });
-
+export async function loader({ request }: Route.LoaderArgs) {
   const params = new URL(request.url).searchParams;
   const after = positiveInt(params.get("after"));
   if (after !== undefined) {
