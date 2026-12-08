@@ -9,11 +9,12 @@ export const CHAT_DOCK_COOKIE = "__chat-dock";
 
 const MAX_AGE = 60 * 60 * 24 * 365;
 
-/** With a choice made, it wins; without one, shown with a login, hidden without. */
-export function isDockShown(cookie: string | null | undefined, loggedIn: boolean): boolean {
-  if (cookie === "shown") return true;
-  if (cookie === "hidden") return false;
-  return loggedIn;
+/**
+ * Hidden until the reader opens it — with a login or without: the chat stays
+ * a click away and the page keeps its full width until someone asks for it.
+ */
+export function isDockShown(cookie: string | null | undefined): boolean {
+  return cookie === "shown";
 }
 
 /** Stores the choice, in the browser. */
