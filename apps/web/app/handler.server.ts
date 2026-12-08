@@ -4,7 +4,7 @@ import type { Duplex } from "node:stream";
 import { createRequestListener } from "@remix-run/node-fetch-server";
 import { createRequestHandler, RouterContextProvider, type ServerBuild } from "react-router";
 
-import { isChatEnabled } from "#/lib/chat.server.ts";
+import { chatAccess } from "#/lib/chat.server.ts";
 import { acceptChatSocket, CHAT_SOCKET_PATH, refuseChatSocket } from "#/lib/chat/live.server.ts";
 import { userContext } from "#/lib/context.ts";
 import { reportServerError } from "#/lib/error-report.server.ts";
@@ -73,7 +73,8 @@ export const handleRequest: RequestListener = createRequestListener(
 /**
  * The chat's WebSocket upgrade, run by `../server.js` for `CHAT_SOCKET_PATH`
  * (every other upgrade — Vite's HMR in development — is not passed here).
- * The same gate as `/chat`: a session the chat flag lets in.
+ * The same gate as reading `/chat`: whoever the chat flag lets read — at
+ * `public` also readers without a login. The socket only ever pushes.
  *
  * Two checks before the session:
  * - **Origin.** A WebSocket is not bound by the same-origin policy, and a
@@ -111,7 +112,7 @@ export async function handleUpgrade(
     headers: { cookie: req.headers.cookie ?? "" },
   });
   const user = await getSessionUser(request).catch(() => null);
-  if (!isChatEnabled(user)) return refuseChatSocket(socket, 401, "Unauthorized");
+  if (!chatAccess(user)) return refuseChatSocket(socket, 401, "Unauthorized");
 
   acceptChatSocket(req, socket, head);
 }

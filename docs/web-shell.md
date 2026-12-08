@@ -138,6 +138,15 @@ every other view. See
 > - Only for users who have the chat; everyone else keeps the 896px page as
 >   it was. Pages wider than that (Verlauf, `max-w-5xl`) shrink to the column.
 
+> **Update 2026-12-08: built as decided below.** The 💬 button is in the
+> header on every width; on wide screens it shows and hides the column, below
+> that it opens the drawer. The choice is the `__chat-dock` cookie
+> (`lib/chat/dock.ts`), written by the browser; the layout's loader reads it,
+> so the server render reserves the column or does not. Hidden, the chat is
+> a drawer on every width (a `#chat` link still opens it). Without a login
+> the right cluster holds three 32px buttons — chat, scheme, login — and
+> below 360px their gaps close, or the header would outgrow a 320px screen.
+
 > **Update 2026-12-05: hideable, and visible without a login** (decided, not
 > built; details in [01-chat.md](./decisions/01-chat.md)). The 💬 button
 > stays in the header on every width and toggles the docked column too —

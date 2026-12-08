@@ -13,40 +13,63 @@ import type { User } from "./context.ts";
 import { db } from "./db.server.ts";
 
 /**
- * Feature flag while the chat is being built (see docs/decisions/01-chat.md).
- * Set `CHAT` per environment:
+ * Feature flag while the chat is being rolled out (see
+ * docs/decisions/01-chat.md). Set `CHAT` per environment:
  *
  * - unset → off for everyone
  * - `admins` → admins only, so the work in progress can ride along on `main`
  *   and be tried on a real phone in production without anyone else seeing it
- * - `on` → every logged-in player
+ * - `users` → every logged-in player reads and writes
+ * - `public` → everyone reads, logged-in players write — readers without a
+ *   login get the chat read-only
  *
- * Planned stages beyond these: `users` in place of `on`, and `public`, which
- * opens the chat read-only to readers without a login — the very last step.
- * Until then the chat is for logged-in players only. The flag goes away when
- * the chat ships.
+ * The flag goes away when the chat ships.
  */
 const CHAT = process.env["CHAT"];
 
-export function isChatEnabled(user: User | null): user is User {
-  if (!user) return false;
-  return CHAT === "on" || (CHAT === "admins" && user.role === "admin");
+/** What a user may do in the chat: read only, or read and write. */
+export type ChatAccess = "read" | "write";
+
+/** Null while the chat is off for this user. */
+export function chatAccess(user: User | null): ChatAccess | null {
+  switch (CHAT) {
+    case "public":
+      return user ? "write" : "read";
+    case "users":
+      return user ? "write" : null;
+    case "admins":
+      return user?.role === "admin" ? "write" : null;
+    default:
+      return null;
+  }
+}
+
+/** Sending and the server-side read state: a logged-in user the flag lets in. */
+export function canWriteChat(user: User | null): user is User {
+  return chatAccess(user) === "write";
 }
 
 export type ChatSummary = {
+  /** Logged in and let in: may send, and the read state is kept on the server. */
+  canWrite: boolean;
   /** Messages from others the user has not seen yet — drives the header badge. */
   unread: number;
-  /** How far the user has read: the "Neu" line and the unread count start here. */
-  lastReadId: number;
+  /**
+   * How far the user has read: the "Neu" line and the unread count start
+   * here. Null without a login — the read state then lives in the browser.
+   */
+  lastReadId: number | null;
 };
 
 /** For the shell, on every page: null while the chat is off for this user. */
 export async function getChatSummary(user: User | null): Promise<ChatSummary | null> {
-  if (!isChatEnabled(user)) return null;
+  const access = chatAccess(user);
+  if (!access) return null;
+  if (!canWriteChat(user)) return { canWrite: false, unread: 0, lastReadId: null };
   const chat = await getChatDb();
   const lastReadId = (await getReadState.run(chat, { user_id: user.id }))?.last_read_id ?? 0;
   const { unread } = await countUnread.run(chat, { after: lastReadId, user_id: user.id });
-  return { unread, lastReadId };
+  return { canWrite: true, unread, lastReadId };
 }
 
 /** A page of history, never more than this many messages. */

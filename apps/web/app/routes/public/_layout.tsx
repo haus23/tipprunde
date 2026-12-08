@@ -15,8 +15,10 @@ import {
 import { championshipBasePath } from "#/components/championship-scope.tsx";
 import { ColorSchemeToggle } from "#/components/color-scheme-toggle.tsx";
 import { type ChatSummary, getChatSummary } from "#/lib/chat.server.ts";
+import { CHAT_DOCK_COOKIE, isDockShown, storeDockShown } from "#/lib/chat/dock.ts";
 import type { User } from "#/lib/context.ts";
 import { userContext } from "#/lib/context.ts";
+import { getCookie } from "#/lib/cookies.server.ts";
 import type { loader as rootLoader } from "#/root.tsx";
 
 import type { Route } from "./+types/_layout";
@@ -51,14 +53,18 @@ export const links: Route.LinksFunction = () => [
   { rel: "preload", href: antonLatin, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
 ];
 
-export async function loader({ context }: Route.LoaderArgs) {
+export async function loader({ request, context }: Route.LoaderArgs) {
   const user = context.get(userContext);
-  return { user, chat: await getChatSummary(user) };
+  return {
+    user,
+    chat: await getChatSummary(user),
+    chatDock: isDockShown(getCookie(request, CHAT_DOCK_COOKIE), !!user),
+  };
 }
 
 export default function PublicLayout({ loaderData }: Route.ComponentProps) {
   return (
-    <PublicShell user={loaderData.user} chat={loaderData.chat}>
+    <PublicShell user={loaderData.user} chat={loaderData.chat} chatDock={loaderData.chatDock}>
       <Outlet />
     </PublicShell>
   );
@@ -76,7 +82,11 @@ export function ErrorBoundary() {
   const isNotFound = isRouteErrorResponse(error) && error.status === 404;
 
   return (
-    <PublicShell user={root?.user ?? null} chat={layout?.chat ?? null}>
+    <PublicShell
+      user={root?.user ?? null}
+      chat={layout?.chat ?? null}
+      chatDock={layout?.chatDock ?? false}
+    >
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-center">
         <title>{isNotFound ? "Seite nicht gefunden · runde.tips" : "Fehler · runde.tips"}</title>
         <h1 className="poster-title text-2xl">
@@ -106,11 +116,14 @@ export function ErrorBoundary() {
 function PublicShell({
   user,
   chat,
+  chatDock,
   children,
 }: {
   user: User | null;
-  /** Null while the chat is off for this user (flag, or not logged in). */
+  /** Null while the chat is off for this user (the flag decides). */
   chat: ChatSummary | null;
+  /** The docked column is shown on wide screens — from the cookie, see lib/chat/dock.ts. */
+  chatDock: boolean;
   children: React.ReactNode;
 }) {
   // The nav follows whichever championship is in scope, so browsing an archived
@@ -142,13 +155,19 @@ function PublicShell({
   // Read from where the router is heading, not where it is: a close waits on
   // that revalidation, and the drawer should not wait with it.
   const target = useNavigation().location ?? location;
-  const chatOpen = !!chat && !!user && hydrated && target.hash === "#chat";
+  const chatOpen = !!chat && hydrated && target.hash === "#chat";
 
-  // From the `dock` breakpoint the chat is a column beside the content, always
-  // there: no overlay, so nothing goes inert, nothing locks, no toggle. The
-  // breakpoint lives in CSS too (`dock:`), which places everything from the
-  // server render on; this copy only switches the overlay's behaviour.
-  const docked = useMediaQuery(DOCK_QUERY) && !!chat && !!user;
+  // From the `dock` breakpoint the chat is a column beside the content: no
+  // overlay, so nothing goes inert, nothing locks. The breakpoint lives in
+  // CSS too (`dock:`), which places everything from the server render on;
+  // this copy only switches the overlay's behaviour. The reader can hide the
+  // column with the header's 💬 — the choice sits in a cookie, so the server
+  // render already knows (lib/chat/dock.ts). Changed here, it holds until the
+  // loader brings the same value back.
+  const [dockChoice, setDockChoice] = useState<boolean | null>(null);
+  const dockShown = !!chat && (dockChoice ?? chatDock);
+  const wide = useMediaQuery(DOCK_QUERY);
+  const docked = wide && dockShown;
   const overlayOpen = chatOpen && !docked;
 
   // Mounted on first open (or once docked), then kept — see ChatDrawer.
@@ -214,9 +233,18 @@ function PublicShell({
   // axis. (A centred content-and-chat pair below a full-width header was
   // tried first: on a laptop-wide window the space it left right of the chat
   // read as a deliberate gap.)
-  const hasChat = chat && user;
-  const dockHeader = hasChat && "dock:mr-96";
-  const dockMain = hasChat && "dock:pr-[25rem]";
+  const dockHeader = dockShown && "dock:mr-96";
+  const dockMain = dockShown && "dock:pr-[25rem]";
+
+  // The 💬 button: on wide screens it shows and hides the column, below that
+  // it opens and closes the drawer.
+  function toggleChat() {
+    if (wide && !chatOpen) {
+      setDockChoice(!dockShown);
+      storeDockShown(!dockShown);
+    } else if (chatOpen) closeChat();
+    else openChat();
+  }
 
   const shell = (
     <>
@@ -263,13 +291,15 @@ function PublicShell({
                 </PublicNavLink>
               ))}
             </nav>
-            {/* Right: scheme + user */}
-            <div className="col-start-3 flex items-center justify-end gap-1">
-              {chat && user && (
+            {/* Right: chat, scheme (logged out), user. Below 360px the three
+                32px buttons of a reader without a login close up, or the
+                row would outgrow a 320px screen by a few pixels. */}
+            <div className="col-start-3 flex items-center justify-end gap-1 max-[360px]:gap-0">
+              {chat && (
                 <ChatToggle
                   ref={chatToggleRef}
-                  open={overlayOpen}
-                  onToggle={() => (chatOpen ? closeChat() : openChat())}
+                  open={overlayOpen || docked}
+                  onToggle={toggleChat}
                 />
               )}
               {/* Logged out only — logged in, it is an entry in the user
@@ -282,10 +312,11 @@ function PublicShell({
         </header>
         <main className={cx("xs:px-4", dockMain)}>{children}</main>
       </div>
-      {chat && user && (
+      {chat && (
         <ChatDrawer
           open={chatOpen || docked}
           docked={docked}
+          dockable={dockShown}
           instant={chatOpenOnLoad}
           mounted={chatMounted}
           onClose={closeChat}
@@ -296,12 +327,13 @@ function PublicShell({
 
   // The chat's data — connection, messages, read state — for the header's
   // badge and the panel alike, from the first page view on. Keyed by the
-  // user: logging in as someone else starts afresh.
-  if (!chat || !user) return shell;
+  // user: logging in, out, or as someone else starts afresh.
+  if (!chat) return shell;
   return (
     <ChatProvider
-      key={user.id}
-      currentUserId={user.id}
+      key={user?.id ?? "reader"}
+      currentUserId={user?.id ?? null}
+      canWrite={chat.canWrite}
       initialLastReadId={chat.lastReadId}
       initialUnread={chat.unread}
     >
