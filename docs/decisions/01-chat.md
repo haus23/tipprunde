@@ -133,6 +133,11 @@ kept as it was.
 >   by the public layout's loader so the server render places the column.
 >   No cookie: shown with a login, hidden without one. Details in
 >   [web-shell.md](../web-shell.md).
+> - **Changed the same evening — hidden by default:** no cookie now means
+>   hidden for everyone, logged in or not; only opening the column writes
+>   `shown`. Asked for by the user once the column was live: the chat stays
+>   one click away, the page keeps its full width until someone wants the
+>   chat. A choice already stored keeps winning.
 > - **Without a login** (`public`): the same shell, store and panel, with
 >   "Zum Mitschreiben anmelden" (back to the same page after the login) in
 >   place of the composer. The read state lives in `localStorage`

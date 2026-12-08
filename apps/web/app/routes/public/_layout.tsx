@@ -58,7 +58,7 @@ export async function loader({ request, context }: Route.LoaderArgs) {
   return {
     user,
     chat: await getChatSummary(user),
-    chatDock: isDockShown(getCookie(request, CHAT_DOCK_COOKIE), !!user),
+    chatDock: isDockShown(getCookie(request, CHAT_DOCK_COOKIE)),
   };
 }
 

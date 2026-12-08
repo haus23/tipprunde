@@ -155,6 +155,10 @@ every other view. See
 > column is reserved, or not, before hydration; without a cookie the chat is
 > shown with a login and hidden without one. Readers without a login get the
 > chat read-only, as the very last step of the rollout.
+>
+> **Update 2026-12-08: hidden by default.** Without a cookie the column is
+> now hidden for everyone, a login or not; opening it once stores `shown`
+> (see [01-chat.md](./decisions/01-chat.md)).
 
 Chat is high priority and **always visible on wide screens** — it is a layout region,
 not a header action. The header "chat toggle" is only the narrow-screen affordance to
