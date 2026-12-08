@@ -1,6 +1,7 @@
 import { Button, cx } from "@tipprunde/ui";
 import { ArrowDownIcon, SendHorizontalIcon, XIcon } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router";
 
 import type { ChatMessage } from "#/lib/chat/types.ts";
 
@@ -33,6 +34,8 @@ function dayLabel(date: Date) {
 
 type Props = {
   open: boolean;
+  /** A column beside the page: always there, nothing to close. */
+  docked: boolean;
   onClose: () => void;
 };
 
@@ -46,10 +49,11 @@ type Props = {
  * the first page view on. What stays here is what needs the view: scrolling,
  * the "Neu" line, and what counts as read because it was on screen.
  */
-export default function ChatPanel({ open, onClose }: Props) {
+export default function ChatPanel({ open, docked, onClose }: Props) {
   const chat = useChat()!;
   const { messages, loaded, loadError, hasOlder, isLoadingOlder, lastReadId, unread } = chat;
-  const { currentUserId, loadOlder, markRead } = chat;
+  const { currentUserId, canWrite, loadOlder, markRead } = chat;
+  const location = useLocation();
 
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
@@ -167,8 +171,8 @@ export default function ChatPanel({ open, onClose }: Props) {
           intent="ghost"
           size="icon"
           onPress={onClose}
-          // Docked, the chat is always there — nothing to close.
-          className="dock:hidden m-0 size-8 p-0"
+          // Docked, the chat is always there — the header's 💬 hides it.
+          className={cx("m-0 size-8 p-0", docked && "hidden")}
         >
           <XIcon aria-hidden className="size-4" />
           <span className="sr-only">Chat schließen</span>
@@ -235,47 +239,61 @@ export default function ChatPanel({ open, onClose }: Props) {
           {sendError}
         </p>
       )}
-      <form
-        className="border-subtle flex shrink-0 items-end gap-2 border-t p-3"
-        onSubmit={(event) => {
-          event.preventDefault();
-          void send();
-        }}
-      >
-        <textarea
-          value={draft}
-          onChange={(event) => setDraft(event.target.value)}
-          onKeyDown={(event) => {
-            // Enter sends on a real keyboard; on touch screens it is a line
-            // break and the button sends, as in every messenger.
-            if (
-              event.key === "Enter" &&
-              !event.shiftKey &&
-              !event.nativeEvent.isComposing &&
-              !window.matchMedia("(pointer: coarse)").matches
-            ) {
-              event.preventDefault();
-              void send();
-            }
+      {canWrite ? (
+        <form
+          className="border-subtle flex shrink-0 items-end gap-2 border-t p-3"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void send();
           }}
-          rows={1}
-          aria-label="Nachricht"
-          placeholder="Nachricht"
-          // field-sizing grows the box with its text — progressive
-          // enhancement (not Baseline yet); without it the single row
-          // scrolls internally.
-          className="border-subtle bg-control placeholder:text-placeholder focus-visible:ring-accent [field-sizing:content] max-h-32 min-h-9 flex-1 resize-none rounded-md border px-3 py-1.5 text-base outline-none focus-visible:ring-2 sm:text-sm"
-        />
-        <Button
-          type="submit"
-          isDisabled={!draft.trim() || sending}
-          // Nothing to send reads as neutral, not as a faded accent.
-          className="disabled:bg-control disabled:text-subtle size-9 shrink-0 p-0 disabled:opacity-100"
         >
-          <SendHorizontalIcon aria-hidden className="size-4" />
-          <span className="sr-only">Senden</span>
-        </Button>
-      </form>
+          <textarea
+            value={draft}
+            onChange={(event) => setDraft(event.target.value)}
+            onKeyDown={(event) => {
+              // Enter sends on a real keyboard; on touch screens it is a line
+              // break and the button sends, as in every messenger.
+              if (
+                event.key === "Enter" &&
+                !event.shiftKey &&
+                !event.nativeEvent.isComposing &&
+                !window.matchMedia("(pointer: coarse)").matches
+              ) {
+                event.preventDefault();
+                void send();
+              }
+            }}
+            rows={1}
+            aria-label="Nachricht"
+            placeholder="Nachricht"
+            // field-sizing grows the box with its text — progressive
+            // enhancement (not Baseline yet); without it the single row
+            // scrolls internally.
+            className="border-subtle bg-control placeholder:text-placeholder focus-visible:ring-accent field-sizing-content max-h-32 min-h-9 flex-1 resize-none rounded-md border px-3 py-1.5 text-base outline-none focus-visible:ring-2 sm:text-sm"
+          />
+          <Button
+            type="submit"
+            isDisabled={!draft.trim() || sending}
+            // Nothing to send reads as neutral, not as a faded accent.
+            className="disabled:bg-control disabled:text-subtle size-9 shrink-0 p-0 disabled:opacity-100"
+          >
+            <SendHorizontalIcon aria-hidden className="size-4" />
+            <span className="sr-only">Senden</span>
+          </Button>
+        </form>
+      ) : (
+        // Without a login the chat is read-only. Back to this very page after
+        // logging in — the chat is part of the shell, not a page of its own.
+        // Same height as the composer it stands in for.
+        <div className="border-subtle flex shrink-0 justify-center border-t p-3 text-sm">
+          <Link
+            to={`/login?redirectTo=${encodeURIComponent(location.pathname + location.search)}`}
+            className="text-accent focus-visible:ring-accent flex h-9 items-center rounded px-2 font-semibold outline-none hover:underline focus-visible:ring-2"
+          >
+            Zum Mitschreiben anmelden
+          </Link>
+        </div>
+      )}
     </div>
   );
 }
@@ -334,7 +352,7 @@ function MessageRow({
         <p
           data-scroll-anchor
           className={cx(
-            "max-w-[85%] rounded-md px-3 py-1.5 text-sm break-words whitespace-pre-wrap",
+            "max-w-[85%] rounded-md px-3 py-1.5 text-sm wrap-break-word whitespace-pre-wrap",
             isOwn ? "bg-chat-own" : "bg-chat-other",
           )}
         >

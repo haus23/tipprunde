@@ -109,8 +109,10 @@ mail and code settings, not just the DB:
 when `NODE_ENV` is `production`, so errors in development go to the console even
 with the variable in `.env`.
 
-`CHAT` is the chat's feature flag while it is being built (unset = off,
-`admins`, `on`) — see `lib/chat.server.ts`. Set `CHAT=admins` locally to see it.
+`CHAT` is the chat's feature flag while it is being rolled out (unset = off,
+`admins`, `users`, `public` — readers without a login get it read-only) — see
+`lib/chat.server.ts`. Set `CHAT=admins` locally to see it; the launch config
+`web-chat-public` starts the dev server with `CHAT=public`.
 
 `CHAT_DATABASE_PATH` — the chat's SQLite file (default `data/chat.db`, ignored).
 The chat database uses **Reylo, not Drizzle**: schema and migrations in

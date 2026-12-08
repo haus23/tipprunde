@@ -120,6 +120,38 @@ kept as it was.
 >   renames happen (a suffix added when a second "Kay" joins) — the history
 >   should show today's name. Your own user comes from the session.
 
+> **Update 2026-12-08: the flag stages, hiding, and reading without a login
+> (the UI step).** Still behind the flag; built as decided on 2026-12-05.
+>
+> - **Flag stages** in `lib/chat.server.ts`: unset, `admins`, `users`,
+>   `public`. `chatAccess(user)` says `read` or `write` (or null); reading
+>   `/chat` and the WebSocket take `read`, sending and the read state take
+>   `write` — a session — on the server, not just in the UI. `on` is gone
+>   rather than kept as an alias: no environment uses it.
+> - **Hiding the column:** the header's 💬 on wide screens, the choice in the
+>   `__chat-dock` cookie (`lib/chat/dock.ts`) — written by the browser, read
+>   by the public layout's loader so the server render places the column.
+>   No cookie: shown with a login, hidden without one. Details in
+>   [web-shell.md](../web-shell.md).
+> - **Without a login** (`public`): the same shell, store and panel, with
+>   "Zum Mitschreiben anmelden" (back to the same page after the login) in
+>   place of the composer. The read state lives in `localStorage`
+>   (`chat:lastReadId`); the server sends none (`ChatSummary.lastReadId` is
+>   null). The provider is keyed by the user or "reader", so logging in or
+>   out starts afresh.
+> - **Decided here — a first-time reader's badge:** someone without a login
+>   and without a stored read state starts at the newest message, so the
+>   badge counts what arrives from then on rather than the whole history.
+>   A full badge on the first visit would be noise, not an invitation. The
+>   same holds with a login: an account without a `read_state` row gets one
+>   on its first page, set to the newest message (`getChatSummary`) — found
+>   in the PR environment, where logging in after reading anonymously showed
+>   the whole history as unread.
+> - Checked locally with `CHAT=public`, without and with a login: hiding and
+>   showing on wide screens survives a reload, the badge counts from
+>   `localStorage`, the "Neu" line stands, sending and the read state answer
+>   404 without a session, the drawer works at 320px.
+
 > **Update 2026-12-07, last: the chat database is kept (step 4).** Production
 > gets a Railway volume for the file and Litestream backs it up to Cloudflare
 > R2; the previews keep neither.
@@ -148,6 +180,13 @@ kept as it was.
 > - **The price:** a few seconds' downtime per production deploy, since only
 >   one deployment may mount the volume at a time (Railway's docs, even with a
 >   healthcheck).
+> - **Live since 2026-12-08, checked end to end:** in production Litestream
+>   starts, replicates to the `tipprunde-chat` bucket and takes the server
+>   down with it on a redeploy; a message survived the redeploy (about three
+>   seconds offline); `litestream restore` from R2 into a local file gave it
+>   back, `integrity_check` ok. Production went over in three deploys, so no
+>   build ever ran without its commands: volume and variables first, then the
+>   merge, then the Build and Start Commands cleared.
 
 > **Update 2026-12-07, later: the data moves to the shell (step 3b).** The
 > open point from step 3 — on a phone the badge was not live until the chat

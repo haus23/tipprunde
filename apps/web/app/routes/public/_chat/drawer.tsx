@@ -28,9 +28,9 @@ export function ChatToggle({ open, onToggle, ref }: ToggleProps) {
       onFocus={() => void loadPanel()}
       aria-expanded={open}
       aria-controls="chat-panel"
-      // Same 32px square as its header neighbours. Docked, the chat is
-      // always on screen and needs no toggle.
-      className="dock:hidden relative m-0 size-8 p-0"
+      // Same 32px square as its header neighbours. On every width: on wide
+      // screens it shows and hides the docked column.
+      className="relative m-0 size-8 p-0"
     >
       <MessageCircleIcon aria-hidden className="size-4" />
       <span className="sr-only">
@@ -58,6 +58,12 @@ type DrawerProps = {
   open: boolean;
   /** A column beside the content (from the `dock` breakpoint), not an overlay. */
   docked: boolean;
+  /**
+   * The reader keeps the column shown on wide screens — the server render
+   * places it from this, before the media query is known. Hidden, the chat is
+   * a drawer on every width.
+   */
+  dockable: boolean;
   /** Open without the slide — the page was loaded with the chat open. */
   instant?: boolean;
   /** False until the first open — nothing is loaded before that. */
@@ -77,7 +83,14 @@ type DrawerProps = {
  * backdrop close, `inert` keeps the closed panel out of reach. The shell
  * makes the page behind inert while it is open.
  */
-export function ChatDrawer({ open, docked, instant = false, mounted, onClose }: DrawerProps) {
+export function ChatDrawer({
+  open,
+  docked,
+  dockable,
+  instant = false,
+  mounted,
+  onClose,
+}: DrawerProps) {
   const panelRef = useRef<HTMLDivElement>(null);
 
   const modal = open && !docked;
@@ -100,7 +113,8 @@ export function ChatDrawer({ open, docked, instant = false, mounted, onClose }: 
         aria-hidden
         onClick={onClose}
         className={cx(
-          "dock:hidden fixed inset-0 z-40 bg-black/30 transition-opacity ease-out dark:bg-black/60",
+          dockable && "dock:hidden",
+          "fixed inset-0 z-40 bg-black/30 transition-opacity ease-out dark:bg-black/60",
           open ? "duration-300" : "pointer-events-none opacity-0 duration-200",
           instant && "transition-none",
         )}
@@ -125,12 +139,13 @@ export function ChatDrawer({ open, docked, instant = false, mounted, onClose }: 
           // Docked: full height at the window's right edge, beside the page
           // header rather than below it — the shell keeps that 24rem free. No
           // slide when the window crosses the breakpoint.
-          "dock:border-subtle dock:z-0 dock:w-96 dock:max-w-none dock:translate-x-0 dock:border-l dock:shadow-none dock:transition-none",
+          dockable &&
+            "dock:border-subtle dock:z-0 dock:w-96 dock:max-w-none dock:translate-x-0 dock:border-l dock:shadow-none dock:transition-none",
         )}
       >
         {mounted && (
           <Suspense fallback={null}>
-            <ChatPanel open={open} onClose={onClose} />
+            <ChatPanel open={open} docked={docked} onClose={onClose} />
           </Suspense>
         )}
       </div>

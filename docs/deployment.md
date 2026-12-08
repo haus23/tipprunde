@@ -74,7 +74,7 @@ distinction, but the split still matters for where a value may be written down:
 | `SESSION_DURATION_REMEMBER` | `2592000`          | Lifetime with "angemeldet bleiben" |
 | `FROM_EMAIL`                | `hallo@runde.tips` | Sender of the login code mail      |
 | `ALERT_EMAIL`               | —                  | Where server errors are mailed     |
-| `CHAT`                      | —                  | Chat preview: `admins` or `on`     |
+| `CHAT`                      | —                  | Chat: `admins`, `users`, `public`  |
 | `CHAT_DATABASE_PATH`        | `data/chat.db`     | The chat's SQLite file             |
 
 The login flow needs all of them, not just the database pair: without
@@ -86,9 +86,11 @@ a mailbox nobody reads, which is worse than none. Unset, errors are logged and
 no mail goes out. It is only read by the custom server, so it does nothing in
 local development.
 
-`CHAT` is the chat's feature flag while it is built behind it (see
-`decisions/01-chat.md`): unset is off, `admins` shows it to admins only, `on`
-to every logged-in player. It goes away when the chat ships.
+`CHAT` is the chat's feature flag while it is rolled out (see
+`decisions/01-chat.md`): unset is off, `admins` shows it to admins only,
+`users` to every logged-in player, `public` to everyone — read-only without a
+login. `on`, the old name for `users`, is gone: it now means off. The flag goes
+away when the chat ships.
 
 `CHAT_DATABASE_PATH` is where the chat's SQLite file lives, relative to
 `apps/web` or absolute. Production sets it to the volume, `/data/chat.db`;

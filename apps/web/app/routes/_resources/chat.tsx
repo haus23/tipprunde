@@ -1,7 +1,8 @@
 import {
   CHAT_BODY_MAX,
   CHAT_PAGE_MAX,
-  isChatEnabled,
+  canWriteChat,
+  chatAccess,
   loadChatPage,
   loadNewerMessages,
   markChatRead,
@@ -18,9 +19,11 @@ import type { Route } from "./+types/chat";
  * panel asks for what is new when it opens, when the reader comes back, and
  * with each message it sends (docs/decisions/01-chat.md, step 2).
  *
- * Only for those the flag lets in. Resource routes skip React Router's CSRF
- * check, but the session cookie is `SameSite=Lax`, so a cross-site POST never
- * carries it and fails the gate here.
+ * Reading for everyone the flag lets in — at `public` that includes readers
+ * without a login. Writing (sending, the read state) only with a session the
+ * flag lets in, checked here and not just hidden in the UI. Resource routes
+ * skip React Router's CSRF check, but the session cookie is `SameSite=Lax`,
+ * so a cross-site POST never carries it and fails the gate here.
  *
  * Never indexed, never cached: the chat is not part of any page's HTML.
  */
@@ -43,7 +46,7 @@ function positiveInt(value: string | null): number | undefined {
  */
 export async function loader({ request, context }: Route.LoaderArgs) {
   const user = context.get(userContext);
-  if (!isChatEnabled(user)) return new Response("Not Found", { status: 404, headers: HEADERS });
+  if (!chatAccess(user)) return new Response("Not Found", { status: 404, headers: HEADERS });
 
   const params = new URL(request.url).searchParams;
   const after = positiveInt(params.get("after"));
@@ -63,7 +66,7 @@ export async function loader({ request, context }: Route.LoaderArgs) {
  */
 export async function action({ request, context }: Route.ActionArgs) {
   const user = context.get(userContext);
-  if (!isChatEnabled(user)) return new Response("Not Found", { status: 404, headers: HEADERS });
+  if (!canWriteChat(user)) return new Response("Not Found", { status: 404, headers: HEADERS });
 
   const form = await request.formData();
   const intent = form.get("intent");
