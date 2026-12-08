@@ -159,12 +159,18 @@ export function ChatProvider({
       .then((page) => {
         setMessages(page.messages);
         setHasOlder(page.hasOlder);
-        if (isNewReader.current) setLastReadId(page.messages.at(-1)?.id ?? 0);
+        const newest = page.messages.at(-1)?.id ?? 0;
+        if (isNewReader.current) setLastReadId(newest);
+        // A stored position past the newest message belongs to a chat that is
+        // gone — emptied with its ids restarting, as in every PR preview,
+        // which has no volume. Left alone, nothing would count as unread
+        // until the ids caught up again.
+        else if (readStateInBrowser) setLastReadId((current) => Math.min(current, newest));
         setLoaded(true);
       })
       .catch(() => setLoadError(true));
     // Once per user: the provider is keyed by the user in the shell.
-  }, []);
+  }, [readStateInBrowser]);
 
   // What arrived since the newest loaded message.
   const fetchNewer = useCallback(async () => {
@@ -252,7 +258,9 @@ export function ChatProvider({
   const syncedReadRef = useRef(initialLastReadId ?? 0);
   useEffect(() => {
     if (readStateInBrowser) {
-      if (lastReadId > 0) writeLocal(lastReadId);
+      // Only once the first page is in: before that, the position may still
+      // be the initial 0 or a stale one about to be corrected.
+      if (loaded) writeLocal(lastReadId);
       return;
     }
     if (lastReadId <= syncedReadRef.current) return;
@@ -265,7 +273,7 @@ export function ChatProvider({
       });
     }, READ_SYNC_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [lastReadId, readStateInBrowser]);
+  }, [lastReadId, readStateInBrowser, loaded]);
 
   // Leaving the page (or the tab going to the background, which on a phone
   // may be the last thing that happens) must not drop what was read in the
