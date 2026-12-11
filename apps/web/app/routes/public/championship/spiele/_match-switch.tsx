@@ -84,8 +84,10 @@ export function MatchSwitch({ rounds, currentNr }: Props) {
                 />
               </SearchField>
             </div>
+            {/* The scroll padding is the sticky round header's height, so the
+                arrow keys never leave the focused match behind it. */}
             <Menu
-              className="relative min-h-0 flex-1 overflow-auto px-1 pb-1 outline-none"
+              className="relative min-h-0 flex-1 scroll-pt-8 overflow-auto px-1 pb-1 outline-none"
               onAction={(key) => {
                 setIsOpen(false);
                 void navigate(scoped(`/spiele/${key}`));
