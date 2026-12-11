@@ -82,13 +82,25 @@ export function sortGerman<T>(items: T[], key: (item: T) => string): T[] {
 }
 
 export function slugify(value: string): string {
-  return value
-    .toLowerCase()
-    .replace(/ä/g, "ae")
-    .replace(/ö/g, "oe")
-    .replace(/ü/g, "ue")
-    .replace(/\s+/g, "-")
-    .replace(/[^a-z0-9-]/g, "");
+  return (
+    value
+      .trim()
+      .normalize("NFC")
+      .toLowerCase()
+      .replace(/ä/g, "ae")
+      .replace(/ö/g, "oe")
+      .replace(/ü/g, "ue")
+      .replace(/ß/g, "ss")
+      .replace(/æ/g, "ae")
+      .replace(/ø/g, "o")
+      .replace(/ł/g, "l")
+      .replace(/ı/g, "i")
+      // Any other accent: split off and dropped ("é" → "e").
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "")
+      .replace(/\s+/g, "-")
+      .replace(/[^a-z0-9-]/g, "")
+  );
 }
 
 /**
