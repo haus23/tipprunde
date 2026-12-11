@@ -79,6 +79,10 @@ export default function MatchDetail({ loaderData }: Route.ComponentProps) {
   const scoped = useScopedPath();
   const [sortCol, setSortCol] = useState<SortCol | null>(null);
   const [sortDir, setSortDir] = useState<SortDir>("asc");
+  // What the last sort did, for screen readers: the rows move silently, and
+  // aria-sort is only read when focus reaches a header. Empty until the
+  // first click, so nothing is announced on page load.
+  const [sortAnnouncement, setSortAnnouncement] = useState("");
 
   if (!match) {
     return (
@@ -101,11 +105,6 @@ export default function MatchDetail({ loaderData }: Route.ComponentProps) {
     .filter(Boolean)
     .join(" · ");
   const pointsLabel = match.points !== null ? `${match.points} Pkt` : null;
-
-  // What the last sort did, for screen readers: the rows move silently, and
-  // aria-sort is only read when focus reaches a header. Empty until the
-  // first click, so nothing is announced on page load.
-  const [sortAnnouncement, setSortAnnouncement] = useState("");
 
   function handleSort(col: SortCol) {
     if (sortCol !== col) {
