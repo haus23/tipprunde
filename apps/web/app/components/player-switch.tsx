@@ -83,7 +83,10 @@ export function PlayerSwitch({ players, currentSlug, hrefFor, label }: Props) {
               className="min-h-0 flex-1 overflow-auto p-1 outline-none"
               onAction={(key) => {
                 setIsOpen(false);
-                void navigate(hrefFor(String(key)), { preventScrollReset: true });
+                void navigate(hrefFor(String(key)), {
+                  preventScrollReset: true,
+                  state: { keepScroll: true },
+                });
               }}
             >
               {players.map((p) => (

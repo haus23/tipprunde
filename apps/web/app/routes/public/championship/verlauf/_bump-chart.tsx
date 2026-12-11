@@ -264,10 +264,10 @@ export function BumpChart({ steps, playedSteps, players, focusSlug }: Props) {
       {/* Fixed place, not a floating tooltip: one that dodges the focused line
           has no position the eye can learn, and on a landscape phone the chart
           is taller than the viewport, so half the time it landed below the
-          fold. Sticky under the h-14 header, and the focused player travels
+          fold. Sticky under the header, and the focused player travels
           with it — otherwise scrolling into the lower ranks leaves the numbers
           below with nothing naming who they belong to. */}
-      <div className="bg-surface sticky top-14 z-10 pb-1.5">
+      <div className="bg-surface sticky top-(--sticky-top) z-10 pb-1.5">
         {focus && (
           <div className="flex items-center justify-center gap-1.5 py-1 text-sm">
             <span className="text-subtle">Hervorgehoben:</span>
@@ -511,6 +511,7 @@ export function BumpChart({ steps, playedSteps, players, focusSlug }: Props) {
                     key={player.userId}
                     to={scoped(`/verlauf/${player.slug}`)}
                     preventScrollReset
+                    state={{ keepScroll: true }}
                     aria-label={`${player.name} hervorheben`}
                     // A mouse only: on touch the tap navigates anyway, and an
                     // emulated hover would stick after it. Keyboard focus

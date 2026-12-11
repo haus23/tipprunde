@@ -26,6 +26,7 @@ import { ChatDrawer, ChatToggle } from "./_chat/drawer.tsx";
 import { ChatProvider } from "./_chat/store.tsx";
 import { PublicNavLink } from "./_nav-link.tsx";
 import { NavigationProgress } from "./_navigation-progress.tsx";
+import { useContentScroll } from "./_use-content-scroll.ts";
 import { UserArea } from "./_user-area.tsx";
 
 // `to` is relative to the championship in scope; "" is the championship's
@@ -178,7 +179,7 @@ function PublicShell({
   function openChat() {
     void navigate(
       { pathname: location.pathname, search: location.search, hash: "chat" },
-      { state: { chatPushed: true }, preventScrollReset: true },
+      { state: { chatPushed: true, keepScroll: true }, preventScrollReset: true },
     );
   }
 
@@ -191,7 +192,7 @@ function PublicShell({
     else
       void navigate(
         { pathname: location.pathname, search: location.search },
-        { replace: true, preventScrollReset: true },
+        { replace: true, preventScrollReset: true, state: { keepScroll: true } },
       );
   }, [chatPushed, navigate, location.pathname, location.search]);
 
@@ -227,19 +228,27 @@ function PublicShell({
   // the screen becomes two panes side by side: the page with its header on
   // the left, the chat with its own 56px title row on the right — the two
   // bottom borders meet as one line. The header ends where the chat begins
-  // (a margin, so its background does not run under the chat); the page
-  // reserves the same 24rem and centres in what is left. `<main>` carries its
-  // own 1rem side padding, so it reserves 1rem more and both centre on one
-  // axis. (A centred content-and-chat pair below a full-width header was
+  // (a margin, so its background does not run under the chat), and so does the
+  // page. Each pane scrolls on its own: were it the window, the page's
+  // scrollbar would sit at the far right, next to the chat's. The header
+  // reserves the width of the page's scrollbar, so both centre on one axis
+  // (scrollbar-gutter is Baseline only since 2024-12 — without it they are off
+  // by half a scrollbar). (A centred content-and-chat pair below a full-width header was
   // tried first: on a laptop-wide window the space it left right of the chat
   // read as a deliberate gap.)
-  const dockHeader = dockShown && "dock:mr-96";
-  const dockMain = dockShown && "dock:pr-[25rem]";
+  const dockPage = dockShown && "dock:h-dvh";
+  const dockHeader =
+    dockShown && "dock:mr-96 dock:shrink-0 dock:overflow-hidden dock:[scrollbar-gutter:stable]";
+  const dockMain =
+    dockShown &&
+    "dock:relative dock:mr-96 dock:min-h-0 dock:flex-1 dock:overflow-y-auto dock:[scrollbar-gutter:stable] dock:[--sticky-top:0px]";
+  const { mainRef, rememberScroll } = useContentScroll(docked);
 
   // The 💬 button: on wide screens it shows and hides the column, below that
   // it opens and closes the drawer.
   function toggleChat() {
     if (wide && !chatOpen) {
+      rememberScroll();
       setDockChoice(!dockShown);
       storeDockShown(!dockShown);
     } else if (chatOpen) closeChat();
@@ -249,7 +258,7 @@ function PublicShell({
   const shell = (
     <>
       <NavigationProgress />
-      <div className="flex min-h-svh flex-col" inert={overlayOpen}>
+      <div className={cx("flex min-h-svh flex-col", dockPage)} inert={overlayOpen}>
         <header
           className={cx("border-subtle bg-surface sticky top-0 z-10 h-14 border-b", dockHeader)}
         >
@@ -310,7 +319,16 @@ function PublicShell({
             </div>
           </div>
         </header>
-        <main className={cx("xs:px-4", dockMain)}>{children}</main>
+        {/* --sticky-top: where the visible page begins, for whatever sticks
+            or scrolls there — below the header, which overlaps the page while
+            the window scrolls, but not a pane of its own. */}
+        <main
+          ref={mainRef}
+          tabIndex={-1}
+          className={cx("xs:px-4 outline-none [--sticky-top:3.5rem]", dockMain)}
+        >
+          {children}
+        </main>
       </div>
       {chat && (
         <ChatDrawer

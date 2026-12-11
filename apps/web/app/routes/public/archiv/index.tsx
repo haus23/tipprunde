@@ -45,7 +45,10 @@ export default function Archiv({ loaderData }: Route.ComponentProps) {
             16px the page adds on each side is what the linked names need at
             360px. Heading and outer cells sit 8px in, so the heading lines
             up with the "Pl." column. */}
-        <section id="ewige-tabelle" className="xs:mx-0 -mx-4 scroll-mt-20">
+        <section
+          id="ewige-tabelle"
+          className="xs:mx-0 -mx-4 scroll-mt-[calc(var(--sticky-top)+1.5rem)]"
+        >
           <h2
             id="ewige-tabelle-titel"
             className="text-muted xs:px-0 mb-3 px-2 text-xs font-medium tracking-wide uppercase"

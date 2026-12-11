@@ -159,6 +159,21 @@ every other view. See
 > **Update 2026-12-08: hidden by default.** Without a cookie the column is
 > now hidden for everyone, a login or not; opening it once stores `shown`
 > (see [01-chat.md](./decisions/01-chat.md)).
+>
+> **Update 2026-12-11: docked, the page scrolls on its own.** With the window
+> scrolling, the page's scrollbar sat at the far right, beside the chat's.
+> Now `<main>` is the scroller while the chat is docked, its bar between
+> content and chat, below the header; it ends where the chat begins
+> (`dock:mr-96` on it as on the header, which replaces the `dock:pr-[25rem]`
+> above), and the header reserves the bar's width so both stay on one axis.
+> Undocked, and below 1360px, the window scrolls as before.
+>
+> - React Router restores only the window's position, so
+>   `_use-content-scroll.ts` does it for the pane. A navigation that must not
+>   move the page needs `state: { keepScroll: true }` **next to**
+>   `preventScrollReset`, which the router does not pass on.
+> - Whatever sticks to the visible top uses `--sticky-top` (set on `<main>`:
+>   the header's height, or 0 in the pane), not a fixed `top-14`.
 
 Chat is high priority and **always visible on wide screens** — it is a layout region,
 not a header action. The header "chat toggle" is only the narrow-screen affordance to
