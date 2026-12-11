@@ -1,8 +1,9 @@
-import { Disclosure } from "@tipprunde/ui";
+import { Disclosure, cx } from "@tipprunde/ui";
 import { useId } from "react";
 
 import { AppLink } from "#/components/app-link.tsx";
 import { useScopedPath } from "#/components/championship-scope.tsx";
+import { useCurrentUser } from "#/components/use-current-user.ts";
 import type { ExtraQuestion } from "#/lib/extra-questions.server.ts";
 import type { RankedPlayer } from "#/lib/ranking.server.ts";
 import { formatPoints } from "#/lib/utils.ts";
@@ -17,6 +18,7 @@ export function QuestionBlock({
   pointsPublished: boolean;
 }) {
   const scoped = useScopedPath();
+  const currentUserId = useCurrentUser()?.id;
   const headingId = useId();
   const answersByUser = new Map(question.extraAnswers.map((a) => [a.userId, a]));
 
@@ -55,7 +57,13 @@ export function QuestionBlock({
           {ranking.map((player) => {
             const answer = answersByUser.get(player.userId);
             return (
-              <tr key={player.userId} className="border-subtle border-b last:border-b-0">
+              <tr
+                key={player.userId}
+                className={cx(
+                  "border-subtle border-b last:border-b-0",
+                  player.userId === currentUserId && "bg-accent-subtle",
+                )}
+              >
                 <td className="xs:px-3 px-2 py-3 font-medium">
                   <AppLink href={scoped(`/tipps/${player.slug}`)}>{player.name}</AppLink>
                 </td>

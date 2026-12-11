@@ -2,7 +2,7 @@ import { cx } from "@tipprunde/ui";
 
 import { RankingTable } from "#/components/ranking-table.tsx";
 import { getTurnierComment } from "#/lib/content.server.ts";
-import { userContext, viewedChampionshipContext } from "#/lib/context.ts";
+import { viewedChampionshipContext } from "#/lib/context.ts";
 import { getRanking } from "#/lib/ranking.server.ts";
 
 import type { Route } from "./+types/index";
@@ -18,7 +18,6 @@ import { ChampionshipComment } from "./_comment.tsx";
 export async function loader({ context }: Route.LoaderArgs) {
   // Non-null: the branch layout above throws when it cannot resolve one.
   const championship = context.get(viewedChampionshipContext)!;
-  const user = context.get(userContext);
 
   const [ranking, comment] = await Promise.all([
     getRanking(championship.id),
@@ -34,12 +33,11 @@ export async function loader({ context }: Route.LoaderArgs) {
     },
     ranking,
     comment,
-    currentUserId: user?.id,
   };
 }
 
 export default function ChampionshipTable({ loaderData }: Route.ComponentProps) {
-  const { championship, ranking, comment, currentUserId } = loaderData;
+  const { championship, ranking, comment } = loaderData;
 
   const table =
     ranking.length === 0 ? (
@@ -48,7 +46,6 @@ export default function ChampionshipTable({ loaderData }: Route.ComponentProps) 
       <RankingTable
         ranking={ranking}
         showExtras={championship.extraQuestionPointsPublished ?? false}
-        currentUserId={currentUserId}
         isOngoing={!championship.completed}
         championshipId={championship.id}
       />

@@ -8,7 +8,6 @@ import { SectionHeading } from "#/components/section-heading.tsx";
 import { SectionLink } from "#/components/section-link.tsx";
 import { getPublicChampionships, getPublishedChampionship } from "#/lib/championship.server.ts";
 import { getBlogPosts, getTurnierComment } from "#/lib/content.server.ts";
-import { userContext } from "#/lib/context.ts";
 import { getRanking } from "#/lib/ranking.server.ts";
 import { getCurrentMatches } from "#/lib/spiele.server.ts";
 
@@ -27,7 +26,7 @@ const LATEST_POSTS = 3;
  * docs/decisions/11-turnier-routing-homepage.md and
  * docs/decisions/14-turnier-tabelle-stadionsenf.md.
  */
-export async function loader({ context }: Route.LoaderArgs) {
+export async function loader() {
   const championship = await getPublishedChampionship();
   const [publicChampionships, posts, ranking, matches, comment] = await Promise.all([
     getPublicChampionships(),
@@ -59,13 +58,11 @@ export async function loader({ context }: Route.LoaderArgs) {
     matches,
     comment,
     posts: posts.slice(0, LATEST_POSTS),
-    userId: context.get(userContext)?.id,
   };
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {
-  const { championship, switcherChampionships, ranking, matches, comment, posts, userId } =
-    loaderData;
+  const { championship, switcherChampionships, ranking, matches, comment, posts } = loaderData;
 
   return (
     <div className="mx-auto w-full max-w-4xl py-8">
@@ -104,11 +101,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
                 comment && "md:grid-cols-[2fr_3fr] md:gap-x-10",
               )}
             >
-              <ChampionshipStandings
-                ranking={ranking}
-                completed={championship.completed}
-                userId={userId}
-              />
+              <ChampionshipStandings ranking={ranking} completed={championship.completed} />
               {comment ? (
                 <StadionsenfTeaser comment={comment} />
               ) : (

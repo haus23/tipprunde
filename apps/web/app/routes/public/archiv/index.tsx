@@ -1,6 +1,7 @@
 import { FixedDigits, cx } from "@tipprunde/ui";
 
 import { AppLink } from "#/components/app-link.tsx";
+import { useCurrentUser } from "#/components/use-current-user.ts";
 import { getArchivChampionshipList, getEwigeTabelle } from "#/lib/archiv.server.ts";
 import { formatPoints } from "#/lib/utils.ts";
 
@@ -18,6 +19,7 @@ export async function loader() {
 
 export default function Archiv({ loaderData }: Route.ComponentProps) {
   const { championships, entries } = loaderData;
+  const currentUserId = useCurrentUser()?.id;
 
   return (
     <div className="mx-auto w-full max-w-4xl py-8">
@@ -53,11 +55,13 @@ export default function Archiv({ loaderData }: Route.ComponentProps) {
           {entries.length === 0 ? (
             <p className="text-subtle xs:px-0 px-2 text-base">Keine Daten.</p>
           ) : (
-            <div className="overflow-x-auto">
+            // From xs up 12px wider than the text on each side, so the
+            // reader's own highlighted row does not end flush with its digits.
+            <div className="xs:-mx-3 overflow-x-auto">
               <table aria-labelledby="ewige-tabelle-titel" className="w-full text-base">
                 <thead>
                   <tr className="text-muted border-subtle border-b text-xs tracking-wide uppercase">
-                    <th className="xs:pr-3 xs:pl-0 w-px pr-2 pb-1.5 pl-2 text-right font-medium">
+                    <th className="xs:px-3 w-px pr-2 pb-1.5 pl-2 text-right font-medium">
                       {/* The header, not the one- or two-digit ranks, sets
                           this column's width — shortened like the Kicker does. */}
                       <span className="xs:hidden">Pl.</span>
@@ -66,7 +70,7 @@ export default function Archiv({ loaderData }: Route.ComponentProps) {
                     <th className="xs:pl-3 pb-1.5 pl-2 text-left font-medium">Spieler</th>
                     <th className="xs:px-3 w-px px-2 pb-1.5 text-center font-medium">Turniere</th>
                     <th className="xs:px-3 w-px px-2 pb-1.5 text-center font-medium">Siege</th>
-                    <th className="xs:pl-3 xs:pr-0 w-px pr-2 pb-1.5 pl-2 text-right font-medium">
+                    <th className="xs:px-3 w-px pr-2 pb-1.5 pl-2 text-right font-medium">
                       <span className="xs:hidden">Pkt</span>
                       <span className="xs:inline hidden">Punkte</span>
                     </th>
@@ -76,17 +80,28 @@ export default function Archiv({ loaderData }: Route.ComponentProps) {
                   {entries.map((entry, i) => {
                     const sharesRankAbove = i > 0 && entries[i - 1].rank === entry.rank;
                     return (
-                      <tr key={entry.userId} className="border-subtle border-b last:border-b-0">
+                      <tr
+                        key={entry.userId}
+                        className={cx(
+                          "border-subtle border-b last:border-b-0",
+                          entry.userId === currentUserId && "bg-accent-subtle",
+                        )}
+                      >
                         {/* Same display digits and podium colors as the ranking table. */}
                         <td
                           className={cx(
-                            "font-display xs:pr-3 xs:pl-0 w-px py-2 pr-2 pl-2 text-right text-xl leading-none",
+                            "font-display xs:px-3 w-px py-2 pr-2 pl-2 text-right text-xl leading-none",
                             entry.rank <= 3 ? "text-accent" : "text-subtle",
                           )}
                         >
                           {sharesRankAbove ? "" : <FixedDigits value={entry.rank} />}
                         </td>
-                        <td className="xs:pl-3 py-2 pl-2">
+                        <td
+                          className={cx(
+                            "xs:pl-3 py-2 pl-2",
+                            entry.userId === currentUserId && "font-medium",
+                          )}
+                        >
                           <AppLink href={`/archiv/spieler/${entry.slug}`}>{entry.name}</AppLink>
                         </td>
                         <td className="text-subtle xs:px-3 w-px px-2 py-2 text-center tabular-nums">
@@ -95,7 +110,7 @@ export default function Archiv({ loaderData }: Route.ComponentProps) {
                         <td className="text-subtle xs:px-3 w-px px-2 py-2 text-center tabular-nums">
                           {entry.wins > 0 ? entry.wins : ""}
                         </td>
-                        <td className="font-display xs:pl-3 xs:pr-0 w-px py-2 pr-2 pl-2 text-right text-xl leading-none">
+                        <td className="font-display xs:px-3 w-px py-2 pr-2 pl-2 text-right text-xl leading-none">
                           <FixedDigits value={formatPoints(entry.totalPoints)} />
                         </td>
                       </tr>

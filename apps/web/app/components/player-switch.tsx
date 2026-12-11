@@ -13,6 +13,8 @@ import {
 } from "react-aria-components";
 import { useNavigate } from "react-router";
 
+import { useCurrentUser } from "#/components/use-current-user.ts";
+
 interface Player {
   slug: string;
   name: string;
@@ -44,6 +46,7 @@ const normalize = (s: string) =>
  */
 export function PlayerSwitch({ players, currentSlug, hrefFor, label }: Props) {
   const navigate = useNavigate();
+  const currentUser = useCurrentUser();
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -94,6 +97,11 @@ export function PlayerSwitch({ players, currentSlug, hrefFor, label }: Props) {
                     <CheckIcon className="text-accent absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2" />
                   )}
                   {p.name}
+                  {/* A word, not a color: the check mark already means "shown
+                      right now" and the background "focused". */}
+                  {p.slug === currentUser?.slug && (
+                    <span className="text-subtle ml-auto pl-2 text-xs">Du</span>
+                  )}
                 </MenuItem>
               ))}
             </Menu>
