@@ -7,6 +7,7 @@ import { useFetcher } from "react-router";
 import { AppLink } from "#/components/app-link.tsx";
 import { CellFlag } from "#/components/cell-flag.tsx";
 import { useScopedPath } from "#/components/championship-scope.tsx";
+import { useCurrentUser } from "#/components/use-current-user.ts";
 import type { RankedPlayer } from "#/lib/ranking.server.ts";
 import type { MatchdayTip } from "#/lib/spiele.server.ts";
 import { formatPoints } from "#/lib/utils.ts";
@@ -14,18 +15,17 @@ import { formatPoints } from "#/lib/utils.ts";
 export function RankingTable({
   ranking,
   showExtras,
-  currentUserId,
   isOngoing,
   championshipId,
 }: {
   ranking: RankedPlayer[];
   showExtras: boolean;
-  currentUserId: number | undefined;
   isOngoing: boolean;
   /** Only needed while isOngoing — the matchday popover's own fetch. */
   championshipId?: number;
 }) {
   const scoped = useScopedPath();
+  const currentUserId = useCurrentUser()?.id;
   const showTotal = showExtras;
   // Own scroller: below ~340px the columns do not fit, and then only the
   // table scrolls sideways instead of the whole page.

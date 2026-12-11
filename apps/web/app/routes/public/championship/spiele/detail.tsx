@@ -6,6 +6,7 @@ import { Link } from "react-router";
 import { AppLink } from "#/components/app-link.tsx";
 import { CellFlag } from "#/components/cell-flag.tsx";
 import { useScopedPath } from "#/components/championship-scope.tsx";
+import { useCurrentUser } from "#/components/use-current-user.ts";
 import { viewedChampionshipContext } from "#/lib/context.ts";
 import { getRanking } from "#/lib/ranking.server.ts";
 import { getMatch, getRounds } from "#/lib/spiele.server.ts";
@@ -83,6 +84,7 @@ export default function MatchDetail({ loaderData }: Route.ComponentProps) {
   // aria-sort is only read when focus reaches a header. Empty until the
   // first click, so nothing is announced on page load.
   const [sortAnnouncement, setSortAnnouncement] = useState("");
+  const currentUserId = useCurrentUser()?.id;
 
   if (!match) {
     return (
@@ -267,6 +269,7 @@ export default function MatchDetail({ loaderData }: Route.ComponentProps) {
                 className={cx(
                   "border-subtle border-b last:border-b-0",
                   match.excludedFromScoring && "text-subtle",
+                  row.userId === currentUserId && "bg-accent-subtle",
                 )}
               >
                 <td className="xs:px-3 px-2 py-3 font-medium">
