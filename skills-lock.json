@@ -38,15 +38,15 @@
       "sourceType": "github"
     },
     "reylo": {
-      "commit": "b8e44641533d12c19841004505576a997f73ad51",
-      "computedHash": "0a639a1a4b027ea5c74f2c244bc7d45ba4be3e003dd23ea4840bdadb040b828c",
+      "commit": "6eecaa48291c76b4a6e846f10a34df6e8ead62e8",
+      "computedHash": "96e1ed7b248971e22ffa2ef51d226418a88230932866c639937c4ce2736aa89c",
       "skillPath": "skills/reylo/SKILL.md",
       "source": "reylosql/reylo",
       "sourceType": "github"
     },
     "reylo-migrate": {
-      "commit": "b8e44641533d12c19841004505576a997f73ad51",
-      "computedHash": "420991c24046d491835ceaa5eb820514611165f3d08cee1366fcedfb2f2e70e9",
+      "commit": "6eecaa48291c76b4a6e846f10a34df6e8ead62e8",
+      "computedHash": "818761db53cf8e32016f36fcfc76dbf05a8f180cd8afc42072fd2fb133e76085",
       "skillPath": "skills/reylo-migrate/SKILL.md",
       "source": "reylosql/reylo",
       "sourceType": "github"

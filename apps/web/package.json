@@ -33,7 +33,7 @@
     "react-aria-components": "catalog:react",
     "react-dom": "catalog:react",
     "react-router": "^8.5.3",
-    "reylo": "0.10.0",
+    "reylo": "0.11.1",
     "sirv": "^3.0.2",
     "valibot": "^1.6.0",
     "ws": "^8.23.1",

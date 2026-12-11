@@ -25,15 +25,16 @@ export const countUnread = reylo.defineSqliteQuery({
   valueChecks: { nonFinite: reylo.nonFiniteCheck },
   source: "app/lib/chat/count_unread.sql",
   sqlcommenter: true,
-  drivers: [reylo.knexDriver, reylo.effectSqliteDriver, reylo.durableObjectDriver, reylo.sqliteWasmDriver, reylo.sqlJsDriver, reylo.syncSqliteDriver, reylo.bunSqliteDriver, reylo.libsqlDriver, reylo.tursoDriver, reylo.sqlitePackageDriver, reylo.sqlite3Driver, reylo.d1Driver],
+  drivers: [reylo.durableObjectDriver, reylo.syncSqliteDriver, reylo.libsqlDriver, reylo.d1Driver],
 }) as Query<{ after: number; user_id: number }, { unread: number }, "one", "sqlite", import("reylo").SqliteQueryError<{}>> & {
   readonly source: string;
-  readonly "~standard": { readonly query: { readonly columns: readonly [{ readonly name: "unread"; decode(value: string | number | bigint | Uint8Array): number }] } };
+  readonly "~standard": countUnread.StandardQuery;
 };
 export declare namespace countUnread {
   type Params = { after: number; user_id: number };
   type Row = { unread: number };
   type QueryError = import("reylo").SqliteQueryError<{}>;
+  interface StandardQuery { readonly query: { readonly columns: readonly [{ readonly name: "unread"; decode(value: string | number | bigint | Uint8Array): number }] } }
 }
 
 /**
@@ -57,15 +58,16 @@ export const getReadState = reylo.defineSqliteQuery({
   valueChecks: { nonFinite: reylo.nonFiniteCheck },
   source: "app/lib/chat/get_read_state.sql",
   sqlcommenter: true,
-  drivers: [reylo.knexDriver, reylo.effectSqliteDriver, reylo.durableObjectDriver, reylo.sqliteWasmDriver, reylo.sqlJsDriver, reylo.syncSqliteDriver, reylo.bunSqliteDriver, reylo.libsqlDriver, reylo.tursoDriver, reylo.sqlitePackageDriver, reylo.sqlite3Driver, reylo.d1Driver],
+  drivers: [reylo.durableObjectDriver, reylo.syncSqliteDriver, reylo.libsqlDriver, reylo.d1Driver],
 }) as Query<{ user_id: number }, { last_read_id: number }, "maybeOne", "sqlite", import("reylo").SqliteQueryError<{}>> & {
   readonly source: string;
-  readonly "~standard": { readonly query: { readonly columns: readonly [{ readonly name: "last_read_id"; decode(value: string | number | bigint | Uint8Array): number }] } };
+  readonly "~standard": getReadState.StandardQuery;
 };
 export declare namespace getReadState {
   type Params = { user_id: number };
   type Row = { last_read_id: number };
   type QueryError = import("reylo").SqliteQueryError<{}>;
+  interface StandardQuery { readonly query: { readonly columns: readonly [{ readonly name: "last_read_id"; decode(value: string | number | bigint | Uint8Array): number }] } }
 }
 
 /**
@@ -88,7 +90,7 @@ export const insertMessage = reylo.defineSqliteQuery({
   valueChecks: { nonFinite: reylo.nonFiniteCheck },
   source: "app/lib/chat/insert_message.sql",
   sqlcommenter: true,
-  drivers: [reylo.knexDriver, reylo.effectSqliteDriver, reylo.durableObjectDriver, reylo.sqliteWasmDriver, reylo.sqlJsDriver, reylo.syncSqliteDriver, reylo.bunSqliteDriver, reylo.libsqlDriver, reylo.tursoDriver, reylo.sqlitePackageDriver, reylo.sqlite3Driver, reylo.d1Driver],
+  drivers: [reylo.durableObjectDriver, reylo.syncSqliteDriver, reylo.libsqlDriver, reylo.d1Driver],
 }) as Query<{ user_id: number; body: string }, { id: number; user_id: number; body: string; created_at: string }, "one", "sqlite", import("reylo").SqliteQueryError<{
   "SQLITE_CONSTRAINT": { columns: readonly ["body"] | readonly ["created_at"] | readonly ["id"] | readonly ["rowid"] | readonly ["user_id"]; table: "messages" };
   "SQLITE_CONSTRAINT_DATATYPE": { columns: readonly ["body"] | readonly ["created_at"] | readonly ["id"] | readonly ["user_id"]; table: "messages" };
@@ -97,7 +99,7 @@ export const insertMessage = reylo.defineSqliteQuery({
   "SQLITE_CONSTRAINT_ROWID": { columns: readonly ["rowid"]; table: "messages" };
 }>> & {
   readonly source: string;
-  readonly "~standard": { readonly query: { readonly columns: readonly [{ readonly name: "id"; decode(value: string | number | bigint | Uint8Array): number }, { readonly name: "user_id"; decode(value: string | number | bigint | Uint8Array): number }, { readonly name: "body"; decode(value: string | number | bigint | Uint8Array): string }, { readonly name: "created_at"; decode(value: string | number | bigint | Uint8Array): string }] } };
+  readonly "~standard": insertMessage.StandardQuery;
 };
 export declare namespace insertMessage {
   type Params = { user_id: number; body: string };
@@ -109,6 +111,7 @@ export declare namespace insertMessage {
     "SQLITE_CONSTRAINT_PRIMARYKEY": { columns: readonly ["id"]; table: "messages" };
     "SQLITE_CONSTRAINT_ROWID": { columns: readonly ["rowid"]; table: "messages" };
   }>;
+  interface StandardQuery { readonly query: { readonly columns: readonly [{ readonly name: "id"; decode(value: string | number | bigint | Uint8Array): number }, { readonly name: "user_id"; decode(value: string | number | bigint | Uint8Array): number }, { readonly name: "body"; decode(value: string | number | bigint | Uint8Array): string }, { readonly name: "created_at"; decode(value: string | number | bigint | Uint8Array): string }] } }
 }
 
 /**
@@ -137,15 +140,16 @@ export const listMessages = reylo.defineSqliteQuery({
   valueChecks: { nonFinite: reylo.nonFiniteCheck },
   source: "app/lib/chat/list_messages.sql",
   sqlcommenter: true,
-  drivers: [reylo.knexDriver, reylo.effectSqliteDriver, reylo.durableObjectDriver, reylo.sqliteWasmDriver, reylo.sqlJsDriver, reylo.syncSqliteDriver, reylo.bunSqliteDriver, reylo.libsqlDriver, reylo.tursoDriver, reylo.sqlitePackageDriver, reylo.sqlite3Driver, reylo.d1Driver],
+  drivers: [reylo.durableObjectDriver, reylo.syncSqliteDriver, reylo.libsqlDriver, reylo.d1Driver],
 }) as Query<{ before: number; limit: number }, { id: number; user_id: number; body: string; created_at: string }, "many", "sqlite", import("reylo").SqliteQueryError<{}>> & {
   readonly source: string;
-  readonly "~standard": { readonly query: { readonly columns: readonly [{ readonly name: "id"; decode(value: string | number | bigint | Uint8Array): number }, { readonly name: "user_id"; decode(value: string | number | bigint | Uint8Array): number }, { readonly name: "body"; decode(value: string | number | bigint | Uint8Array): string }, { readonly name: "created_at"; decode(value: string | number | bigint | Uint8Array): string }] } };
+  readonly "~standard": listMessages.StandardQuery;
 };
 export declare namespace listMessages {
   type Params = { before: number; limit: number };
   type Row = { id: number; user_id: number; body: string; created_at: string };
   type QueryError = import("reylo").SqliteQueryError<{}>;
+  interface StandardQuery { readonly query: { readonly columns: readonly [{ readonly name: "id"; decode(value: string | number | bigint | Uint8Array): number }, { readonly name: "user_id"; decode(value: string | number | bigint | Uint8Array): number }, { readonly name: "body"; decode(value: string | number | bigint | Uint8Array): string }, { readonly name: "created_at"; decode(value: string | number | bigint | Uint8Array): string }] } }
 }
 
 /**
@@ -174,15 +178,16 @@ export const listNewer = reylo.defineSqliteQuery({
   valueChecks: { nonFinite: reylo.nonFiniteCheck },
   source: "app/lib/chat/list_newer.sql",
   sqlcommenter: true,
-  drivers: [reylo.knexDriver, reylo.effectSqliteDriver, reylo.durableObjectDriver, reylo.sqliteWasmDriver, reylo.sqlJsDriver, reylo.syncSqliteDriver, reylo.bunSqliteDriver, reylo.libsqlDriver, reylo.tursoDriver, reylo.sqlitePackageDriver, reylo.sqlite3Driver, reylo.d1Driver],
+  drivers: [reylo.durableObjectDriver, reylo.syncSqliteDriver, reylo.libsqlDriver, reylo.d1Driver],
 }) as Query<{ after: number; limit: number }, { id: number; user_id: number; body: string; created_at: string }, "many", "sqlite", import("reylo").SqliteQueryError<{}>> & {
   readonly source: string;
-  readonly "~standard": { readonly query: { readonly columns: readonly [{ readonly name: "id"; decode(value: string | number | bigint | Uint8Array): number }, { readonly name: "user_id"; decode(value: string | number | bigint | Uint8Array): number }, { readonly name: "body"; decode(value: string | number | bigint | Uint8Array): string }, { readonly name: "created_at"; decode(value: string | number | bigint | Uint8Array): string }] } };
+  readonly "~standard": listNewer.StandardQuery;
 };
 export declare namespace listNewer {
   type Params = { after: number; limit: number };
   type Row = { id: number; user_id: number; body: string; created_at: string };
   type QueryError = import("reylo").SqliteQueryError<{}>;
+  interface StandardQuery { readonly query: { readonly columns: readonly [{ readonly name: "id"; decode(value: string | number | bigint | Uint8Array): number }, { readonly name: "user_id"; decode(value: string | number | bigint | Uint8Array): number }, { readonly name: "body"; decode(value: string | number | bigint | Uint8Array): string }, { readonly name: "created_at"; decode(value: string | number | bigint | Uint8Array): string }] } }
 }
 
 /**
@@ -208,7 +213,7 @@ export const markRead = reylo.defineSqliteQuery({
   valueChecks: { nonFinite: reylo.nonFiniteCheck },
   source: "app/lib/chat/mark_read.sql",
   sqlcommenter: true,
-  drivers: [reylo.knexDriver, reylo.effectSqliteDriver, reylo.durableObjectDriver, reylo.sqliteWasmDriver, reylo.sqlJsDriver, reylo.syncSqliteDriver, reylo.bunSqliteDriver, reylo.libsqlDriver, reylo.tursoDriver, reylo.sqlitePackageDriver, reylo.sqlite3Driver, reylo.d1Driver],
+  drivers: [reylo.durableObjectDriver, reylo.syncSqliteDriver, reylo.libsqlDriver, reylo.d1Driver],
 }) as Query<{ user_id: number; last_read_id: number }, never, "none", "sqlite", import("reylo").SqliteQueryError<{
   "SQLITE_CONSTRAINT": { columns: readonly ["last_read_id"] | readonly ["rowid"] | readonly ["user_id"]; table: "read_state" };
   "SQLITE_CONSTRAINT_DATATYPE": { columns: readonly ["last_read_id"] | readonly ["user_id"]; table: "read_state" };
@@ -217,7 +222,7 @@ export const markRead = reylo.defineSqliteQuery({
   "SQLITE_CONSTRAINT_ROWID": { columns: readonly ["rowid"]; table: "read_state" };
 }>> & {
   readonly source: string;
-  readonly "~standard": { readonly query: { readonly columns: readonly [] } };
+  readonly "~standard": markRead.StandardQuery;
 };
 export declare namespace markRead {
   type Params = { user_id: number; last_read_id: number };
@@ -229,4 +234,5 @@ export declare namespace markRead {
     "SQLITE_CONSTRAINT_PRIMARYKEY": { columns: readonly ["user_id"]; table: "read_state" };
     "SQLITE_CONSTRAINT_ROWID": { columns: readonly ["rowid"]; table: "read_state" };
   }>;
+  interface StandardQuery { readonly query: { readonly columns: readonly [] } }
 }
