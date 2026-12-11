@@ -5,12 +5,12 @@
 
 # pnpm's own image (debian:stable-slim, pnpm on PATH, no Node). Keep in step
 # with packageManager in package.json.
-FROM ghcr.io/pnpm/pnpm:12.26.0
+FROM ghcr.io/pnpm/pnpm:12.29.0
 
 # Node, installed by pnpm into /pnpm/bin. Keep in step with .node-version.
 # `node --version` fails the build here if it did not land on PATH — the
 # start script and Litestream's -exec call plain `node`.
-RUN pnpm runtime set node 26.14.0 -g && node --version
+RUN pnpm runtime set node 26.15.0 -g && node --version
 
 WORKDIR /app
 
