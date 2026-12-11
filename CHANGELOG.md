@@ -1,5 +1,17 @@
 # Changelog
 
+## v4.1.0
+
+[compare changes](https://github.com/haus23/tipprunde/compare/v4.0.1...v4.1.0)
+
+### 🚀 Enhancements
+
+- **web:** Highlight the logged-in player's own row ([4daf5dc](https://github.com/haus23/tipprunde/commit/4daf5dc))
+
+### 🩹 Fixes
+
+- **web:** No hook after the early return on the match page ([a906f98](https://github.com/haus23/tipprunde/commit/a906f98))
+
 ## v4.0.1
 
 [compare changes](https://github.com/haus23/tipprunde/compare/v4.0.0...v4.0.1)
