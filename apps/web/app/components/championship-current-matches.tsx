@@ -46,10 +46,7 @@ export function ChampionshipCurrentMatches({
                   {match.date ? formatDate(match.date) : "–"}
                 </td>
                 <td className="py-2">
-                  <AppLink href={scoped(`/spiele/${match.nr}`)}>
-                    <span className="hidden lg:inline">{match.paarung}</span>
-                    <span className="lg:hidden">{match.paarungShort}</span>
-                  </AppLink>
+                  <AppLink href={scoped(`/spiele/${match.nr}`)}>{match.paarungShort}</AppLink>
                 </td>
                 <td className="text-subtle w-px py-2 pl-3 text-right tabular-nums">
                   {match.result ?? "–:–"}
