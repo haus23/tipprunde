@@ -1,5 +1,25 @@
 # Changelog
 
+## v4.0.1
+
+[compare changes](https://github.com/haus23/tipprunde/compare/v4.0.0...v4.0.1)
+
+### 🚀 Enhancements
+
+- **manager:** Focus the name field when a master-data dialog opens ([e9282ae](https://github.com/haus23/tipprunde/commit/e9282ae))
+- **manager:** Prefill a new team's short name and slug from its name ([00bdf9c](https://github.com/haus23/tipprunde/commit/00bdf9c))
+
+### 🩹 Fixes
+
+- **web:** Short team names in the homepage's match list ([a9bf086](https://github.com/haus23/tipprunde/commit/a9bf086))
+- **manager:** Keep ß and accented letters in suggested slugs ([8789018](https://github.com/haus23/tipprunde/commit/8789018))
+
+### 🏡 Chore
+
+- Update Node to 26.15.0 and pnpm to 12.29.0 ([d7650e7](https://github.com/haus23/tipprunde/commit/d7650e7))
+- **chat:** Update Reylo to 0.11.1, with its skills ([de97467](https://github.com/haus23/tipprunde/commit/de97467))
+- Update dependencies and skills ([70a6a63](https://github.com/haus23/tipprunde/commit/70a6a63))
+
 ## v4.0.0
 
 [compare changes](https://github.com/haus23/tipprunde/compare/v3.13.0...v4.0.0)

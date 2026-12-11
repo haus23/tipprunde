@@ -32,6 +32,11 @@ function TeamForm({ defaultValues, onClose, onSuccess }: TeamFormProps) {
     }
   }, [fetcher.state, fetcher.data, onClose, onSuccess]);
 
+  // Both prefilled from the name, until the user edits them. From the name
+  // rather than the short name, unlike the leagues: short names are often
+  // nicknames ("M'gladbach"), which make poor slugs.
+  const [shortNameValue, setShortNameValue] = useState(defaultValues?.shortName ?? "");
+  const shortNameDirty = useRef(isEdit);
   const [idValue, setIdValue] = useState(defaultValues?.id ?? "");
   const idDirty = useRef(isEdit);
 
@@ -49,20 +54,30 @@ function TeamForm({ defaultValues, onClose, onSuccess }: TeamFormProps) {
     >
       <input type="hidden" name="intent" value={isEdit ? "update" : "create"} />
 
-      <TextField name="name" defaultValue={defaultValues?.name} isRequired label="Name" />
+      <TextField
+        name="name"
+        autoFocus
+        defaultValue={defaultValues?.name}
+        isRequired
+        label="Name"
+        inputProps={{
+          onBlur: (e) => {
+            const name = e.target.value.trim();
+            if (!shortNameDirty.current) setShortNameValue(name);
+            if (!idDirty.current) setIdValue(slugify(name));
+          },
+        }}
+      />
 
       <TextField
         name="shortName"
-        defaultValue={defaultValues?.shortName}
+        value={shortNameValue}
+        onChange={(v) => {
+          setShortNameValue(v);
+          shortNameDirty.current = true;
+        }}
         isRequired
         label="Kurzname"
-        inputProps={{
-          onBlur: (e) => {
-            if (!idDirty.current) {
-              setIdValue(slugify(e.target.value));
-            }
-          },
-        }}
       />
 
       {isEdit ? (

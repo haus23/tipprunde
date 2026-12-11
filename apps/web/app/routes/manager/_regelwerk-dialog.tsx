@@ -88,6 +88,7 @@ function RulesetForm({ defaultValues, onClose, onSuccess }: RulesetFormProps) {
 
       <TextField
         name="name"
+        autoFocus
         defaultValue={defaultValues?.name}
         isRequired
         label="Name"

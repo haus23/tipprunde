@@ -223,8 +223,8 @@ export async function getCurrentMatches(championshipId: number) {
     orderBy: { date: "asc" },
     columns: { nr: true, date: true, result: true },
     with: {
-      hometeam: { columns: { name: true, shortName: true } },
-      awayteam: { columns: { name: true, shortName: true } },
+      hometeam: { columns: { shortName: true } },
+      awayteam: { columns: { shortName: true } },
     },
   });
 
@@ -237,7 +237,6 @@ export async function getCurrentMatches(championshipId: number) {
   return window.map((m) => ({
     nr: m.nr,
     date: m.date,
-    paarung: `${m.hometeam?.name ?? "–"} – ${m.awayteam?.name ?? "–"}`,
     paarungShort: `${m.hometeam?.shortName ?? "–"} – ${m.awayteam?.shortName ?? "–"}`,
     result: m.result,
   }));
