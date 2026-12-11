@@ -140,7 +140,7 @@ export default function MatchDetail({ loaderData }: Route.ComponentProps) {
   return (
     <div className="mx-auto w-full max-w-4xl py-8">
       <title>{`Spiele · ${championshipName} · runde.tips`}</title>
-      <div className="xs:px-0 relative flex flex-col items-center gap-2 px-4 md:mb-6">
+      <div className="xs:px-0 relative flex flex-col items-center gap-2 px-4 lg:mb-6">
         <Link
           to={scoped("/spiele")}
           prefetch="intent"
@@ -149,7 +149,9 @@ export default function MatchDetail({ loaderData }: Route.ComponentProps) {
           <ChevronLeftIcon className="size-3" />
           Spielübersicht
         </Link>
-        <div className="flex items-center gap-1.5">
+        {/* From lg on, the links below sit left and right of this; the padding
+            keeps their place free, so an even longer pairing wraps instead. */}
+        <div className="flex items-center gap-1.5 lg:px-28">
           <h1
             className={cx(
               "poster-title text-center text-3xl",
@@ -199,7 +201,7 @@ export default function MatchDetail({ loaderData }: Route.ComponentProps) {
             </>
           )}
         </p>
-        <div className="xs:px-0 mt-2 mb-4 flex w-full justify-between md:pointer-events-none md:absolute md:inset-x-0 md:top-1/2 md:mt-0 md:mb-0 md:-translate-y-1/2">
+        <div className="xs:px-0 mt-2 mb-4 flex w-full justify-between lg:pointer-events-none lg:absolute lg:inset-x-0 lg:top-1/2 lg:mt-0 lg:mb-0 lg:-translate-y-1/2">
           {match.prevNr !== null ? (
             <Link
               to={scoped(`/spiele/${match.prevNr}`)}
