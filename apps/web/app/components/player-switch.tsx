@@ -13,6 +13,7 @@ import {
 } from "react-aria-components";
 import { useNavigate } from "react-router";
 
+import { centerInMenu } from "#/components/center-in-menu.ts";
 import { useCurrentUser } from "#/components/use-current-user.ts";
 
 interface Player {
@@ -80,7 +81,7 @@ export function PlayerSwitch({ players, currentSlug, hrefFor, label }: Props) {
               </SearchField>
             </div>
             <Menu
-              className="min-h-0 flex-1 overflow-auto p-1 outline-none"
+              className="relative min-h-0 flex-1 overflow-auto p-1 outline-none"
               onAction={(key) => {
                 setIsOpen(false);
                 void navigate(hrefFor(String(key)), {
@@ -92,6 +93,7 @@ export function PlayerSwitch({ players, currentSlug, hrefFor, label }: Props) {
               {players.map((p) => (
                 <MenuItem
                   key={p.slug}
+                  ref={p.slug === currentSlug ? centerInMenu : undefined}
                   id={p.slug}
                   textValue={p.name}
                   className="text-app data-focused:bg-nav-active relative flex cursor-default items-center rounded-sm py-1.5 pr-2.5 pl-8 text-sm outline-none select-none"
