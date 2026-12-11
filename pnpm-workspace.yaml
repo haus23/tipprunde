@@ -10,11 +10,11 @@ allowBuilds:
 
 catalog:
   typescript: ~7.0.2 # Align with .zed/settings.json
-  vite: ^8.4.1
+  vite: ^8.4.2
 
 catalogs:
   icons:
-    lucide-react: ^1.87.0
+    lucide-react: ^1.89.0
   orm:
     "@libsql/client": 0.18.0
     drizzle-orm: 1.0.0-rc.6
