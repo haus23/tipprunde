@@ -108,6 +108,7 @@ function TurnierForm({
 
       <TextField
         name="name"
+        autoFocus
         defaultValue={defaultValues?.name}
         isRequired
         label="Name"

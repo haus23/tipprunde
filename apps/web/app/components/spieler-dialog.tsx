@@ -78,6 +78,7 @@ function SpielerForm({ defaultValues, onClose, onSuccess }: SpielerFormProps) {
 
       <TextField
         name="name"
+        autoFocus
         defaultValue={defaultValues?.name}
         isRequired
         label="Name"

@@ -49,7 +49,7 @@ function TeamForm({ defaultValues, onClose, onSuccess }: TeamFormProps) {
     >
       <input type="hidden" name="intent" value={isEdit ? "update" : "create"} />
 
-      <TextField name="name" defaultValue={defaultValues?.name} isRequired label="Name" />
+      <TextField name="name" autoFocus defaultValue={defaultValues?.name} isRequired label="Name" />
 
       <TextField
         name="shortName"
