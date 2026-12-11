@@ -1,5 +1,19 @@
 # Changelog
 
+## v4.2.0
+
+[compare changes](https://github.com/haus23/tipprunde/compare/v4.1.0...v4.2.0)
+
+### 🚀 Enhancements
+
+- **web:** Give the page its own scrollbar beside the docked chat ([eb229f9](https://github.com/haus23/tipprunde/commit/eb229f9))
+- **web:** Open the match and player switchers at the current entry ([ba17a13](https://github.com/haus23/tipprunde/commit/ba17a13))
+
+### 🩹 Fixes
+
+- **web:** Keep long pairings clear of the previous/next links ([facec72](https://github.com/haus23/tipprunde/commit/facec72))
+- **web:** Keep the focused match out from under the round header ([e3a5770](https://github.com/haus23/tipprunde/commit/e3a5770))
+
 ## v4.1.0
 
 [compare changes](https://github.com/haus23/tipprunde/compare/v4.0.1...v4.1.0)
