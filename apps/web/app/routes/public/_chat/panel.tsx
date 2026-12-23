@@ -179,12 +179,16 @@ export default function ChatPanel({ open, docked, onClose }: Props) {
         </Button>
       </div>
 
-      <div className="relative min-h-0 flex-1">
+      {/* The list scrolls, so it takes keyboard focus. Its ring is drawn
+          here, above it: on the list itself an inset ring lies under the
+          bubbles and stops short of the scrollbar. */}
+      <div className="has-[>[data-scroller]:focus-visible]:after:ring-accent relative min-h-0 flex-1 after:pointer-events-none after:absolute after:inset-0.5 after:rounded-sm has-[>[data-scroller]:focus-visible]:after:ring-2">
         {/* Vertical only: contained on both axes it also swallows the
             browser's sideways swipe-back gesture over the list. */}
         <div
           ref={scrollerRef}
-          className="h-full overflow-y-auto overscroll-y-contain [overflow-anchor:none]"
+          data-scroller
+          className="h-full overflow-y-auto overscroll-y-contain outline-none [overflow-anchor:none]"
         >
           <div ref={contentRef} className="px-4 pb-3">
             {/* Fixed height whatever it shows: a row changing size above the
@@ -227,7 +231,7 @@ export default function ChatPanel({ open, docked, onClose }: Props) {
           <ArrowDownIcon aria-hidden className="size-4" />
           <span className="sr-only">Zu den neuesten Nachrichten</span>
           {unread > 0 && (
-            <span className="bg-accent text-accent-fg absolute -top-2 -right-2 flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-semibold tabular-nums">
+            <span className="bg-brand text-brand-fg absolute -top-2 -right-2 flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-semibold tabular-nums">
               {unread}
             </span>
           )}
@@ -330,9 +334,9 @@ function MessageRow({
       {isFirstUnread && (
         <div
           data-unread-marker
-          className="text-accent flex items-center gap-3 pt-4 pb-1 text-xs font-semibold"
+          className="text-brand flex items-center gap-3 pt-4 pb-1 text-xs font-semibold"
         >
-          <span className="border-accent flex-1 border-t" />
+          <span className="border-brand flex-1 border-t" />
           Neu<span className="sr-only"> – ungelesene Nachrichten ab hier</span>
         </div>
       )}

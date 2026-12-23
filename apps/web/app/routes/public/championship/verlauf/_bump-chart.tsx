@@ -26,14 +26,14 @@ const DEFAULT_WIDTH = 900;
 /** Minimum horizontal room per x-axis label before we start skipping some. */
 const LABEL_PITCH = 30;
 /**
- * A line picked out by hovering its name: the accent, half mixed with the text
+ * A line picked out by hovering its name: the brand red, half mixed with the text
  * color. That pushes it away from the background in both themes — a pale
  * rose on ink (10:1), a dark wine red on cream (11.5:1) — and sets it apart
  * from the focus red by lightness. Mixing toward white instead only works on
  * ink: on cream it washes out to 2.3:1, below 3:1 for the line and 4.5:1 for
  * the name.
  */
-const HOVER_COLOR = "text-[color-mix(in_oklab,var(--text-color-accent)_50%,var(--text-color-app))]";
+const HOVER_COLOR = "text-[color-mix(in_oklab,var(--text-color-brand)_50%,var(--text-color-app))]";
 
 interface Props {
   steps: VerlaufStep[];
@@ -271,7 +271,7 @@ export function BumpChart({ steps, playedSteps, players, focusSlug }: Props) {
         {focus && (
           <div className="flex items-center justify-center gap-1.5 py-1 text-sm">
             <span className="text-subtle">Hervorgehoben:</span>
-            <span className="text-accent font-medium">{focus.name}</span>
+            <span className="text-brand font-medium">{focus.name}</span>
             <PlayerSwitch
               players={players}
               currentSlug={focus.slug}
@@ -404,7 +404,7 @@ export function BumpChart({ steps, playedSteps, players, focusSlug }: Props) {
                 className={cx(
                   "transition-[stroke-width,opacity,color] duration-200 ease-out",
                   isFocus
-                    ? "text-accent stroke-[2.5]"
+                    ? "text-brand stroke-[2.5]"
                     : isLeader
                       ? "text-app opacity-70 stroke-2"
                       : "text-subtle opacity-30 stroke-[1.5]",
@@ -471,7 +471,7 @@ export function BumpChart({ steps, playedSteps, players, focusSlug }: Props) {
                   cy={y(focus.positions[activeStep])}
                   r={3.5}
                   pointerEvents="none"
-                  className="text-accent fill-current"
+                  className="text-brand fill-current"
                 />
               )}
             </>
@@ -539,7 +539,7 @@ export function BumpChart({ steps, playedSteps, players, focusSlug }: Props) {
                       className={cx(
                         "fill-current text-[11px]",
                         player === focus
-                          ? "text-accent font-medium"
+                          ? "text-brand font-medium"
                           : player === hovered
                             ? cx(HOVER_COLOR, "font-medium")
                             : player === leader

@@ -280,7 +280,7 @@ function PublicShell({
                 prefetch="intent"
                 className="focus-visible:ring-accent flex items-center gap-2 rounded px-1 pb-0.5 outline-none focus-visible:ring-2 max-[360px]:focus-visible:ring-inset"
               >
-                <span className="text-accent size-8">
+                <span className="text-brand size-8">
                   <Logo />
                 </span>
                 <span className="hidden pr-2 text-sm font-semibold tracking-tight sm:block">

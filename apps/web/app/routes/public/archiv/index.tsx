@@ -94,7 +94,7 @@ export default function Archiv({ loaderData }: Route.ComponentProps) {
                         <td
                           className={cx(
                             "font-display xs:px-3 w-px py-2 pr-2 pl-2 text-right text-xl leading-none",
-                            entry.rank <= 3 ? "text-accent" : "text-subtle",
+                            entry.rank <= 3 ? "text-brand" : "text-subtle",
                           )}
                         >
                           {sharesRankAbove ? "" : <FixedDigits value={entry.rank} />}

@@ -93,7 +93,7 @@ export function RankingTable({
                 <td
                   className={cx(
                     "font-display xs:px-3 xs:py-3 px-2 py-2 text-right text-xl leading-none",
-                    entry.rank <= 3 ? "text-accent" : "text-subtle",
+                    entry.rank <= 3 ? "text-brand" : "text-subtle",
                   )}
                 >
                   {sharesRankAbove ? "" : <FixedDigits value={entry.rank} />}
@@ -265,7 +265,7 @@ function MatchdayButton({
                       <span className="relative">
                         {m.tip ?? "–"}
                         {m.isFlagged && (
-                          <StarIcon className="text-accent absolute top-1/2 -right-3.5 size-3 -translate-y-1/2 fill-current" />
+                          <StarIcon className="text-brand absolute top-1/2 -right-3.5 size-3 -translate-y-1/2 fill-current" />
                         )}
                       </span>
                     </td>
@@ -273,7 +273,7 @@ function MatchdayButton({
                       <span className="relative">
                         {m.points !== null ? m.points : "–"}
                         {m.lowestSumBonus && !!m.points && (
-                          <StarIcon className="text-accent absolute top-1/2 -right-3.5 size-3 -translate-y-1/2 fill-current" />
+                          <StarIcon className="text-brand absolute top-1/2 -right-3.5 size-3 -translate-y-1/2 fill-current" />
                         )}
                       </span>
                     </td>

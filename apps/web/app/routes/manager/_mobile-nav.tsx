@@ -39,7 +39,7 @@ export function MobileNav({ slug, isAdmin }: MobileNavProps) {
               to="/"
               className="hover:bg-nav-active focus-visible:ring-accent flex h-9 w-full items-center gap-2.5 rounded-sm px-2 focus-visible:ring-2 focus-visible:outline-none"
             >
-              <div className="text-accent size-7 shrink-0">
+              <div className="text-brand size-7 shrink-0">
                 <Logo />
               </div>
               <span className="text-sm font-semibold">runde.tips</span>
