@@ -1,6 +1,6 @@
-// Written by `reylo generate typescript` from its own directory: edit the queries and run it again, never this file.
+// Written by `reylo generate:typescript` from app/lib/chat: edit the queries and run it again, never this file.
 import * as reylo from "reylo/module";
-import type { Query } from "reylo";
+import type { Query, QueryColumns } from "reylo";
 
 /**
  * Messages from others after :after — the reader's own never count as unread.
@@ -11,7 +11,7 @@ import type { Query } from "reylo";
  * where id > :after and user_id <> :user_id
  * ```
  */
-export const countUnread = reylo.defineSqliteQuery({
+export const countUnread = /* @__PURE__ */ reylo.defineSqliteQuery({
   sql: "-- Messages from others after :after — the reader's own never count as unread.\nselect count(*) as unread\nfrom messages\nwhere id > :after and user_id <> :user_id\n",
   params: ["after","user_id"],
   cardinality: "one",
@@ -23,10 +23,11 @@ export const countUnread = reylo.defineSqliteQuery({
   columns: [["unread","int"]],
   row: (v) => ({ "unread": v[0] }),
   valueChecks: { nonFinite: reylo.nonFiniteCheck },
+  outer: {},
   source: "app/lib/chat/count_unread.sql",
   sqlcommenter: true,
   drivers: [reylo.durableObjectDriver, reylo.syncSqliteDriver, reylo.libsqlDriver, reylo.d1Driver],
-}) as Query<{ after: number; user_id: number }, { unread: number }, "one", "sqlite", import("reylo").SqliteQueryError<{}>> & {
+}) as Query<countUnread.Params, countUnread.Row, "one", "sqlite", countUnread.QueryError> & QueryColumns<countUnread.Row> & {
   readonly source: string;
   readonly "~standard": countUnread.StandardQuery;
 };
@@ -44,7 +45,7 @@ export declare namespace countUnread {
  * where user_id = :user_id
  * ```
  */
-export const getReadState = reylo.defineSqliteQuery({
+export const getReadState = /* @__PURE__ */ reylo.defineSqliteQuery({
   sql: "select last_read_id\nfrom read_state\nwhere user_id = :user_id\n",
   params: ["user_id"],
   cardinality: "maybeOne",
@@ -56,10 +57,11 @@ export const getReadState = reylo.defineSqliteQuery({
   columns: [["last_read_id","int"]],
   row: (v) => ({ "last_read_id": v[0] }),
   valueChecks: { nonFinite: reylo.nonFiniteCheck },
+  outer: {},
   source: "app/lib/chat/get_read_state.sql",
   sqlcommenter: true,
   drivers: [reylo.durableObjectDriver, reylo.syncSqliteDriver, reylo.libsqlDriver, reylo.d1Driver],
-}) as Query<{ user_id: number }, { last_read_id: number }, "maybeOne", "sqlite", import("reylo").SqliteQueryError<{}>> & {
+}) as Query<getReadState.Params, getReadState.Row, "maybeOne", "sqlite", getReadState.QueryError> & QueryColumns<getReadState.Row> & {
   readonly source: string;
   readonly "~standard": getReadState.StandardQuery;
 };
@@ -77,27 +79,21 @@ export declare namespace getReadState {
  * returning id, user_id, body, created_at
  * ```
  */
-export const insertMessage = reylo.defineSqliteQuery({
+export const insertMessage = /* @__PURE__ */ reylo.defineSqliteQuery({
   sql: "insert into messages (user_id, body)\nvalues (:user_id, :body)\nreturning id, user_id, body, created_at\n",
   params: ["user_id","body"],
   cardinality: "one",
   text: "insert into messages (user_id, body)\nvalues (?, ?)\nreturning id, user_id, body, created_at",
   order: ["user_id","body"],
   marks: [[45,46],[48,49]],
-  inputs: {"user_id":{"type":{"kind":"integer","bits":64},"kind":"int","nullable":false},"body":{"type":{"kind":"text","encoding":"UTF-8","ill_formed":true},"kind":"text","nullable":false}},
+  inputs: {"user_id":{"type":{"kind":"integer","bits":64},"kind":"int","nullable":false},"body":{"type":{"kind":"string","encoding":"UTF-8","ill_formed":true},"kind":"text","nullable":false}},
   columns: [["id","int"],["user_id","int"],["body","text"],["created_at","text"]],
   row: (v) => ({ "id": v[0], "user_id": v[1], "body": v[2], "created_at": v[3] }),
   valueChecks: { nonFinite: reylo.nonFiniteCheck },
   source: "app/lib/chat/insert_message.sql",
   sqlcommenter: true,
   drivers: [reylo.durableObjectDriver, reylo.syncSqliteDriver, reylo.libsqlDriver, reylo.d1Driver],
-}) as Query<{ user_id: number; body: string }, { id: number; user_id: number; body: string; created_at: string }, "one", "sqlite", import("reylo").SqliteQueryError<{
-  "SQLITE_CONSTRAINT": { columns: readonly ["body"] | readonly ["created_at"] | readonly ["id"] | readonly ["rowid"] | readonly ["user_id"]; table: "messages" };
-  "SQLITE_CONSTRAINT_DATATYPE": { columns: readonly ["body"] | readonly ["created_at"] | readonly ["id"] | readonly ["user_id"]; table: "messages" };
-  "SQLITE_CONSTRAINT_NOTNULL": { columns: readonly ["body"] | readonly ["created_at"] | readonly ["id"] | readonly ["user_id"]; table: "messages" };
-  "SQLITE_CONSTRAINT_PRIMARYKEY": { columns: readonly ["id"]; table: "messages" };
-  "SQLITE_CONSTRAINT_ROWID": { columns: readonly ["rowid"]; table: "messages" };
-}>> & {
+}) as Query<insertMessage.Params, insertMessage.Row, "one", "sqlite", insertMessage.QueryError> & QueryColumns<insertMessage.Row> & {
   readonly source: string;
   readonly "~standard": insertMessage.StandardQuery;
 };
@@ -126,7 +122,7 @@ export declare namespace insertMessage {
  * limit :limit
  * ```
  */
-export const listMessages = reylo.defineSqliteQuery({
+export const listMessages = /* @__PURE__ */ reylo.defineSqliteQuery({
   sql: "-- A page of the history, newest first, older than :before — the id of the\n-- oldest message already loaded. The first page passes a value above every id.\nselect id, user_id, body, created_at\nfrom messages\nwhere id < :before\norder by id desc\nlimit :limit\n",
   params: ["before","limit"],
   cardinality: "many",
@@ -138,10 +134,11 @@ export const listMessages = reylo.defineSqliteQuery({
   columns: [["id","int"],["user_id","int"],["body","text"],["created_at","text"]],
   row: (v) => ({ "id": v[0], "user_id": v[1], "body": v[2], "created_at": v[3] }),
   valueChecks: { nonFinite: reylo.nonFiniteCheck },
+  outer: {"order":true,"limit":true},
   source: "app/lib/chat/list_messages.sql",
   sqlcommenter: true,
   drivers: [reylo.durableObjectDriver, reylo.syncSqliteDriver, reylo.libsqlDriver, reylo.d1Driver],
-}) as Query<{ before: number; limit: number }, { id: number; user_id: number; body: string; created_at: string }, "many", "sqlite", import("reylo").SqliteQueryError<{}>> & {
+}) as Query<listMessages.Params, listMessages.Row, "many", "sqlite", listMessages.QueryError> & QueryColumns<listMessages.Row> & {
   readonly source: string;
   readonly "~standard": listMessages.StandardQuery;
 };
@@ -164,7 +161,7 @@ export declare namespace listMessages {
  * limit :limit
  * ```
  */
-export const listNewer = reylo.defineSqliteQuery({
+export const listNewer = /* @__PURE__ */ reylo.defineSqliteQuery({
   sql: "-- What arrived after :after — the newest message already loaded — oldest\n-- first, so it appends as it comes.\nselect id, user_id, body, created_at\nfrom messages\nwhere id > :after\norder by id\nlimit :limit\n",
   params: ["after","limit"],
   cardinality: "many",
@@ -176,10 +173,11 @@ export const listNewer = reylo.defineSqliteQuery({
   columns: [["id","int"],["user_id","int"],["body","text"],["created_at","text"]],
   row: (v) => ({ "id": v[0], "user_id": v[1], "body": v[2], "created_at": v[3] }),
   valueChecks: { nonFinite: reylo.nonFiniteCheck },
+  outer: {"order":true,"limit":true},
   source: "app/lib/chat/list_newer.sql",
   sqlcommenter: true,
   drivers: [reylo.durableObjectDriver, reylo.syncSqliteDriver, reylo.libsqlDriver, reylo.d1Driver],
-}) as Query<{ after: number; limit: number }, { id: number; user_id: number; body: string; created_at: string }, "many", "sqlite", import("reylo").SqliteQueryError<{}>> & {
+}) as Query<listNewer.Params, listNewer.Row, "many", "sqlite", listNewer.QueryError> & QueryColumns<listNewer.Row> & {
   readonly source: string;
   readonly "~standard": listNewer.StandardQuery;
 };
@@ -201,7 +199,7 @@ export declare namespace listNewer {
  * set last_read_id = max(last_read_id, excluded.last_read_id)
  * ```
  */
-export const markRead = reylo.defineSqliteQuery({
+export const markRead = /* @__PURE__ */ reylo.defineSqliteQuery({
   sql: "-- Read up to :last_read_id. Never moves back: a stale tab reporting an older\n-- position must not undo what another device has read since.\ninsert into read_state (user_id, last_read_id)\nvalues (:user_id, :last_read_id)\non conflict (user_id) do update\nset last_read_id = max(last_read_id, excluded.last_read_id)\n",
   params: ["user_id","last_read_id"],
   cardinality: "none",
@@ -214,13 +212,7 @@ export const markRead = reylo.defineSqliteQuery({
   source: "app/lib/chat/mark_read.sql",
   sqlcommenter: true,
   drivers: [reylo.durableObjectDriver, reylo.syncSqliteDriver, reylo.libsqlDriver, reylo.d1Driver],
-}) as Query<{ user_id: number; last_read_id: number }, never, "none", "sqlite", import("reylo").SqliteQueryError<{
-  "SQLITE_CONSTRAINT": { columns: readonly ["last_read_id"] | readonly ["rowid"] | readonly ["user_id"]; table: "read_state" };
-  "SQLITE_CONSTRAINT_DATATYPE": { columns: readonly ["last_read_id"] | readonly ["user_id"]; table: "read_state" };
-  "SQLITE_CONSTRAINT_NOTNULL": { columns: readonly ["last_read_id"] | readonly ["user_id"]; table: "read_state" };
-  "SQLITE_CONSTRAINT_PRIMARYKEY": { columns: readonly ["user_id"]; table: "read_state" };
-  "SQLITE_CONSTRAINT_ROWID": { columns: readonly ["rowid"]; table: "read_state" };
-}>> & {
+}) as Query<markRead.Params, markRead.Row, "none", "sqlite", markRead.QueryError> & QueryColumns<markRead.Row> & {
   readonly source: string;
   readonly "~standard": markRead.StandardQuery;
 };
