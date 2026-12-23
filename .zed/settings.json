@@ -18,7 +18,7 @@
         // which would type-check the editor against a different compiler than
         // the CLI does. Keep this in lockstep with the `typescript` entry in
         // pnpm-workspace.yaml's default catalog — bump both together.
-        "package_version": "7.0.2"
+        "package_version": "7.1.2"
       }
     },
     "oxlint": {
