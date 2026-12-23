@@ -54,13 +54,23 @@ The block is a plain `@theme`, so utilities reference the variables
 values in. That is what lets an app re-skin a subtree by overriding the
 variables. Do not switch it back to `inline`.
 
-## Public poster theme
+## Poster theme
 
-The public site (everything outside `/manager`) overrides these tokens with
-a cream / ink / red palette under `[data-theme="poster"]` in
+The whole app, public site and manager alike, overrides these tokens with a
+cream / ink / red palette under `[data-theme="poster"]` in
 `apps/web/app/app.css` — app-specific, so not in this package. Light and dark
-as `light-dark()` pairs; the manager keeps Sand/Orange. Values, contrasts and scoping in
-[13-public-poster-theme.md](./decisions/13-public-poster-theme.md).
+as `light-dark()` pairs. Values, contrasts and scoping in
+[13-public-poster-theme.md](./decisions/13-public-poster-theme.md); why the
+manager has it too, and why controls are ink rather than red, in
+[16-poster-theme-everywhere.md](./decisions/16-poster-theme-everywhere.md).
+
+So in the app, `accent` means **controls** (buttons, switches, checks, links,
+the focus ring) and is ink by day, cream by night. The poster red has its own
+tokens, `brand` (`text-brand`, `bg-brand`, `border-brand`, `text-brand-fg`),
+for decoration only: title rules, the active page's mark, the podium, the
+logo, unread badges. Red next to a control means an error. What still comes
+from Sand/Orange is whatever the poster theme does not override, the error
+colors for one.
 
 ## Enforcing the design system
 

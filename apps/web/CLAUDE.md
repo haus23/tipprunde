@@ -88,7 +88,7 @@ Cross-championship, outside that scope:
 
 - Double quotes in all TypeScript/TSX files (oxfmt formatter — user formats after writing)
 - Use `cx()` from `@tipprunde/ui` for merging Tailwind classes; group classes semantically
-- All Tailwind default colors are disabled — use only `--color-*` tokens from `app/app.css` (Radix Sand + Orange palette)
+- All Tailwind default colors are disabled — use only the semantic tokens (`@tipprunde/theme`, overridden by the poster theme in `app/app.css`). `accent` is for controls (ink), `brand` for the poster red as decoration only — never a red control, red next to a control means an error
 - German locale (`de-DE`) is hardcoded via `I18nProvider`; use `formatDate()` / `slugify()` from `app/lib/utils.ts`
 - **Never `ORDER BY` a German name in SQL.** SQLite sorts by code point, so every umlaut lands past `Z` (`Österreich` after `Zypern`, `Südafrika` after `SpVgg…`). `COLLATE NOCASE` fixes case, not umlauts. Fetch, then sort in JS with `sortGerman()` from `app/lib/utils.ts` (`Intl.Collator("de-DE")`, DIN 5007-1) — master-data lists are a few hundred rows, the cost is nil
 - Middleware is default behaviour in RR8 (the `v8_*` future flags are gone); `context` is a `RouterContextProvider`

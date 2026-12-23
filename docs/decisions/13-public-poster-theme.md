@@ -2,6 +2,12 @@
 
 **Status: built (2026-10-08).** Public site only, light and dark.
 
+**Update 2026-12-23:** the manager wears the theme too, and controls are no
+longer red — buttons, switches, checks, links and the focus ring are ink by
+day, cream by night; the red stays as decoration (`brand`). "Public only"
+below and the accent rows of the palette describe the state before that. See
+[16-poster-theme-everywhere.md](./16-poster-theme-everywhere.md).
+
 First iteration (2026-10-07) was light only with an ink-black header band.
 Testers liked the palette, the type and the details, but the black band felt
 cut off from the page — on the phone most of all — so it went, and with it
