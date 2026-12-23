@@ -30,8 +30,8 @@ const labels: Record<AuthEventType, string> = {
 };
 
 /**
- * Only failures are coloured. Marking successes too — accent orange next to
- * error orange — made a page of signing in look like a page of alarms, which
+ * Only failures are coloured. Marking successes too — a second colour next
+ * to the error red — made a page of signing in look like a page of alarms, which
  * is the opposite of what a glance at this should tell you. Everything normal
  * stays in the body colour, so what is left in red is what to look at.
  */
