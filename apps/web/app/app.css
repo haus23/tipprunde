@@ -51,9 +51,11 @@
   --background-color-control: light-dark(#d8c8a8, #352c24);
   /* Controls in ink by day, cream by night: buttons, switches, checks, links
      and the focus ring. Red would read as an error there (the chat's text box
-     looked like a failed field). Selection keeps the red's pale rosé. */
+     looked like a failed field). Selection keeps the red's pale rosé. Hover
+     steps toward the page, warm both ways: a lighter ink by day, a dimmer
+     cream by night (white was harsh and cold on the larger buttons). */
   --background-color-accent: light-dark(#15110e, #f2e8d5);
-  --background-color-accent-hover: light-dark(#3a3128, #ffffff);
+  --background-color-accent-hover: light-dark(#3a3128, #ddd0b6);
   --background-color-accent-subtle: light-dark(#f3d4c8, #3a1619);
   --background-color-inverted: light-dark(#15110e, #f2e8d5);
 
