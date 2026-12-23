@@ -1,5 +1,14 @@
 # Changelog
 
+## v4.2.1
+
+[compare changes](https://github.com/haus23/tipprunde/compare/v4.2.0...v4.2.1)
+
+### 🏡 Chore
+
+- Update dependencies, TypeScript to 7.1 ([7528585](https://github.com/haus23/tipprunde/commit/7528585))
+- **web:** Update reylo to 0.13 ([729107f](https://github.com/haus23/tipprunde/commit/729107f))
+
 ## v4.2.0
 
 [compare changes](https://github.com/haus23/tipprunde/compare/v4.1.0...v4.2.0)
