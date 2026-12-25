@@ -47,7 +47,7 @@ function NavItem({ to, end, icon: Icon, label, collapsed, onNavigate }: NavItemP
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
       )}
     >
-      <Icon className="group-aria-[current=page]:text-accent size-4 shrink-0" />
+      <Icon className="group-aria-[current=page]:text-brand size-4 shrink-0" />
       <span
         className={cx(
           "overflow-hidden whitespace-nowrap transition-opacity duration-200",
@@ -265,7 +265,7 @@ export function Sidebar({ slug, isAdmin }: SidebarProps) {
           to="/"
           className="hover:bg-nav-active focus-visible:ring-accent flex h-9 w-full items-center gap-2.5 rounded-sm px-2 focus-visible:ring-2 focus-visible:outline-none"
         >
-          <div className="text-accent size-7 shrink-0">
+          <div className="text-brand size-7 shrink-0">
             <Logo />
           </div>
           <span

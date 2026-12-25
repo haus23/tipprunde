@@ -13,6 +13,16 @@
      never the sole carrier of meaning. */
   --text-color-gold: #e8b53a;
 
+  /* The poster red as decoration, never as a control: title rules, the
+     active page's mark, the podium, the logo, unread badges. Controls, focus
+     and selection use the accent, which the poster theme sets to ink — so red
+     next to a control means an error. Values only in the poster theme below;
+     these make Tailwind generate the utilities. */
+  --background-color-brand: #c82028;
+  --text-color-brand: #c82028;
+  --text-color-brand-fg: #ffffff;
+  --border-color-brand: #c82028;
+
   /* Chat bubbles — the poster theme below sets the real values; these only
      make Tailwind generate bg-chat-own / bg-chat-other. */
   --background-color-chat-other: var(--background-color-surface-raised);
@@ -25,28 +35,40 @@
   --breakpoint-dock: 85rem;
 }
 
-/* The public site's poster theme, as light-dark() pairs like the base theme:
-   cream, ink and red by day; warm ink black with cream text and a brighter red
-   by night. Set on <html> by root.tsx for everything outside /manager and
-   follows the user's own light/dark choice. Only the tokens that differ are
-   overridden; error colors and everything else fall through to the regular
-   theme. Contrast, light: ink 16.8:1, subtle 7.2:1, accent text 6.6:1, white on
-   the red surface 5.7:1. Dark: cream 15.5:1, subtle 8.0:1, accent text 5.6:1.
-   See docs/decisions/13-public-poster-theme.md. */
+/* The poster theme, the whole app's, as light-dark() pairs like the base
+   theme: cream, ink and red by day; warm ink black with cream text and a
+   brighter red by night. Set on <html> by root.tsx and follows the user's own
+   light/dark choice. Only the tokens that differ are overridden; error colors
+   and everything else fall through to the regular theme. Red is decoration
+   only (brand); controls are ink (accent). Contrast, light: ink 16.8:1,
+   subtle 7.2:1, brand text 6.6:1, white on the red surface 5.7:1. Dark: cream
+   15.5:1, subtle 8.0:1, brand text 5.6:1. See
+   docs/decisions/13-public-poster-theme.md and 16-poster-theme-everywhere.md. */
 [data-theme="poster"] {
   --background-color-surface: light-dark(#f8f2e5, #15110e);
   --background-color-surface-raised: light-dark(#f0e7d3, #1e1914);
   --background-color-nav-active: light-dark(#e6dac0, #2a231d);
   --background-color-control: light-dark(#d8c8a8, #352c24);
-  --background-color-accent: #c82028;
-  --background-color-accent-hover: light-dark(#7a1418, #d62b33);
+  /* Controls in ink by day, cream by night: buttons, switches, checks, links
+     and the focus ring. Red would read as an error there (the chat's text box
+     looked like a failed field). Selection keeps the red's pale rosé. Hover
+     steps toward the page, warm both ways: a lighter ink by day, a dimmer
+     cream by night (white was harsh and cold on the larger buttons). */
+  --background-color-accent: light-dark(#15110e, #f2e8d5);
+  --background-color-accent-hover: light-dark(#3a3128, #ddd0b6);
   --background-color-accent-subtle: light-dark(#f3d4c8, #3a1619);
   --background-color-inverted: light-dark(#15110e, #f2e8d5);
 
   --text-color-app: light-dark(#15110e, #f2e8d5);
   --text-color-subtle: light-dark(#5a4e40, #b5a892);
-  --text-color-accent: light-dark(#a81b22, #f1666a);
+  --text-color-accent: light-dark(#15110e, #f2e8d5);
+  --text-color-accent-fg: light-dark(#f2e8d5, #15110e);
   --text-color-inverted: light-dark(#f2e8d5, #15110e);
+
+  --background-color-brand: #c82028;
+  --text-color-brand: light-dark(#a81b22, #f1666a);
+  --text-color-brand-fg: #ffffff;
+  --border-color-brand: light-dark(#c82028, #e0343b);
 
   --border-color-subtle: light-dark(#b5a892, #3a3128);
 
@@ -56,8 +78,8 @@
      and accent-subtle's wine red is far heavier than its light twin. */
   --background-color-chat-other: light-dark(#f0e7d3, #2a231d);
   --background-color-chat-own: light-dark(#f3d4c8, #3d2621);
-  --border-color-accent: light-dark(#c82028, #e0343b);
-  --ring-color-accent: light-dark(#c82028, #e0343b);
+  --border-color-accent: light-dark(#15110e, #f2e8d5);
+  --ring-color-accent: light-dark(#15110e, #f2e8d5);
 
   /* The browser's own scrollbar (page and inner scroll areas alike): stone
      thumb on the surface instead of the default white or black track.
@@ -101,7 +123,7 @@
   width: 3rem;
   height: 0.25rem;
   margin: 0.6rem auto 0;
-  background-color: var(--background-color-accent);
+  background-color: var(--background-color-brand);
 }
 
 /* Indeterminate sweep for the top navigation progress bar. */

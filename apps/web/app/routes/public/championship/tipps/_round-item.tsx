@@ -50,7 +50,7 @@ export function PlayerRoundItem({
         {roundAvg !== null && <span>Ø {roundAvg}</span>}
         {deviationSum !== null && <span>Abw. {deviationSum}</span>}
         {roundBonus !== null && (
-          <span className={roundBonus > 0 ? "text-accent" : roundBonus < 0 ? "text-error" : ""}>
+          <span className={roundBonus > 0 ? "text-app" : roundBonus < 0 ? "text-error" : ""}>
             {roundBonus > 0 ? `+${roundBonus}` : roundBonus < 0 ? String(roundBonus) : "±0"}
           </span>
         )}

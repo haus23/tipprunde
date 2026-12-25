@@ -51,10 +51,10 @@ export function ChampionshipComment({ comment }: { comment: TurnierComment }) {
         // screen keeps the page where it is instead of hiding title and tabs.
         "scroll-mt-20 lg:scroll-mt-[100vh]",
         "bg-surface-raised xs:-mx-4 xs:px-8 px-4 py-8",
-        "lg:border-accent lg:mx-0 lg:border-l-2 lg:bg-transparent lg:py-0 lg:pr-0 lg:pl-8",
+        "lg:border-brand lg:mx-0 lg:border-l-2 lg:bg-transparent lg:py-0 lg:pr-0 lg:pl-8",
       )}
     >
-      <p className="text-accent text-xs font-semibold tracking-widest uppercase">Stadionsenf</p>
+      <p className="text-brand text-xs font-semibold tracking-widest uppercase">Stadionsenf</p>
       <h2 className="font-display mt-1 mb-4 text-3xl leading-tight uppercase">{comment.title}</h2>
       {/* Markdown from our own repo, never user input — safe to inject. */}
       {comment.fold ? (

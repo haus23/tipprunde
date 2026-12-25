@@ -63,7 +63,7 @@ export function ChampionshipStandings({
               >
                 {/* Every row here is a podium place — accent color throughout,
                     the leader with a star. */}
-                <td className="font-display text-accent w-px py-2 pr-3 pl-2 text-right text-xl leading-none">
+                <td className="font-display text-brand w-px py-2 pr-3 pl-2 text-right text-xl leading-none">
                   {sharesRankAbove ? "" : <FixedDigits value={entry.rank} />}
                 </td>
                 <td className={cx("py-2", isUser && "font-medium")}>

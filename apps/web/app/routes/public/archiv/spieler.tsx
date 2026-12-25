@@ -146,7 +146,7 @@ export default function ArchivSpieler({ loaderData }: Route.ComponentProps) {
                         <span
                           className={cx(
                             "font-display text-xl leading-none",
-                            c.rank <= 3 ? "text-accent" : "text-subtle",
+                            c.rank <= 3 ? "text-brand" : "text-subtle",
                           )}
                         >
                           <FixedDigits value={c.rank} />

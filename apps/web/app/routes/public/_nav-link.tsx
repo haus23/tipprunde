@@ -18,7 +18,7 @@ export function PublicNavLink({
   children: React.ReactNode;
 }) {
   return (
-    <div className="has-aria-[current=page]:border-b-accent flex h-full items-center border-y-2 border-transparent">
+    <div className="has-aria-[current=page]:border-b-brand flex h-full items-center border-y-2 border-transparent">
       <Link
         to={to}
         prefetch="intent"

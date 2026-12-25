@@ -62,7 +62,7 @@ Shared documentation in `docs/`:
 **Reference — kept current as the code changes:**
 
 - `domain.md` — Domain model: championship/round feature flags, ruleset rule IDs, scoring chain
-- `theme.md` — Color system: Radix Sand/Orange tokens, `@tipprunde/theme` package usage
+- `theme.md` — Color system: `@tipprunde/theme` tokens (Radix Sand/Orange), the app's poster theme on top, `accent` = controls vs. `brand` = red decoration
 - `tokens.md` — Design tokens: breakpoints, easing, shadows, border-radius, typography scale
 - `deployment.md` — Railway service + environments, environment variables, first-deploy bootstrap
 - `web-shell.md` — Public shell: header contents, nav strategy, planned docked/drawer chat panel
@@ -86,6 +86,7 @@ is. Superseded, never quietly rewritten:**
 - `13-public-poster-theme.md` — cream/ink/red theme (light and dark) + Anton for the public site only; why `@theme` is not `inline`
 - `14-turnier-tabelle-stadionsenf.md` — the championship page is its table with the Stadionsenf beside it; tabs Tabelle · Zusatzfragen · Regelwerk · Verlauf; `/tabelle` redirects; homepage shows matches or the Stadionsenf teaser
 - `15-player-self-service.md` — planned: players tip themselves until `rounds.starts_at`, trusted players enter results (pending until a manager approves), players see and end their own sessions; the eight-column migration
+- `16-poster-theme-everywhere.md` — the poster theme for the manager too; red only as decoration (`brand`), controls, focus and buttons in ink (`accent`), so red next to a control means an error (2026-12-23)
 
 ## Skills
 

@@ -258,7 +258,7 @@ function FlagSwitch({ label, description, isSelected, onChange, isDisabled }: Fl
               <div
                 className={cx(
                   "ml-0.5 size-4 rounded-full transition-transform ease-out",
-                  isSelected ? "translate-x-4 bg-white" : "bg-control",
+                  isSelected ? "translate-x-4 bg-surface" : "bg-control",
                 )}
               />
             </div>
@@ -303,7 +303,7 @@ function CompactSwitch({ label, isSelected, onChange, isDisabled }: CompactSwitc
               <div
                 className={cx(
                   "ml-0.5 size-3 rounded-full transition-transform ease-out",
-                  isSelected ? "translate-x-3 bg-white" : "bg-control",
+                  isSelected ? "translate-x-3 bg-surface" : "bg-control",
                 )}
               />
             </div>

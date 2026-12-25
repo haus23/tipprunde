@@ -122,7 +122,7 @@ function Shell({ loaderData }: { loaderData: Route.ComponentProps["loaderData"] 
             championships={championships}
           />
         </Suspense>
-        {pageTitle && <h1 className="hidden text-sm font-medium sm:block">{pageTitle}</h1>}
+        {pageTitle && <h1 className="poster-title hidden text-xl sm:block">{pageTitle}</h1>}
         <div className="flex flex-1 justify-end">
           <ColorSchemeToggle />
         </div>
