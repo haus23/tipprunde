@@ -1,5 +1,22 @@
 # Changelog
 
+## v4.3.0
+
+[compare changes](https://github.com/haus23/tipprunde/compare/v4.2.1...v4.3.0)
+
+### 🚀 Enhancements
+
+- **web:** Keep the poster red for decoration, controls in ink ([bcaaefc](https://github.com/haus23/tipprunde/commit/bcaaefc))
+- **manager:** Wear the poster theme in the manager too ([5f7f8b4](https://github.com/haus23/tipprunde/commit/5f7f8b4))
+
+### 🩹 Fixes
+
+- **web:** Warm, dimmer hover for ink and cream buttons in dark mode ([dd27cfd](https://github.com/haus23/tipprunde/commit/dd27cfd))
+
+### 📖 Documentation
+
+- Record the poster theme everywhere, red only as decoration ([ccb62f0](https://github.com/haus23/tipprunde/commit/ccb62f0))
+
 ## v4.2.1
 
 [compare changes](https://github.com/haus23/tipprunde/compare/v4.2.0...v4.2.1)
