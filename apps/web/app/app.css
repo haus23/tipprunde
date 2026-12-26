@@ -6,25 +6,16 @@
 @import "@fontsource/anton/latin-400.css";
 
 @theme {
-  /* Condensed display face for the public site's titles, ranks and points. */
+  /* The app's own typography, whichever theme shows: Anton for big numbers
+     (ranks, points) and, through the title variables below, page titles.
+     Overrides the package's system font. */
   --font-display: "Anton", "Anton Fallback", "Arial Narrow", sans-serif;
 
-  /* Leader's star on the public site. Decorative only (1.6:1 on cream) —
-     never the sole carrier of meaning. */
-  --text-color-gold: #e8b53a;
+  /* Leader's star. Decorative only — never the sole carrier of meaning. */
+  --text-color-gold: light-dark(#a87b00, #e8b53a);
 
-  /* The poster red as decoration, never as a control: title rules, the
-     active page's mark, the podium, the logo, unread badges. Controls, focus
-     and selection use the accent, which the poster theme sets to ink — so red
-     next to a control means an error. Values only in the poster theme below;
-     these make Tailwind generate the utilities. */
-  --background-color-brand: #c82028;
-  --text-color-brand: #c82028;
-  --text-color-brand-fg: #ffffff;
-  --border-color-brand: #c82028;
-
-  /* Chat bubbles — the poster theme below sets the real values; these only
-     make Tailwind generate bg-chat-own / bg-chat-other. */
+  /* Chat bubbles, on the plain theme: the other's on the raised surface,
+     your own in the selection blue. The poster theme below sets its own. */
   --background-color-chat-other: var(--background-color-surface-raised);
   --background-color-chat-own: var(--background-color-accent-subtle);
 
@@ -35,11 +26,23 @@
   --breakpoint-dock: 85rem;
 }
 
-/* The poster theme, the whole app's, as light-dark() pairs like the base
-   theme: cream, ink and red by day; warm ink black with cream text and a
-   brighter red by night. Set on <html> by root.tsx and follows the user's own
-   light/dark choice. Only the tokens that differ are overridden; error colors
-   and everything else fall through to the regular theme. Red is decoration
+/* Page titles in Anton: condensed caps in its single weight (400 stops a
+   synthetic bold). Unlayered, so it wins over the package's defaults. Whether
+   a rule sits under centered titles is the theme's call. */
+:root {
+  --title-font: var(--font-display);
+  --title-weight: 400;
+  --title-transform: uppercase;
+  --title-tracking: 0.02em;
+  --title-leading: 1.05;
+}
+
+/* The poster theme, the whole app's, over the plain theme of
+   @tipprunde/theme, as light-dark() pairs like it: cream, ink and red by day;
+   warm ink black with cream text and a brighter red by night. Set on <html> by
+   root.tsx and follows the user's own light/dark choice. It overrides every
+   color but the errors, adds the red rule under centered titles and rounds
+   the corners; without the attribute the plain theme shows. Red is decoration
    only (brand); controls are ink (accent). Contrast, light: ink 16.8:1,
    subtle 7.2:1, brand text 6.6:1, white on the red surface 5.7:1. Dark: cream
    15.5:1, subtle 8.0:1, brand text 5.6:1. See
@@ -70,7 +73,10 @@
   --text-color-brand-fg: #ffffff;
   --border-color-brand: light-dark(#c82028, #e0343b);
 
+  /* One edge color for frames and separators alike: on cream the poster
+     wants soft edges, not plain's black frames. */
   --border-color-subtle: light-dark(#b5a892, #3a3128);
+  --border-color-strong: light-dark(#b5a892, #3a3128);
 
   /* Chat bubbles. Light is the reference: cream slips on cream, your own in
      the red's pale rosé. Dark reaches for the same effect rather than the same
@@ -80,6 +86,18 @@
   --background-color-chat-own: light-dark(#f3d4c8, #3d2621);
   --border-color-accent: light-dark(#15110e, #f2e8d5);
   --ring-color-accent: light-dark(#15110e, #f2e8d5);
+
+  --text-color-gold: #e8b53a;
+
+  /* The short red rule under centered titles. */
+  --title-rule-display: block;
+
+  /* Tailwind's corners, which plain squares off. */
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
 
   /* The browser's own scrollbar (page and inner scroll areas alike): stone
      thumb on the surface instead of the default white or black track.
@@ -106,26 +124,6 @@
   line-gap-override: 0%;
 }
 
-/* Page titles on the public site: condensed display caps. Anton ships a
-   single weight — the 400 here stops a synthetic bold from `font-semibold`
-   elsewhere. The bar variant adds the red rule for centered titles. */
-.poster-title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  line-height: 1.05;
-}
-
-.poster-title-bar::after {
-  content: "";
-  display: block;
-  width: 3rem;
-  height: 0.25rem;
-  margin: 0.6rem auto 0;
-  background-color: var(--background-color-brand);
-}
-
 /* Indeterminate sweep for the top navigation progress bar. */
 @keyframes nav-progress {
   0% {
@@ -144,9 +142,8 @@
    narrow-container spacing. */
 .prose {
   container-type: inline-size;
-  /* sand11, not sand12 — the theme's own comment calls this one out for
-     "prose / descriptions" by name, and it's what Regelwerk's <p> already
-     uses via the text-subtle utility. */
+  /* Subtle, not app text — the secondary text color, and what Regelwerk's
+     <p> already uses via the text-subtle utility. */
   color: var(--text-color-subtle);
   font-size: var(--text-base);
   line-height: var(--text-base--line-height);

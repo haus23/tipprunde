@@ -14,7 +14,7 @@ const buttonClasses = cva({
   variants: {
     intent: {
       primary: "bg-accent text-accent-fg font-medium data-hovered:bg-accent-hover",
-      secondary: "border border-subtle data-hovered:bg-nav-active",
+      secondary: "border border-strong data-hovered:bg-nav-active",
       ghost: "text-muted data-hovered:bg-nav-active data-hovered:text-app",
     },
     size: {

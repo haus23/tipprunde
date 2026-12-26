@@ -17,7 +17,7 @@ import { Button } from "./button.tsx";
  *  from the package: it only works inside a React Aria DatePicker. */
 export function CalendarPopover() {
   return (
-    <Popover className="bg-surface-raised border-subtle rounded-md border p-3 shadow-lg outline-none">
+    <Popover className="bg-surface-raised border-strong rounded-md border p-3 shadow-lg outline-none">
       <Calendar className="w-56">
         <header className="mb-3 flex items-center justify-between">
           <Button slot="previous" intent="ghost" size="icon" className="p-1">

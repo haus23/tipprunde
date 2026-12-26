@@ -3,7 +3,7 @@ import { TextArea as AriaTextArea, type TextAreaProps } from "react-aria-compone
 import { composeTailwindRenderProps } from "#/lib/compose.ts";
 
 const textAreaStyles =
-  "border-subtle bg-surface text-app resize-none rounded-sm border px-2.5 py-1.5 text-sm outline-none transition ease-out data-focused:ring-2 data-focused:ring-accent/60";
+  "border-strong bg-surface text-app resize-none rounded-sm border px-2.5 py-1.5 text-sm outline-none transition ease-out data-focused:ring-2 data-focused:ring-accent/60";
 
 export function TextArea({ className, ...props }: TextAreaProps) {
   return (

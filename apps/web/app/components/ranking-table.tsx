@@ -195,7 +195,7 @@ function MatchdayButton({
         crossOffset={16}
         containerPadding={4}
         placement="bottom end"
-        className="bg-surface border-subtle shadow-popover relative min-w-64 rounded-lg border p-3 text-sm transition duration-150 ease-out data-entering:scale-95 data-entering:opacity-0 data-exiting:scale-95 data-exiting:opacity-0 data-[placement=bottom]:origin-top data-[placement=top]:origin-bottom"
+        className="bg-surface border-strong shadow-popover relative min-w-64 rounded-lg border p-3 text-sm transition duration-150 ease-out data-entering:scale-95 data-entering:opacity-0 data-exiting:scale-95 data-exiting:opacity-0 data-[placement=bottom]:origin-top data-[placement=top]:origin-bottom"
       >
         <OverlayArrow className="group">
           <svg
@@ -232,19 +232,19 @@ function MatchdayButton({
                     <td aria-label="Lädt" className="py-1.5 pr-3">
                       <div
                         aria-hidden="true"
-                        className="bg-surface-raised h-3 w-24 animate-pulse rounded"
+                        className="bg-surface-raised h-3 w-24 animate-pulse rounded-sm"
                       />
                     </td>
                     <td aria-label="Lädt" className="px-2 py-1.5">
                       <div
                         aria-hidden="true"
-                        className="bg-surface-raised mx-auto h-3 w-6 animate-pulse rounded"
+                        className="bg-surface-raised mx-auto h-3 w-6 animate-pulse rounded-sm"
                       />
                     </td>
                     <td aria-label="Lädt" className="py-1.5">
                       <div
                         aria-hidden="true"
-                        className="bg-surface-raised mx-auto h-3 w-4 animate-pulse rounded"
+                        className="bg-surface-raised mx-auto h-3 w-4 animate-pulse rounded-sm"
                       />
                     </td>
                   </tr>

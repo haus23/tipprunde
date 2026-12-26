@@ -94,7 +94,7 @@ export function ChampionshipSwitcher({ championships, currentSlug, triggerClassN
         placement={placement}
         offset={6}
         className={cx(
-          "border-subtle bg-surface-raised shadow-popover flex w-64 flex-col overflow-hidden rounded-md border transition duration-150 ease-out data-entering:scale-95 data-entering:opacity-0 data-exiting:scale-95 data-exiting:opacity-0",
+          "border-strong bg-surface-raised shadow-popover flex w-64 flex-col overflow-hidden rounded-md border transition duration-150 ease-out data-entering:scale-95 data-entering:opacity-0 data-exiting:scale-95 data-exiting:opacity-0",
           "data-[placement=bottom]:origin-top data-[placement=left]:origin-right data-[placement=right]:origin-left data-[placement=top]:origin-bottom",
           // Fixed, not just capped: "end" centres vertically on the trigger,
           // so a height that follows the filtered list's own length makes it
@@ -118,7 +118,7 @@ export function ChampionshipSwitcher({ championships, currentSlug, triggerClassN
                 <SearchIcon className="text-muted pointer-events-none absolute left-2.5 size-3.5" />
                 <Input
                   placeholder="Turnier suchen …"
-                  className="border-subtle bg-surface text-app placeholder:text-muted data-focused:ring-accent/60 w-full rounded-sm border py-1.5 pr-2 pl-8 text-sm transition ease-out outline-none data-focused:ring-2 [&::-webkit-search-cancel-button]:hidden"
+                  className="border-strong bg-surface text-app placeholder:text-muted data-focused:ring-accent/60 w-full rounded-sm border py-1.5 pr-2 pl-8 text-sm transition ease-out outline-none data-focused:ring-2 [&::-webkit-search-cancel-button]:hidden"
                 />
               </SearchField>
             </div>

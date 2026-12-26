@@ -154,7 +154,7 @@ export default function MatchDetail({ loaderData }: Route.ComponentProps) {
         <div className="flex items-center gap-1.5 lg:px-28">
           <h1
             className={cx(
-              "poster-title text-center text-3xl",
+              "page-title text-center text-3xl",
               match.excludedFromScoring && "text-subtle line-through",
             )}
           >

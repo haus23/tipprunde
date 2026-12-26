@@ -144,7 +144,7 @@ function RulesetForm({ defaultValues, onClose, onSuccess }: RulesetFormProps) {
                 <RadioButton
                   className={cx(
                     "group flex cursor-pointer items-start gap-3 rounded-sm border p-3 text-sm",
-                    "border-subtle transition-colors outline-none",
+                    "border-strong transition-colors outline-none",
                     "hover:bg-nav-active",
                     "data-selected:border-accent data-selected:bg-accent-subtle",
                     "data-focused:ring-2 data-focused:ring-accent/60",
@@ -153,7 +153,7 @@ function RulesetForm({ defaultValues, onClose, onSuccess }: RulesetFormProps) {
                   <div
                     className={cx(
                       "mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border-2 transition-colors",
-                      "border-subtle",
+                      "border-strong",
                       "group-data-selected:border-accent",
                     )}
                   >
@@ -213,7 +213,7 @@ export function RegelwerkDialog({
       isDismissable
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4"
     >
-      <Modal className="bg-surface-raised border-subtle w-full max-w-lg rounded-md border shadow-xl outline-none">
+      <Modal className="bg-surface-raised border-strong w-full max-w-lg rounded-md border shadow-xl outline-none">
         <Dialog className="outline-none">
           <div className="border-subtle border-b px-6 py-4">
             <Heading slot="title" className="text-base font-semibold">

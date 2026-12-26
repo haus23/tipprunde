@@ -109,7 +109,7 @@ export function MitspielerCard({ playerUserIds: initialIds, allUsers }: Mitspiel
                   <Input
                     ref={inputRef}
                     placeholder="Name eingeben ..."
-                    className="border-subtle bg-surface w-full rounded-sm border px-2.5 py-1.5 text-sm outline-none"
+                    className="border-strong bg-surface w-full rounded-sm border px-2.5 py-1.5 text-sm outline-none"
                   />
                 </div>
                 <Button
@@ -124,7 +124,7 @@ export function MitspielerCard({ playerUserIds: initialIds, allUsers }: Mitspiel
               </div>
               <Popover
                 placement="top start"
-                className="bg-surface-raised border-subtle w-(--trigger-width) rounded-sm border shadow-lg outline-none"
+                className="bg-surface-raised border-strong w-(--trigger-width) rounded-sm border shadow-lg outline-none"
               >
                 <ListBox
                   items={available}

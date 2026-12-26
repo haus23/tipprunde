@@ -132,7 +132,7 @@ export default function Konto({ loaderData }: Route.ComponentProps) {
   return (
     <div className="xs:px-6 mx-auto w-full max-w-2xl px-4 py-8">
       <title>Mein Konto · runde.tips</title>
-      <h1 className="poster-title mb-8 text-3xl">Mein Konto</h1>
+      <h1 className="page-title mb-8 text-3xl">Mein Konto</h1>
 
       <section aria-labelledby="konto-daten" className="mb-10">
         <h2 id="konto-daten" className="text-muted mb-3 text-xs tracking-wide uppercase">

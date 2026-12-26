@@ -78,7 +78,7 @@ function TurnierForm({
 
   // Shared with the regelwerk Select trigger below; will fold into a Select primitive later.
   const inputClass = cx(
-    "border-subtle bg-surface rounded-sm border px-2.5 py-1.5 text-sm",
+    "border-strong bg-surface rounded-sm border px-2.5 py-1.5 text-sm",
     "outline-none data-focused:ring-2 data-focused:ring-accent/60",
   );
 
@@ -162,7 +162,7 @@ function TurnierForm({
             <ChevronDownIcon className="text-muted size-4 shrink-0" />
           </RACButton>
           <FieldError />
-          <Popover className="bg-surface-raised border-subtle w-[--trigger-width] rounded-sm border shadow-lg outline-none">
+          <Popover className="bg-surface-raised border-strong w-[--trigger-width] rounded-sm border shadow-lg outline-none">
             <ListBox className="p-1">
               {rulesets.map((ruleset) => (
                 <ListBoxItem
@@ -205,7 +205,7 @@ function TurnierForm({
           <ChevronDownIcon className="text-muted size-4 shrink-0" />
         </RACButton>
         <FieldError />
-        <Popover className="bg-surface-raised border-subtle max-h-72 w-[--trigger-width] overflow-auto rounded-sm border shadow-lg outline-none">
+        <Popover className="bg-surface-raised border-strong max-h-72 w-[--trigger-width] overflow-auto rounded-sm border shadow-lg outline-none">
           <ListBox className="p-1">
             {leaders.map((leader) => (
               <ListBoxItem
@@ -267,7 +267,7 @@ export function TurnierDialog({
       isDismissable
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4"
     >
-      <Modal className="bg-surface-raised border-subtle w-full max-w-lg rounded-md border shadow-xl outline-none">
+      <Modal className="bg-surface-raised border-strong w-full max-w-lg rounded-md border shadow-xl outline-none">
         <Dialog className="outline-none">
           <div className="border-subtle border-b px-6 py-4">
             <Heading slot="title" className="text-base font-semibold">

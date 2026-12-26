@@ -46,7 +46,7 @@ export function Checkbox({ className, children, ...props }: Props) {
           className,
         )}
       >
-        <span className="border-subtle group-data-selected:border-accent group-data-selected:bg-accent group-data-focus-visible:ring-accent flex size-5 shrink-0 items-center justify-center rounded border transition-colors ease-out outline-none group-data-focus-visible:ring-2">
+        <span className="border-strong group-data-selected:border-accent group-data-selected:bg-accent group-data-focus-visible:ring-accent flex size-5 shrink-0 items-center justify-center rounded-sm border transition-colors ease-out outline-none group-data-focus-visible:ring-2">
           <CheckMark />
         </span>
         {children && <span className="text-app select-none">{children}</span>}

@@ -53,7 +53,7 @@ export function DateTimeField({
 
       <Group
         className={cx(
-          "border-subtle bg-surface flex items-center rounded-sm border",
+          "border-strong bg-surface flex items-center rounded-sm border",
           "focus-within:ring-2 focus-within:ring-accent/60",
         )}
       >
@@ -74,7 +74,7 @@ export function DateTimeField({
             />
           )}
         </DateInput>
-        <Button intent="ghost" size="icon" className="border-subtle mr-1 border-l p-1">
+        <Button intent="ghost" size="icon" className="border-strong mr-1 border-l p-1">
           <CalendarIcon className="size-4" />
         </Button>
       </Group>

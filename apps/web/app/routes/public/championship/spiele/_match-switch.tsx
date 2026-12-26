@@ -65,7 +65,7 @@ export function MatchSwitch({ rounds, currentNr }: Props) {
       <Popover
         placement="bottom"
         offset={6}
-        className="border-subtle bg-surface-raised shadow-popover flex w-[min(30rem,90vw)] origin-top flex-col overflow-hidden rounded-md border transition duration-150 ease-out data-entering:scale-95 data-entering:opacity-0 data-exiting:scale-95 data-exiting:opacity-0"
+        className="border-strong bg-surface-raised shadow-popover flex w-[min(30rem,90vw)] origin-top flex-col overflow-hidden rounded-md border transition duration-150 ease-out data-entering:scale-95 data-entering:opacity-0 data-exiting:scale-95 data-exiting:opacity-0"
       >
         <Dialog aria-label="Spiel suchen" className="flex min-h-0 flex-1 flex-col outline-none">
           <Autocomplete
@@ -80,7 +80,7 @@ export function MatchSwitch({ rounds, currentNr }: Props) {
                 <SearchIcon className="text-muted pointer-events-none absolute left-2.5 size-3.5" />
                 <Input
                   placeholder="Spiel suchen …"
-                  className="border-subtle bg-surface text-app placeholder:text-muted data-focused:ring-accent/60 w-full rounded-sm border py-1.5 pr-2 pl-8 text-sm transition ease-out outline-none data-focused:ring-2 [&::-webkit-search-cancel-button]:hidden"
+                  className="border-strong bg-surface text-app placeholder:text-muted data-focused:ring-accent/60 w-full rounded-sm border py-1.5 pr-2 pl-8 text-sm transition ease-out outline-none data-focused:ring-2 [&::-webkit-search-cancel-button]:hidden"
                 />
               </SearchField>
             </div>

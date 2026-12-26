@@ -48,8 +48,9 @@ function isInSection(pathname: string, basePath: string, section: readonly strin
 // Anton sets every page title and the table's points, all above the fold —
 // fetched with the HTML instead of after the CSS, so it is usually there
 // before first paint. Same Vite-hashed URL as the @font-face in app.css, so
-// the preload is what the font face then uses. Public pages only: the
-// manager never shows Anton.
+// the preload is what the font face then uses. Anton is the app's own face,
+// whichever theme shows. Public pages only: the manager shows Anton just in
+// its small header title.
 export const links: Route.LinksFunction = () => [
   { rel: "preload", href: antonLatin, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
 ];
@@ -90,7 +91,7 @@ export function ErrorBoundary() {
     >
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-center">
         <title>{isNotFound ? "Seite nicht gefunden · runde.tips" : "Fehler · runde.tips"}</title>
-        <h1 className="poster-title text-2xl">
+        <h1 className="page-title text-2xl">
           {isNotFound ? "Seite nicht gefunden" : "Etwas ist schiefgelaufen"}
         </h1>
         <p className="text-subtle text-sm">
@@ -278,7 +279,7 @@ function PublicShell({
               <Link
                 to="/"
                 prefetch="intent"
-                className="focus-visible:ring-accent flex items-center gap-2 rounded px-1 pb-0.5 outline-none focus-visible:ring-2 max-[360px]:focus-visible:ring-inset"
+                className="focus-visible:ring-accent flex items-center gap-2 rounded-sm px-1 pb-0.5 outline-none focus-visible:ring-2 max-[360px]:focus-visible:ring-inset"
               >
                 <span className="text-brand size-8">
                   <Logo />

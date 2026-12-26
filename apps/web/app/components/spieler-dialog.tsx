@@ -57,7 +57,7 @@ function SpielerForm({ defaultValues, onClose, onSuccess }: SpielerFormProps) {
 
   // Shared with the role Select trigger below; will fold into a Select primitive later.
   const inputClass = cx(
-    "border-subtle bg-surface rounded-sm border px-2.5 py-1.5 text-sm",
+    "border-strong bg-surface rounded-sm border px-2.5 py-1.5 text-sm",
     "outline-none data-focused:ring-2 data-focused:ring-accent/60",
   );
 
@@ -130,7 +130,7 @@ function SpielerForm({ defaultValues, onClose, onSuccess }: SpielerFormProps) {
           <ChevronDownIcon className="text-muted size-4 shrink-0" />
         </RACButton>
         <FieldError />
-        <Popover className="bg-surface-raised border-subtle w-[--trigger-width] rounded-sm border shadow-lg outline-none">
+        <Popover className="bg-surface-raised border-strong w-[--trigger-width] rounded-sm border shadow-lg outline-none">
           <ListBox className="p-1">
             {roleOptions.map((option) => (
               <ListBoxItem
@@ -184,7 +184,7 @@ export function SpielerDialog({
       isDismissable
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4"
     >
-      <Modal className="bg-surface-raised border-subtle w-full max-w-md rounded-md border shadow-xl outline-none">
+      <Modal className="bg-surface-raised border-strong w-full max-w-md rounded-md border shadow-xl outline-none">
         <Dialog className="outline-none">
           <div className="border-subtle border-b px-6 py-4">
             <Heading slot="title" className="text-base font-semibold">

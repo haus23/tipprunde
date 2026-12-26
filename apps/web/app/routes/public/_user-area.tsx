@@ -46,7 +46,7 @@ export function UserArea({ user }: { user: User | null }) {
       <Popover
         placement="bottom end"
         offset={4}
-        className="border-subtle bg-surface-raised shadow-popover w-44 origin-top-right rounded-md border p-1 transition duration-150 ease-out data-entering:scale-95 data-entering:opacity-0 data-exiting:scale-95 data-exiting:opacity-0"
+        className="border-strong bg-surface-raised shadow-popover w-44 origin-top-right rounded-md border p-1 transition duration-150 ease-out data-entering:scale-95 data-entering:opacity-0 data-exiting:scale-95 data-exiting:opacity-0"
       >
         <Menu className="outline-none">
           <MenuItem href="/konto" className={menuItemClass}>

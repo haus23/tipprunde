@@ -85,7 +85,7 @@ export default function ArchivSpieler({ loaderData }: Route.ComponentProps) {
 
       <div className="xs:px-0 mt-6 mb-6 flex flex-col items-center gap-2 px-4">
         <div className="flex items-center gap-1.5">
-          <h1 className="poster-title text-3xl">{player.name}</h1>
+          <h1 className="page-title text-3xl">{player.name}</h1>
           <PlayerSwitch
             players={switchPlayers}
             currentSlug={player.slug}

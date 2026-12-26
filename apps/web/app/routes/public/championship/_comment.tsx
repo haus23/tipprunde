@@ -55,7 +55,7 @@ export function ChampionshipComment({ comment }: { comment: TurnierComment }) {
       )}
     >
       <p className="text-brand text-xs font-semibold tracking-widest uppercase">Stadionsenf</p>
-      <h2 className="font-display mt-1 mb-4 text-3xl leading-tight uppercase">{comment.title}</h2>
+      <h2 className="page-title mt-1 mb-4 text-3xl leading-tight">{comment.title}</h2>
       {/* Markdown from our own repo, never user input — safe to inject. */}
       {comment.fold ? (
         <>

@@ -51,7 +51,7 @@ export default function NachspielzeitDetail({ loaderData }: Route.ComponentProps
             {formatDate(post.date)}
             {post.updated !== post.date && ` · Aktualisiert ${formatDate(post.updated)}`}
           </p>
-          <h1 className="poster-title text-3xl">{post.title}</h1>
+          <h1 className="page-title text-3xl">{post.title}</h1>
         </div>
 
         {/* Markdown from our own repo, never user input — safe to inject. */}

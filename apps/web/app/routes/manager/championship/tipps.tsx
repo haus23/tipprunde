@@ -605,7 +605,7 @@ function TipRow({
           <Input
             onPaste={handlePaste}
             className={cx(
-              "border-subtle w-12 rounded-sm border px-2 py-1 text-sm text-center outline-none focus:ring-2 focus:ring-accent",
+              "border-strong w-12 rounded-sm border px-2 py-1 text-sm text-center outline-none focus:ring-2 focus:ring-accent",
               entry.invalid ? "bg-error dark:bg-surface dark:text-error" : "bg-surface",
             )}
           />
@@ -718,7 +718,7 @@ export default function Tipps({ loaderData }: Route.ComponentProps) {
             <Label>Spieler</Label>
             <RACButton
               className={cx(
-                "border-subtle bg-surface flex w-full items-center justify-between rounded-sm border px-3 py-1.5 text-sm outline-none",
+                "border-strong bg-surface flex w-full items-center justify-between rounded-sm border px-3 py-1.5 text-sm outline-none",
                 "hover:bg-nav-active",
                 "data-focused:ring-2 data-focused:ring-accent",
               )}
@@ -726,7 +726,7 @@ export default function Tipps({ loaderData }: Route.ComponentProps) {
               <SelectValue />
               <ChevronDownIcon className="text-muted size-4 shrink-0" />
             </RACButton>
-            <Popover className="bg-surface-raised border-subtle w-(--trigger-width) rounded-sm border shadow-lg outline-none">
+            <Popover className="bg-surface-raised border-strong w-(--trigger-width) rounded-sm border shadow-lg outline-none">
               <ListBox items={players} className="max-h-72 overflow-y-auto p-1 outline-none">
                 {(player) => (
                   <ListBoxItem
