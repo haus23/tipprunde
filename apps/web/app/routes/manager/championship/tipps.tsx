@@ -476,7 +476,7 @@ function TipGrid({
           <th className="text-muted pr-2 pb-3 text-right font-medium">#</th>
           <th className="text-muted px-2 pb-3 text-left font-medium">Spiel</th>
           <th className="text-muted px-2 pb-3 text-center font-medium">
-            <div className="flex items-center justify-center gap-1">
+            <div className="flex items-center justify-center">
               <span>Tipp</span>
               <Button
                 intent="ghost"
@@ -484,7 +484,7 @@ function TipGrid({
                 onPress={() => void handleClipboardPaste()}
                 isDisabled={isLocked}
                 aria-label="Tipps aus Zwischenablage einfügen"
-                className="p-0.5"
+                className="mx-0 -my-1.5 p-1.5"
               >
                 <ClipboardIcon className="size-3.5" />
               </Button>

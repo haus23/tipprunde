@@ -49,7 +49,11 @@ export function DateField({ name, label, defaultValue, className }: DateFieldPro
             />
           )}
         </DateInput>
-        <Button intent="ghost" size="icon" className="border-strong mr-1 border-l p-1">
+        <Button
+          intent="ghost"
+          size="icon"
+          className="border-strong m-0 self-stretch rounded-l-none border-l px-2.5 py-0"
+        >
           <CalendarIcon className="size-4" />
         </Button>
       </Group>
