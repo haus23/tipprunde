@@ -62,7 +62,10 @@ looked at again if it starts to grate.
 - **Sand/Orange stays in `@tipprunde/theme`.** The app still takes whatever
   the poster theme does not override from it, the error colors for one.
   Whether the poster theme moves into the package, and Sand/Orange goes, is
-  a clean-up of its own.
+  a clean-up of its own. _Update 2026-12-26:_ Sand/Orange is gone, but the
+  other way round — the package now holds a plain theme and the poster theme
+  stays in the app on top of it, see
+  [17-plain-base-theme.md](./17-plain-base-theme.md).
 - **Contrast** was not measured again for every pair: ink on cream and cream
   on ink are the text pairs already in [13](./13-public-poster-theme.md)
   (16.8:1 and 15.5:1).

@@ -10,7 +10,7 @@ pnpm workspace with one app and shared packages:
   `/manager` (React Router 8)
 - `packages/db` — Drizzle ORM schema + relations (SQLite/Turso)
 - `packages/domain` — Domain logic: scoring rules, tip point calculation
-- `packages/theme` — Shared Tailwind CSS v4 design tokens (Radix Sand + Orange palette)
+- `packages/theme` — Shared Tailwind CSS v4 design tokens: the plain theme (system font, black and white, square corners); the app's poster theme overrides it
 - `packages/ui` — Generic UI primitives. The package boundary is the point: nothing in here can import app code, the router or domain types
 
 ### Application (`apps/web`)
@@ -30,7 +30,7 @@ Test: `node --experimental-strip-types --test src/scoring.test.ts`
 
 Single export: `@tipprunde/theme` → `src/theme.css`
 
-Consumed in apps via `@import "@tipprunde/theme"` in the app's main CSS file. Contains the full `@theme {}` block (deliberately not `inline`, so apps can override tokens per scope), `@custom-variant dark`, and `@layer base` styles. Do not add app-specific tokens here.
+Consumed in apps via `@import "@tipprunde/theme"` in the app's main CSS file. Contains the full `@theme {}` block (deliberately not `inline`, so apps can override tokens per scope), the `page-title` / `page-title-rule` utilities, `@custom-variant dark`, and `@layer base` styles. It defines every role a theme fills — surfaces, text, `accent` (controls), `brand` (decoration), `border-strong` / `border-subtle`, errors, `font-display`, radii, the title variables — with the plain theme's values. A new theme overrides these variables; it never needs classes of its own. Tokens only one feature uses (the chat bubbles, the leader's gold) stay in the app.
 
 ## Browser support
 
@@ -62,7 +62,7 @@ Shared documentation in `docs/`:
 **Reference — kept current as the code changes:**
 
 - `domain.md` — Domain model: championship/round feature flags, ruleset rule IDs, scoring chain
-- `theme.md` — Color system: `@tipprunde/theme` tokens (Radix Sand/Orange), the app's poster theme on top, `accent` = controls vs. `brand` = red decoration
+- `theme.md` — Color system: the plain theme in `@tipprunde/theme`, the app's poster theme on top, `accent` = controls vs. `brand` = decoration, `border-strong` vs. `border-subtle`
 - `tokens.md` — Design tokens: breakpoints, easing, shadows, border-radius, typography scale
 - `deployment.md` — Railway service + environments, environment variables, first-deploy bootstrap
 - `web-shell.md` — Public shell: header contents, nav strategy, planned docked/drawer chat panel
@@ -87,6 +87,7 @@ is. Superseded, never quietly rewritten:**
 - `14-turnier-tabelle-stadionsenf.md` — the championship page is its table with the Stadionsenf beside it; tabs Tabelle · Zusatzfragen · Regelwerk · Verlauf; `/tabelle` redirects; homepage shows matches or the Stadionsenf teaser
 - `15-player-self-service.md` — planned: players tip themselves until `rounds.starts_at`, trusted players enter results (pending until a manager approves), players see and end their own sessions; the eight-column migration
 - `16-poster-theme-everywhere.md` — the poster theme for the manager too; red only as decoration (`brand`), controls, focus and buttons in ink (`accent`), so red next to a control means an error (2026-12-23)
+- `17-plain-base-theme.md` — `@tipprunde/theme` becomes a plain theme (system font, maximum contrast, firm borders, square corners) and the poster theme overrides it; roles in the markup, looks in variables, so a further theme needs no classes (2026-12-26)
 
 ## Skills
 

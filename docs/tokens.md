@@ -91,7 +91,13 @@ No other shadow values — cards and inputs rely on border + background contrast
 
 ## Border Radius
 
-| Token         | Utility      | Value     | Use case                            |
+The plain theme squares every corner off (`--radius-xs` to `--radius-xl` are
+`0`); the poster theme sets them back to these. `rounded-full` is not a token
+and stays round everywhere: switches, radio dots, badges. The bare `rounded`
+utility is a fixed `0.25rem` in Tailwind 4, not a token, so it is not used:
+`rounded-sm` instead.
+
+| Token         | Utility      | Poster    | Use case                            |
 | ------------- | ------------ | --------- | ----------------------------------- |
 | `--radius-md` | `rounded-md` | `0.5rem`  | Content: cards, dropdowns, modals   |
 | `--radius-sm` | `rounded-sm` | `0.25rem` | Components: buttons, inputs, badges |
@@ -133,16 +139,22 @@ the size leaves the old ratio behind).
 
 ### Display face
 
-| Token            | Utility        | Value                                                   | Use case                                   |
-| ---------------- | -------------- | ------------------------------------------------------- | ------------------------------------------ |
-| `--font-display` | `font-display` | `"Anton", "Anton Fallback", "Arial Narrow", sans-serif` | Public site: page titles, ranks and points |
+| Token            | Utility        | Package (plain)                        | App, every theme                                        |
+| ---------------- | -------------- | -------------------------------------- | ------------------------------------------------------- |
+| `--font-display` | `font-display` | `ui-sans-serif, system-ui, sans-serif` | `"Anton", "Anton Fallback", "Arial Narrow", sans-serif` |
 
-App-local in `apps/web/app/app.css`, self-hosted via `@fontsource/anton` and
-preloaded by the public layout. `Anton Fallback` is Arial Narrow scaled to
+The role is in `@tipprunde/theme`: big numbers, ranks and points. Anton is the
+app's own face, whichever theme shows, in `apps/web/app/app.css`, self-hosted via `@fontsource/anton`
+and preloaded by the public layout. `Anton Fallback` is Arial Narrow scaled to
 Anton's width and line box, so nothing reflows when Anton swaps in.
 Anton has one weight (400) — never combine it with `font-semibold`/`font-bold`.
 Anton has no tabular figures (its "1" is narrower, and `tabular-nums` does
 nothing), so ranks and points go through `<FixedDigits>` from `@tipprunde/ui`,
 which boxes each digit at `0.55em`.
-Page titles use the `.poster-title` class rather than the bare utility. See
-[13-public-poster-theme.md](./decisions/13-public-poster-theme.md).
+Page titles use the `page-title` utility rather than `font-display`, and
+`page-title-rule` adds the short rule under a centered title. Both read
+variables (`--title-font`, `--title-weight`, `--title-transform`,
+`--title-tracking`, `--title-leading`, `--title-rule-display`). The package
+sets the system font in bold without a rule; the app sets Anton caps for
+every theme, and the poster theme adds the red rule. See
+[17-plain-base-theme.md](./decisions/17-plain-base-theme.md).
