@@ -52,6 +52,7 @@
   --background-color-surface-raised: light-dark(#f0e7d3, #1e1914);
   --background-color-nav-active: light-dark(#e6dac0, #2a231d);
   --background-color-control: light-dark(#d8c8a8, #352c24);
+  --background-color-knob: var(--background-color-control);
   /* Controls in ink by day, cream by night: buttons, switches, checks, links
      and the focus ring. Red would read as an error there (the chat's text box
      looked like a failed field). Selection keeps the red's pale rosé. Hover

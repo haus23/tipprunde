@@ -80,5 +80,6 @@ attribute.
   follow neither theme.
 - **No switch in the UI.** Plain is reached by removing the attribute; a
   theme choice for users is not planned.
-- **Plain was checked on the homepage, the championship page and the login**
-  in light and dark, not page by page through the manager.
+- **Not every page was checked in plain.** Homepage, championship page, login
+  and most of the manager were; the leagues, import and security pages and
+  the round dialogs were not.

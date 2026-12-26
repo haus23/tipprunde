@@ -20,17 +20,17 @@ All Tailwind colors are defined as semantic tokens using `light-dark()` in `pack
 
 ### Roles
 
-| Tokens                                                                | Role                                                      |
-| --------------------------------------------------------------------- | --------------------------------------------------------- |
-| `surface`, `surface-raised`, `nav-active`, `control`                  | page, raised panels, hovered/active rows, filled controls |
-| `app`, `subtle`, `muted`, `placeholder`                               | text                                                      |
-| `accent`, `accent-hover`, `accent-fg`, `ring-accent`, `border-accent` | controls and focus                                        |
-| `accent-subtle`                                                       | selection                                                 |
-| `brand` (`bg-`, `text-`, `border-`, `text-brand-fg`)                  | decoration only, never a control                          |
-| `border-strong`                                                       | frames: controls, popovers, dialogs, cards                |
-| `border-subtle`                                                       | separators: table rows, section rules                     |
-| `error`                                                               | errors                                                    |
-| `inverted`                                                            | tooltips, toasts                                          |
+| Tokens                                                                                  | Role                                                                                        |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `surface`, `surface-raised`, `nav-active`, `control`, `knob`                            | page, raised panels, hovered/active rows, filled controls, the knob of a switch that is off |
+| `app`, `subtle`, `muted`, `placeholder`                                                 | text                                                                                        |
+| `accent`, `accent-hover`, `accent-fg`, `ring-accent`, `outline-accent`, `border-accent` | controls and focus                                                                          |
+| `accent-subtle`                                                                         | selection                                                                                   |
+| `brand` (`bg-`, `text-`, `border-`, `text-brand-fg`)                                    | decoration only, never a control                                                            |
+| `border-strong`                                                                         | frames: controls, popovers, dialogs, cards                                                  |
+| `border-subtle`                                                                         | separators: table rows, section rules                                                       |
+| `error`                                                                                 | errors                                                                                      |
+| `inverted`                                                                              | tooltips, toasts                                                                            |
 
 Besides colors: `--font-display` (big numbers), `--radius-*`, and the title
 variables read by the `page-title` / `page-title-rule` utilities.

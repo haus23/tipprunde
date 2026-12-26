@@ -16,11 +16,14 @@
   --color-white: white; /* Explicit white when needed outside token system */
 
   /* Surfaces: the page, raised panels (cards, popovers, sidebar), hovered and
-     active rows, and filled controls (switch tracks, the chat's text box). */
+     active rows, and filled controls (the chat's text box). */
   --background-color-surface: light-dark(#ffffff, #000000);
   --background-color-surface-raised: light-dark(#f5f5f5, #141414);
   --background-color-nav-active: light-dark(#e8e8e8, #282828);
   --background-color-control: light-dark(#dcdcdc, #3a3a3a);
+  /* The knob of a switch that is off: plain to see, but quieter than one
+     that is on (5.1:1 light, 8:1 dark). */
+  --background-color-knob: light-dark(#6e6e6e, #a0a0a0);
   /* Controls: buttons, switches, checks, links. */
   --background-color-accent: light-dark(#000000, #ffffff);
   --background-color-accent-hover: light-dark(#333333, #d4d4d4);
@@ -57,6 +60,8 @@
   --border-color-accent: light-dark(#000000, #ffffff);
   /* Focus ring: the native blue, so it reads apart from the black edges. */
   --ring-color-accent: light-dark(#0050d0, #6ea8ff);
+  /* The same where focus is an outline (switches, the chart). */
+  --outline-color-accent: var(--ring-color-accent);
 
   /* Errors: a restrained red, AA as text on the page. */
   --background-color-error: light-dark(#fbe9e9, #33100f);

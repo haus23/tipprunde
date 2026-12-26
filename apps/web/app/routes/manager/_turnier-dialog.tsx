@@ -80,6 +80,8 @@ function TurnierForm({
   const inputClass = cx(
     "border-strong bg-surface rounded-sm border px-2.5 py-1.5 text-sm",
     "outline-none data-focused:ring-2 data-focused:ring-accent/60",
+    // On the Select trigger: a button knows nothing of its field's validity.
+    "group-data-invalid:border-error",
   );
 
   return (
@@ -147,7 +149,7 @@ function TurnierForm({
           <p className="text-muted text-xs">Nach Erstellung nicht änderbar.</p>
         </div>
       ) : (
-        <Select name="rulesetId" isRequired className="flex flex-col gap-1.5">
+        <Select name="rulesetId" isRequired className="group flex flex-col gap-1.5">
           <Label>Regelwerk</Label>
           <RACButton className={cx(inputClass, "flex w-full items-center justify-between gap-2")}>
             <SelectValue className="text-sm">
@@ -162,8 +164,8 @@ function TurnierForm({
             <ChevronDownIcon className="text-muted size-4 shrink-0" />
           </RACButton>
           <FieldError />
-          <Popover className="bg-surface-raised border-strong w-[--trigger-width] rounded-sm border shadow-lg outline-none">
-            <ListBox className="p-1">
+          <Popover className="bg-surface-raised border-strong w-(--trigger-width) rounded-sm border shadow-lg outline-none">
+            <ListBox className="p-1 outline-none">
               {rulesets.map((ruleset) => (
                 <ListBoxItem
                   key={ruleset.id}
@@ -189,7 +191,7 @@ function TurnierForm({
         name="leaderId"
         isRequired
         defaultValue={defaultValues?.leaderId ?? defaultLeaderId ?? undefined}
-        className="flex flex-col gap-1.5"
+        className="group flex flex-col gap-1.5"
       >
         <Label>Turnierleitung</Label>
         <RACButton className={cx(inputClass, "flex w-full items-center justify-between gap-2")}>
@@ -205,8 +207,8 @@ function TurnierForm({
           <ChevronDownIcon className="text-muted size-4 shrink-0" />
         </RACButton>
         <FieldError />
-        <Popover className="bg-surface-raised border-strong max-h-72 w-[--trigger-width] overflow-auto rounded-sm border shadow-lg outline-none">
-          <ListBox className="p-1">
+        <Popover className="bg-surface-raised border-strong max-h-72 w-(--trigger-width) overflow-auto rounded-sm border shadow-lg outline-none">
+          <ListBox className="p-1 outline-none">
             {leaders.map((leader) => (
               <ListBoxItem
                 key={leader.id}
