@@ -141,18 +141,19 @@ export default function ArchivSpieler({ loaderData }: Route.ComponentProps) {
                       </span>
                     )}
                   </td>
-                  <td className="xs:px-3 xs:py-3 px-2 py-2 text-right whitespace-nowrap">
+                  {/* Set like the total's cell, so both big numbers share a line.
+                      The field size is raised off the baseline to the middle of
+                      the rank's digits, where the rest of the row sits. */}
+                  <td className="font-display xs:px-3 xs:py-3 px-2 py-2 text-right text-xl leading-none whitespace-nowrap">
                     {c.rank !== null ? (
                       <>
-                        <span
-                          className={cx(
-                            "font-display text-xl leading-none",
-                            c.rank <= 3 ? "text-brand" : "text-subtle",
-                          )}
-                        >
+                        <span className={c.rank <= 3 ? "text-brand" : "text-subtle"}>
                           <FixedDigits value={c.rank} />
                         </span>
-                        <span className="text-muted text-xs tabular-nums"> / {c.fieldSize}</span>
+                        <span className="text-muted relative -top-[0.37em] ml-0.5 font-sans text-xs leading-none tabular-nums">
+                          {" "}
+                          / {c.fieldSize}
+                        </span>
                       </>
                     ) : (
                       "–"
