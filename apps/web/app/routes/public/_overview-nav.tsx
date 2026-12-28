@@ -7,8 +7,9 @@ import { viewedChampionshipContext } from "#/lib/context.ts";
 
 import type { Route } from "./+types/_overview-nav";
 
+// p-1 keeps the focus ring off the text, -m-1 takes the room back.
 const tabLinkClass =
-  "text-subtle hover:text-app focus-visible:ring-accent rounded-sm transition-colors outline-none focus-visible:ring-2";
+  "text-subtle hover:text-app focus-visible:ring-accent -m-1 rounded-sm p-1 transition-colors outline-none focus-visible:ring-2";
 
 /**
  * The rahmen around the table and what belongs to it — Zusatzfragen,

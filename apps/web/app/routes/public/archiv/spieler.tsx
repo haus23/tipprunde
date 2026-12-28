@@ -53,8 +53,9 @@ export async function loader({ params }: Route.LoaderArgs) {
   };
 }
 
+// p-1 keeps the focus ring off the text, -m-1 takes the room back.
 const navLinkClass =
-  "text-subtle hover:text-app focus-visible:ring-accent flex items-center gap-1 rounded-sm outline-none transition-colors focus-visible:ring-2";
+  "text-subtle hover:text-app focus-visible:ring-accent -m-1 flex items-center gap-1 rounded-sm p-1 outline-none transition-colors focus-visible:ring-2";
 
 export default function ArchivSpieler({ loaderData }: Route.ComponentProps) {
   const { player, championships, summary, switchPlayers } = loaderData;

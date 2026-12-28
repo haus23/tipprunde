@@ -279,7 +279,7 @@ function PublicShell({
               <Link
                 to="/"
                 prefetch="intent"
-                className="focus-visible:ring-accent flex items-center gap-2 rounded-sm px-1 pb-0.5 outline-none focus-visible:ring-2 max-[360px]:focus-visible:ring-inset"
+                className="focus-visible:ring-accent flex items-center gap-2 rounded-sm p-1 outline-none focus-visible:ring-2 max-[360px]:focus-visible:ring-inset"
               >
                 <span className="text-brand size-8">
                   <Logo />
