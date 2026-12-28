@@ -1,5 +1,27 @@
 # Changelog
 
+## v4.4.0
+
+[compare changes](https://github.com/haus23/tipprunde/compare/v4.3.0...v4.4.0)
+
+### 🚀 Enhancements
+
+- **web:** Put a plain base theme under the poster theme ([e0b1f2e](https://github.com/haus23/tipprunde/commit/e0b1f2e))
+- **web:** Show the plain theme, with red as decoration ([e86d044](https://github.com/haus23/tipprunde/commit/e86d044))
+
+### 🩹 Fixes
+
+- **web:** Sharpen field errors, focus and selects in both themes ([bc7e480](https://github.com/haus23/tipprunde/commit/bc7e480))
+- **web:** Keep icon buttons clear of the text beside them ([b020f3d](https://github.com/haus23/tipprunde/commit/b020f3d))
+- **web:** Give invalid fields a red focus ring ([60276a6](https://github.com/haus23/tipprunde/commit/60276a6))
+- **web:** Show joker and bonus stars in red everywhere ([721f393](https://github.com/haus23/tipprunde/commit/721f393))
+- **web:** Center the player label on the tips popover's frame ([7abb88e](https://github.com/haus23/tipprunde/commit/7abb88e))
+
+### 📖 Documentation
+
+- Record the plain base theme and roles in the markup ([09e0058](https://github.com/haus23/tipprunde/commit/09e0058))
+- Record the plain theme as default ([39053a7](https://github.com/haus23/tipprunde/commit/39053a7))
+
 ## v4.3.0
 
 [compare changes](https://github.com/haus23/tipprunde/compare/v4.2.1...v4.3.0)
