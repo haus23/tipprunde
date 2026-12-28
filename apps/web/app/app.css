@@ -11,6 +11,18 @@
      Overrides the package's system font. */
   --font-display: "Anton", "Anton Fallback", "Arial Narrow", sans-serif;
 
+  /* The app's red, over the plain theme's ink. Decoration only (logo, podium,
+     the active page's mark, the picked line in the Verlauf, badges), never a
+     control: red next to a control means an error. As text 7.4:1 light,
+     6.1:1 dark; white on the red surface 5.7:1. */
+  --background-color-brand: #c82028;
+  --text-color-brand: light-dark(#a81b22, #f1666a);
+  --text-color-brand-fg: #ffffff;
+  --border-color-brand: light-dark(#c82028, #e0343b);
+
+  /* The logged-in player's own row in a table, see the own-row utility. */
+  --background-color-own-row: light-dark(#ececec, #2a2a2a);
+
   /* Leader's star. Decorative only — never the sole carrier of meaning. */
   --text-color-gold: light-dark(#a87b00, #e8b53a);
 
@@ -26,6 +38,30 @@
   --breakpoint-dock: 85rem;
 }
 
+/* The logged-in player's row: a neutral tint between two red marks, so red
+   says "that's you" here as it does in the Verlauf, and blue stays with
+   focus and selection. A mark at the start alone left the row looking cut off
+   at its end. They sit on the outer cells: WebKit has long ignored box-shadow
+   on table rows. A theme sets --own-row-mark. */
+@utility own-row {
+  background-color: var(--background-color-own-row);
+
+  & > :first-child {
+    box-shadow: inset 3px 0 0 var(--own-row-mark);
+  }
+
+  & > :last-child {
+    box-shadow: inset -3px 0 0 var(--own-row-mark);
+  }
+
+  /* One column only: a match whose tips are not public yet. */
+  & > :only-child {
+    box-shadow:
+      inset 3px 0 0 var(--own-row-mark),
+      inset -3px 0 0 var(--own-row-mark);
+  }
+}
+
 /* Page titles in Anton: condensed caps in its single weight (400 stops a
    synthetic bold). Unlayered, so it wins over the package's defaults. Whether
    a rule sits under centered titles is the theme's call. */
@@ -35,12 +71,13 @@
   --title-transform: uppercase;
   --title-tracking: 0.02em;
   --title-leading: 1.05;
+  --own-row-mark: var(--border-color-brand);
 }
 
-/* The poster theme, the whole app's, over the plain theme of
-   @tipprunde/theme, as light-dark() pairs like it: cream, ink and red by day;
-   warm ink black with cream text and a brighter red by night. Set on <html> by
-   root.tsx and follows the user's own light/dark choice. It overrides every
+/* The poster theme, no longer shown: the app wears the plain theme. Kept as a
+   second theme to test the tokens against; data-theme="poster" on <html> in
+   root.tsx brings it back. Over the plain theme of @tipprunde/theme, as light-dark() pairs like it: cream, ink and red by day;
+   warm ink black with cream text and a brighter red by night. It overrides every
    color but the errors, adds the red rule under centered titles and rounds
    the corners; without the attribute the plain theme shows. Red is decoration
    only (brand); controls are ink (accent). Contrast, light: ink 16.8:1,
@@ -51,6 +88,8 @@
   --background-color-surface: light-dark(#f8f2e5, #15110e);
   --background-color-surface-raised: light-dark(#f0e7d3, #1e1914);
   --background-color-nav-active: light-dark(#e6dac0, #2a231d);
+  /* The public header lies flush with the page. */
+  --background-color-header: var(--background-color-surface);
   --background-color-control: light-dark(#d8c8a8, #352c24);
   --background-color-knob: var(--background-color-control);
   /* Controls in ink by day, cream by night: buttons, switches, checks, links
@@ -61,6 +100,9 @@
   --background-color-accent: light-dark(#15110e, #f2e8d5);
   --background-color-accent-hover: light-dark(#3a3128, #ddd0b6);
   --background-color-accent-subtle: light-dark(#f3d4c8, #3a1619);
+  /* Your own row: the rosé says it alone, no mark. */
+  --background-color-own-row: var(--background-color-accent-subtle);
+  --own-row-mark: transparent;
   --background-color-inverted: light-dark(#15110e, #f2e8d5);
 
   --text-color-app: light-dark(#15110e, #f2e8d5);

@@ -87,7 +87,7 @@ export default function Archiv({ loaderData }: Route.ComponentProps) {
                         key={entry.userId}
                         className={cx(
                           "border-subtle border-b last:border-b-0",
-                          entry.userId === currentUserId && "bg-accent-subtle",
+                          entry.userId === currentUserId && "own-row",
                         )}
                       >
                         {/* Same display digits and podium colors as the ranking table. */}

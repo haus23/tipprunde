@@ -61,7 +61,7 @@ export function QuestionBlock({
                 key={player.userId}
                 className={cx(
                   "border-subtle border-b last:border-b-0",
-                  player.userId === currentUserId && "bg-accent-subtle",
+                  player.userId === currentUserId && "own-row",
                 )}
               >
                 <td className="xs:px-3 px-2 py-3 font-medium">

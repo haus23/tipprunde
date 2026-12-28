@@ -261,7 +261,7 @@ function PublicShell({
       <NavigationProgress />
       <div className={cx("flex min-h-svh flex-col", dockPage)} inert={overlayOpen}>
         <header
-          className={cx("border-subtle bg-surface sticky top-0 z-10 h-14 border-b", dockHeader)}
+          className={cx("border-subtle bg-header sticky top-0 z-10 h-14 border-b", dockHeader)}
         >
           {/* Equal side columns keep the nav centred on the page. The right
               cluster (chat, user menu) needs about 390px for that; below xs

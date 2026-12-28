@@ -1,5 +1,6 @@
 /* The plain theme: system font, square corners, and the most contrast the
-   medium allows: black on white by day, white on black by night. Close to the
+   medium allows: black on white by day, white on near-black by night (pure
+   black glared and left raised surfaces hardly any room). Close to the
    browser's own controls, with firmer edges: controls, popovers, dialogs and
    cards wear a full-contrast border (border-strong), separators a lighter
    one (border-subtle). The one hue is a native blue for focus and selection,
@@ -17,12 +18,15 @@
 
   /* Surfaces: the page, raised panels (cards, popovers, sidebar), hovered and
      active rows, and filled controls (the chat's text box). */
-  --background-color-surface: light-dark(#ffffff, #000000);
-  --background-color-surface-raised: light-dark(#f5f5f5, #141414);
-  --background-color-nav-active: light-dark(#e8e8e8, #282828);
+  --background-color-surface: light-dark(#ffffff, #121212);
+  --background-color-surface-raised: light-dark(#f5f5f5, #1e1e1e);
+  --background-color-nav-active: light-dark(#e8e8e8, #2e2e2e);
+  /* The bar across the top of a page, set off from it. A token of its own: a
+     theme may want the bar flush with the page instead. */
+  --background-color-header: var(--background-color-surface-raised);
   --background-color-control: light-dark(#dcdcdc, #3a3a3a);
   /* The knob of a switch that is off: plain to see, but quieter than one
-     that is on (5.1:1 light, 8:1 dark). */
+     that is on (5.1:1 light, 7.2:1 dark). */
   --background-color-knob: light-dark(#6e6e6e, #a0a0a0);
   /* Controls: buttons, switches, checks, links. */
   --background-color-accent: light-dark(#000000, #ffffff);
@@ -33,7 +37,7 @@
   --background-color-inverted: light-dark(#000000, #ffffff);
 
   --text-color-app: light-dark(#000000, #ffffff);
-  /* Secondary text, still well past AA: 10.4:1 light, 11.6:1 dark. */
+  /* Secondary text, still well past AA: 10.4:1 light, 10.7:1 dark. */
   --text-color-subtle: light-dark(#404040, #c4c4c4);
   /* Section labels — low-contrast, same weight as subtle */
   --text-color-muted: var(--text-color-subtle);
@@ -54,7 +58,7 @@
 
   /* Edges. Strong frames what you can use or what floats: controls,
      popovers, dialogs, cards. Subtle separates: table rows, section rules,
-     the header's bottom edge (3.5:1 light, 3.6:1 dark). */
+     the header's bottom edge (3.5:1 light, 3.7:1 dark). */
   --border-color-strong: light-dark(#000000, #e0e0e0);
   --border-color-subtle: light-dark(#8a8a8a, #6e6e6e);
   --border-color-accent: light-dark(#000000, #ffffff);

@@ -165,7 +165,7 @@ export default function ChatPanel({ open, docked, onClose }: Props) {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="border-subtle flex h-14 shrink-0 items-center justify-between border-b px-4">
+      <div className="border-subtle bg-header flex h-14 shrink-0 items-center justify-between border-b px-4">
         <h2 className="font-semibold">Chat</h2>
         <Button
           intent="ghost"

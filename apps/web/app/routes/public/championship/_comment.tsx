@@ -8,7 +8,7 @@ import type { TurnierComment } from "#/lib/content.server.ts";
 
 /**
  * The Stadionsenf as what it is: commentary beside the table, not part of it.
- * Same voice on every size — red label, poster title — but a different frame:
+ * Same voice on every size — red label, page title — but a different frame:
  * a column set off by a red rule beside the table, a full-width band of darker
  * cream under it on smaller screens.
  *

@@ -83,13 +83,10 @@ export function RankingTable({
             return (
               <tr
                 key={entry.userId}
-                className={cx(
-                  "border-subtle border-b last:border-0",
-                  isCurrentUser && "bg-accent-subtle",
-                )}
+                className={cx("border-subtle border-b last:border-0", isCurrentUser && "own-row")}
               >
                 {/* Podium ranks in the accent color, the leader with a star — the
-                  poster theme's one bit of decoration inside a table. */}
+                  app's one bit of decoration inside a table. */}
                 <td
                   className={cx(
                     "font-display xs:px-3 xs:py-3 px-2 py-2 text-right text-xl leading-none",

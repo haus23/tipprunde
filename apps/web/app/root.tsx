@@ -35,14 +35,14 @@ export const meta: Route.MetaFunction = () => [{ tagName: "link", rel: "icon", h
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const loaderData = useRouteLoaderData<typeof loader>("root");
-  // The poster theme, for the public site and the manager alike. Set here on
-  // <html> rather than in a shell so <body>, the navigation progress bar and
-  // React Aria's portalled popovers are covered too. See
-  // docs/decisions/16-poster-theme-everywhere.md.
+  // No data-theme: the app wears the plain theme. A theme goes here on <html>
+  // rather than in a shell, so <body>, the navigation progress bar and React
+  // Aria's portalled popovers are covered too: data-theme="poster" brings the
+  // poster theme back. See docs/decisions/18-plain-as-default.md.
   const colorScheme = loaderData?.colorScheme ?? "system";
 
   return (
-    <html lang="de" data-color-scheme={colorScheme} data-theme="poster">
+    <html lang="de" data-color-scheme={colorScheme}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -271,7 +271,7 @@ export default function MatchDetail({ loaderData }: Route.ComponentProps) {
                 className={cx(
                   "border-subtle border-b last:border-b-0",
                   match.excludedFromScoring && "text-subtle",
-                  row.userId === currentUserId && "bg-accent-subtle",
+                  row.userId === currentUserId && "own-row",
                 )}
               >
                 <td className="xs:px-3 px-2 py-3 font-medium">
