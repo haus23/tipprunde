@@ -199,13 +199,13 @@ function MatchdayButton({
             width={12}
             height={12}
             viewBox="0 0 12 12"
-            className="block fill-(--background-color-surface) stroke-(--border-color-subtle) stroke-1 group-data-[placement=bottom]:rotate-180"
+            className="block fill-(--background-color-surface) stroke-(--border-color-strong) stroke-1 group-data-[placement=bottom]:rotate-180"
           >
             <path d="M0 0 L6 6 L12 0" />
           </svg>
         </OverlayArrow>
         <Dialog aria-label={`Aktuelle Tipps von ${name}`} className="flex flex-col outline-none">
-          <p className="text-subtle border-subtle bg-surface absolute -top-2 self-center rounded-sm border px-2 py-1 text-xs font-medium">
+          <p className="text-subtle border-strong bg-surface absolute top-0 -translate-y-1/2 self-center rounded-sm border px-2 py-1 text-xs font-medium">
             {name}
           </p>
           <table className="w-full text-xs" aria-busy={isPending}>
