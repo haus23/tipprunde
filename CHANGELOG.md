@@ -1,5 +1,14 @@
 # Changelog
 
+## v4.5.0
+
+[compare changes](https://github.com/haus23/tipprunde/compare/v4.4.0...v4.5.0)
+
+### 🚀 Enhancements
+
+- **web:** Put one gray bar over every public table ([ca633be](https://github.com/haus23/tipprunde/commit/ca633be))
+- **web:** Show the extra questions side by side, always open ([e1c92f3](https://github.com/haus23/tipprunde/commit/e1c92f3))
+
 ## v4.4.0
 
 [compare changes](https://github.com/haus23/tipprunde/compare/v4.3.0...v4.4.0)

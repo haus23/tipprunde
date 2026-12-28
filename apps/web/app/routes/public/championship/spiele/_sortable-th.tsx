@@ -25,7 +25,7 @@ export function SortableTh({
       // Only on the sorted column — a list of "none"s is noise. Without a
       // sort the table is in ranking order, which no header owns.
       aria-sort={active ? (sortDir === "asc" ? "ascending" : "descending") : undefined}
-      className={`xs:px-3 px-2 pt-2 pb-3 font-medium ${align === "center" ? "w-px text-center" : ""}`}
+      className={`xs:px-3 xs:py-2.5 px-2 py-2 font-medium ${align === "center" ? "w-px text-center" : ""}`}
     >
       <button
         type="button"

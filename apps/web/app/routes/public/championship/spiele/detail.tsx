@@ -233,7 +233,7 @@ export default function MatchDetail({ loaderData }: Route.ComponentProps) {
         </p>
         <table aria-label={`Tipps zu Spiel ${match.nr}`} className="w-full text-base">
           <thead>
-            <tr className="border-subtle text-muted border-b text-left text-xs tracking-wide uppercase">
+            <tr className="border-subtle bg-surface-raised text-muted border-b text-left text-xs tracking-wide uppercase">
               <SortableTh
                 col="name"
                 label="Spieler"
