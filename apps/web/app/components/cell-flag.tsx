@@ -7,16 +7,17 @@ interface Props {
   className?: string;
   /** Defaults to the star used for the lowest-sum-bonus flag. */
   icon?: LucideIcon;
-  /** Icon/focus-ring color. `accent` (default) reads as a bonus; `muted`
-   * fits a neutral or negative flag (e.g. a match excluded from scoring). */
-  tone?: "accent" | "muted";
+  /** Icon color. `brand` (default) reads as a bonus; `muted` fits a neutral or
+   * negative flag (e.g. a match excluded from scoring). Red although it can be
+   * pressed: the star is a mark in the table first, its explanation an extra. */
+  tone?: "brand" | "muted";
 }
 
 export function CellFlag({
   label,
   className = "xs:right-1 right-0",
   icon: Icon = StarIcon,
-  tone = "accent",
+  tone = "brand",
 }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -36,10 +37,7 @@ export function CellFlag({
     return () => window.removeEventListener("pointerdown", handleOutsideClick, { capture: true });
   }, [isOpen]);
 
-  const toneClass =
-    tone === "accent"
-      ? "text-accent focus-visible:ring-accent"
-      : "text-muted focus-visible:ring-accent";
+  const toneClass = tone === "brand" ? "text-brand" : "text-muted";
 
   return (
     <>
@@ -47,7 +45,7 @@ export function CellFlag({
         ref={buttonRef}
         onPress={() => setIsOpen((v) => !v)}
         aria-label={label}
-        className={`${toneClass} absolute top-1/2 inline-flex -translate-y-1/2 cursor-default items-center justify-center rounded-sm p-0.5 transition-transform outline-none focus-visible:ring-2 active:scale-[0.97] ${className}`}
+        className={`${toneClass} focus-visible:ring-accent absolute top-1/2 inline-flex -translate-y-1/2 cursor-default items-center justify-center rounded-sm p-0.5 transition-transform outline-none focus-visible:ring-2 active:scale-[0.97] ${className}`}
       >
         <Icon className="size-3 fill-current" />
       </Button>
