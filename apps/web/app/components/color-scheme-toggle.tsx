@@ -1,7 +1,7 @@
 // Single-button color-scheme switch, shared by both shells.
 // Three stored states (system / light / dark), only two ever shown.
 // See docs/decisions/03-color-scheme.md for the model and the state table.
-import { Button, cx } from "@tipprunde/ui";
+import { Button } from "@tipprunde/ui";
 import { MoonIcon, SunIcon } from "lucide-react";
 import { useFetcher } from "react-router";
 
@@ -50,14 +50,7 @@ export function ColorSchemeToggle({ className }: { className?: string }) {
   const toggle = useColorSchemeToggle();
 
   return (
-    <Button
-      intent="ghost"
-      size="icon"
-      onPress={toggle}
-      // Only 4px from the user-area button on its right — cap that one side
-      // so the expanded hit areas meet instead of overlapping (see button.tsx).
-      className={cx("-mr-0.5 pr-2", className)}
-    >
+    <Button intent="ghost" size="icon" onPress={toggle} className={className}>
       {/*
         Icon and label are CSS-driven on purpose: while "system" is stored the
         server cannot know the resolved scheme, so picking either in JS would
