@@ -45,9 +45,23 @@ Tried in the browser after the switch, then settled:
 
 - **A public table's head row is gray**, the closest thing to the manager's
   weight without a card.
-- **Where the table sits in an accordion** (rounds, extra questions), the open
+- **Where the table sits in an accordion** (the rounds), the open
   row is the bar and the head stays plain. Two bars on top of each other were
   too much, and with every round gray it was hard to see which one was open.
 - **The homepage's small tables** show no head, so they have no bar.
 - **The Stadionsenf keeps its red rule.** A framed card drew the eye away from
   the table; a gray panel narrowed the text and added yet another gray.
+
+## Extra questions without an accordion (2026-12-28)
+
+Question, description and answer used to share one big clickable row, all
+about the same size, with a thin line between the questions. An accordion
+saved little: of 21 championships 19 had two questions, one had three, one
+none. So every question is a block of its own, always open: a red "Frage 1", the
+question, the right answer in a larger size, and its table under the gray bar.
+From `lg` up they stand side by side, with question, description, answer and
+table each starting on one line; below that one after the other.
+
+Considered: only the answers folding away (one more click for what people come
+for), one table for all questions (long answers such as three team names do
+not fit a phone's columns), and a dialog (tears the answers from the question).
