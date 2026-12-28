@@ -10,7 +10,7 @@ pnpm workspace with one app and shared packages:
   `/manager` (React Router 8)
 - `packages/db` — Drizzle ORM schema + relations (SQLite/Turso)
 - `packages/domain` — Domain logic: scoring rules, tip point calculation
-- `packages/theme` — Shared Tailwind CSS v4 design tokens: the plain theme (system font, black and white, square corners); the app's poster theme overrides it
+- `packages/theme` — Shared Tailwind CSS v4 design tokens: the plain theme (system font, black and white, square corners); the app adds Anton and the red, and keeps the poster theme as a second theme
 - `packages/ui` — Generic UI primitives. The package boundary is the point: nothing in here can import app code, the router or domain types
 
 ### Application (`apps/web`)
@@ -62,7 +62,7 @@ Shared documentation in `docs/`:
 **Reference — kept current as the code changes:**
 
 - `domain.md` — Domain model: championship/round feature flags, ruleset rule IDs, scoring chain
-- `theme.md` — Color system: the plain theme in `@tipprunde/theme`, the app's poster theme on top, `accent` = controls vs. `brand` = decoration, `border-strong` vs. `border-subtle`
+- `theme.md` — Color system: the plain theme in `@tipprunde/theme`, what the app adds, the poster theme (kept, not shown), `accent` = controls vs. `brand` = decoration, `border-strong` vs. `border-subtle`
 - `tokens.md` — Design tokens: breakpoints, easing, shadows, border-radius, typography scale
 - `deployment.md` — Railway service + environments, environment variables, first-deploy bootstrap
 - `web-shell.md` — Public shell: header contents, nav strategy, planned docked/drawer chat panel
@@ -88,6 +88,7 @@ is. Superseded, never quietly rewritten:**
 - `15-player-self-service.md` — planned: players tip themselves until `rounds.starts_at`, trusted players enter results (pending until a manager approves), players see and end their own sessions; the eight-column migration
 - `16-poster-theme-everywhere.md` — the poster theme for the manager too; red only as decoration (`brand`), controls, focus and buttons in ink (`accent`), so red next to a control means an error (2026-12-23)
 - `17-plain-base-theme.md` — `@tipprunde/theme` becomes a plain theme (system font, maximum contrast, firm borders, square corners) and the poster theme overrides it; roles in the markup, looks in variables, so a further theme needs no classes (2026-12-26)
+- `18-plain-as-default.md` — the plain theme is what the app shows, with red as decoration, a near-black night surface, a set-off header and a neutral own row; the poster theme stays in the code (2026-12-28)
 
 ## Skills
 

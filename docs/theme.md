@@ -25,6 +25,7 @@ All Tailwind colors are defined as semantic tokens using `light-dark()` in `pack
 | `surface`, `surface-raised`, `nav-active`, `control`, `knob`                            | page, raised panels, hovered/active rows, filled controls, the knob of a switch that is off |
 | `app`, `subtle`, `muted`, `placeholder`                                                 | text                                                                                        |
 | `accent`, `accent-hover`, `accent-fg`, `ring-accent`, `outline-accent`, `border-accent` | controls and focus                                                                          |
+| `header`                                                                                | the public header and the chat's title row                                                  |
 | `accent-subtle`                                                                         | selection                                                                                   |
 | `brand` (`bg-`, `text-`, `border-`, `text-brand-fg`)                                    | decoration only, never a control                                                            |
 | `border-strong`                                                                         | frames: controls, popovers, dialogs, cards                                                  |
@@ -46,19 +47,33 @@ The block is a plain `@theme`, so utilities reference the variables
 values in. That is what lets an app re-skin a subtree by overriding the
 variables. Do not switch it back to `inline`.
 
+## What the app adds
+
+The app wears the plain theme, public site and manager alike
+([18-plain-as-default.md](./decisions/18-plain-as-default.md)). On top of it,
+`apps/web/app/app.css` sets for every theme:
+
+- **Anton** for titles and big numbers.
+- **The red `brand`**, where the package has plain ink.
+- **`own-row`**, the logged-in player's row in a table: a neutral tint
+  (`--background-color-own-row`) and a red mark at either end
+  (`--own-row-mark`). Red says "that's you" here as in the Verlauf; blue stays
+  with focus and selection.
+- The leader's gold and the chat bubbles.
+
 ## Poster theme
 
-The whole app, public site and manager alike, overrides the plain theme with a
-cream / ink / red palette, Anton and rounded corners under
+No longer shown, but kept working as a second theme to test the tokens
+against: switch it on now and then after larger changes. It overrides the
+plain theme with a cream / ink / red palette and rounded corners under
 `[data-theme="poster"]` in `apps/web/app/app.css` — app-specific, so not in
 this package. Light and dark as `light-dark()` pairs. Values, contrasts and
 scoping in [13-public-poster-theme.md](./decisions/13-public-poster-theme.md);
 why the manager has it too, and why controls are ink rather than red, in
 [16-poster-theme-everywhere.md](./decisions/16-poster-theme-everywhere.md).
 
-So in the app, `accent` means **controls** (buttons, switches, checks, links,
-the focus ring) and is ink by day, cream by night. The poster red has its own
-tokens, `brand`, for decoration only: title rules, the active page's mark,
+In every theme, `accent` means **controls** (buttons, switches, checks, links)
+and red has its own tokens, `brand`, for decoration only: title rules, the active page's mark,
 the podium, the logo, unread badges. Red next to a control means an error.
 The poster theme overrides every color but the errors, which come from plain.
 

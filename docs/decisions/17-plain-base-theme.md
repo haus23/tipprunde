@@ -1,7 +1,8 @@
 # A Plain Base Theme, the Poster Theme on Top
 
-**Status: built (2026-12-26).** Light and dark; the app still shows the
-poster theme.
+**Status: built (2026-12-26).** Light and dark. Since 2026-12-28 plain is
+what the app shows, with red as its brand color and a near-black night
+surface: [18-plain-as-default.md](./18-plain-as-default.md).
 
 ## Why
 

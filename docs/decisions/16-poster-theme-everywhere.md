@@ -1,6 +1,8 @@
 # The Poster Theme Everywhere, Red Only as Decoration
 
-**Status: built (2026-12-23).** Public site and manager, light and dark.
+**Status: built (2026-12-23), no longer shown since 2026-12-28**
+([18-plain-as-default.md](./18-plain-as-default.md)). Red only as decoration
+still holds.
 
 ## Why
 
