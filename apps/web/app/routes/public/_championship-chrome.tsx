@@ -8,8 +8,9 @@ import { viewedChampionshipContext } from "#/lib/context.ts";
 
 import type { Route } from "./+types/_championship-chrome";
 
+// p-1 keeps the focus ring off the text, -m-1 takes the room back.
 const navLinkClass =
-  "text-subtle hover:text-app focus-visible:ring-accent flex items-center gap-1 rounded-sm outline-none transition-colors focus-visible:ring-2";
+  "text-subtle hover:text-app focus-visible:ring-accent -m-1 flex items-center gap-1 rounded-sm p-1 outline-none transition-colors focus-visible:ring-2";
 
 /**
  * The season-switching bar — prev/next championship plus a way back to the
@@ -46,7 +47,7 @@ export default function ChampionshipChrome({ loaderData }: Route.ComponentProps)
           <Link
             to={`/turnier/${prev.slug}${rest}`}
             prefetch="intent"
-            className={cx(navLinkClass, "min-w-0 max-w-[70%] text-sm")}
+            className={cx(navLinkClass, "min-w-0 max-w-[70%] justify-self-start text-sm")}
           >
             <ChevronLeftIcon className="size-4 shrink-0" />
             {/* Truncates from the start so the trailing year — the only part

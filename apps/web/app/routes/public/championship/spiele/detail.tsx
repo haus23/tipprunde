@@ -19,8 +19,9 @@ import { type SortCol, type SortDir, SortableTh } from "./_sortable-th.tsx";
 /** Column names as they are spoken — the headers abbreviate "Pkt". */
 const SORT_NAMES: Record<SortCol, string> = { name: "Spieler", tip: "Tipp", points: "Punkte" };
 
+// p-1 keeps the focus ring off the text, -m-1 takes the room back.
 const navLinkClass =
-  "text-subtle hover:text-app focus-visible:ring-accent flex items-center gap-1 rounded-sm outline-none transition-colors focus-visible:ring-2";
+  "text-subtle hover:text-app focus-visible:ring-accent -m-1 flex items-center gap-1 rounded-sm p-1 outline-none transition-colors focus-visible:ring-2";
 
 type TipRow = {
   userId: number;
@@ -144,7 +145,7 @@ export default function MatchDetail({ loaderData }: Route.ComponentProps) {
         <Link
           to={scoped("/spiele")}
           prefetch="intent"
-          className={cx(navLinkClass, "mb-1 self-auto text-xs")}
+          className={cx(navLinkClass, "mb-0 self-auto text-xs")}
         >
           <ChevronLeftIcon className="size-3" />
           Spielübersicht
@@ -206,7 +207,7 @@ export default function MatchDetail({ loaderData }: Route.ComponentProps) {
             <Link
               to={scoped(`/spiele/${match.prevNr}`)}
               prefetch="intent"
-              className={cx(navLinkClass, "xs:ml-4 pointer-events-auto text-sm")}
+              className={cx(navLinkClass, "xs:ml-3 pointer-events-auto text-sm")}
             >
               <ChevronLeftIcon className="size-4" />
               Vorheriges
@@ -218,7 +219,7 @@ export default function MatchDetail({ loaderData }: Route.ComponentProps) {
             <Link
               to={scoped(`/spiele/${match.nextNr}`)}
               prefetch="intent"
-              className={cx(navLinkClass, "xs:mr-4 pointer-events-auto text-sm")}
+              className={cx(navLinkClass, "xs:mr-3 pointer-events-auto text-sm")}
             >
               Nächstes
               <ChevronRightIcon className="size-4" />

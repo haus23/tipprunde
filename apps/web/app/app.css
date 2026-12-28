@@ -192,6 +192,14 @@
   line-height: var(--text-base--line-height);
 }
 
+/* The public header is sticky, so whatever the window scrolls to (a focused
+   link, a #target) has to stop below it: its 3.5rem and a little air. Where
+   the manager or the docked chat scroll panes of their own, the window does
+   not scroll and this does nothing. */
+html {
+  scroll-padding-top: 4rem;
+}
+
 .prose > * + * {
   margin-top: 1em;
 }

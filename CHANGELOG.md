@@ -1,5 +1,24 @@
 # Changelog
 
+## v4.6.0
+
+[compare changes](https://github.com/haus23/tipprunde/compare/v4.5.0...v4.6.0)
+
+### 🚀 Enhancements
+
+- **web:** Search and cap the championship list in the manager ([544edfb](https://github.com/haus23/tipprunde/commit/544edfb))
+- **web:** Show the login mail in the plain theme's colors ([75e3f86](https://github.com/haus23/tipprunde/commit/75e3f86))
+- **web:** Put the login code into the mail's subject ([b1a7f84](https://github.com/haus23/tipprunde/commit/b1a7f84))
+
+### 🩹 Fixes
+
+- **web:** Center the color scheme switch in the manager ([8ad1263](https://github.com/haus23/tipprunde/commit/8ad1263))
+- **web:** Size the add player button like its field ([3898013](https://github.com/haus23/tipprunde/commit/3898013))
+- **web:** Keep the tips popover's label clear of the points above ([dfae360](https://github.com/haus23/tipprunde/commit/dfae360))
+- **web:** Give every public text link the same focus offset ([be65c89](https://github.com/haus23/tipprunde/commit/be65c89))
+- **web:** Keep focused links clear of the sticky header ([ea1059a](https://github.com/haus23/tipprunde/commit/ea1059a))
+- **web:** Line up the rank column on the archive's player page ([b08d2de](https://github.com/haus23/tipprunde/commit/b08d2de))
+
 ## v4.5.0
 
 [compare changes](https://github.com/haus23/tipprunde/compare/v4.4.0...v4.5.0)
