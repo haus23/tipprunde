@@ -31,6 +31,9 @@ the aim, not a gray scale.
   ring next to a black edge would hardly show.
 - **A restrained red for errors**, AA as text (`#a3191e`, by night
   `#ff9a94`). The poster theme takes it over: one error color for all.
+  An invalid field has a red border, and a red focus ring too: the blue one
+  beside it blended to purple, and hiding the red would hide the error in the
+  very field to fix.
 - **System font, square corners** in the package. Titles are the system
   font in bold; `rounded-full` stays round, it is form, not style.
 - **Brand is the ink itself:** the podium, the logo, the active page's mark

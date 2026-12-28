@@ -81,7 +81,7 @@ function TurnierForm({
     "border-strong bg-surface rounded-sm border px-2.5 py-1.5 text-sm",
     "outline-none data-focused:ring-2 data-focused:ring-accent/60",
     // On the Select trigger: a button knows nothing of its field's validity.
-    "group-data-invalid:border-error",
+    "group-data-invalid:border-error group-data-invalid:data-focused:ring-error",
   );
 
   return (

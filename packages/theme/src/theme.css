@@ -67,6 +67,9 @@
   --background-color-error: light-dark(#fbe9e9, #33100f);
   --text-color-error: light-dark(#a3191e, #ff9a94);
   --border-color-error: light-dark(#c4232b, #ff6b66);
+  /* Focus on an invalid field: red as well, and opaque. The blue ring beside
+     the red border would blend to purple. */
+  --ring-color-error: var(--border-color-error);
 
   /* Display face for big numbers (ranks, points): the system font in plain. */
   --font-display: ui-sans-serif, system-ui, sans-serif;
