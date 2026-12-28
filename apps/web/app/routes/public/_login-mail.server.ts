@@ -54,7 +54,8 @@ export function loginCodeMail(code: string, expiresIn: number): Omit<Mail, "to">
 
   // Shown in the inbox preview line, then hidden in the body itself. Without
   // one, clients pull the first visible text and the preview reads "runde.tips".
-  const preheader = `Dein Anmelde-Code für runde.tips. ${validity}`;
+  // The code is not in it: the subject right above already starts with it.
+  const preheader = `Gib ihn im Anmelde-Fenster ein. ${validity}`;
 
   const html = `<!doctype html>
 <html lang="de">
@@ -181,5 +182,7 @@ export function loginCodeMail(code: string, expiresIn: number): Omit<Mail, "to">
     "Haus23 Tipprunde",
   ].join("\n");
 
-  return { subject: "Dein Anmelde-Code für runde.tips", html, text };
+  // The code comes first, so the notification alone is enough to log in. That
+  // shows it on a locked screen too; accepted, it is short-lived.
+  return { subject: `${code} ist dein Anmelde-Code für runde.tips`, html, text };
 }
