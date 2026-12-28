@@ -43,7 +43,7 @@ export function ChampionshipSwitcher({ current, championships }: ChampionshipSwi
               setIsOpen(false);
             }}
             className={cx(
-              "bg-surface-raised border-subtle min-w-48 rounded-sm border p-1 shadow-lg outline-none",
+              "bg-surface-raised border-strong min-w-48 rounded-sm border p-1 shadow-lg outline-none",
             )}
           >
             {(championship) => (

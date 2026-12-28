@@ -83,13 +83,10 @@ export function RankingTable({
             return (
               <tr
                 key={entry.userId}
-                className={cx(
-                  "border-subtle border-b last:border-0",
-                  isCurrentUser && "bg-accent-subtle",
-                )}
+                className={cx("border-subtle border-b last:border-0", isCurrentUser && "own-row")}
               >
                 {/* Podium ranks in the accent color, the leader with a star — the
-                  poster theme's one bit of decoration inside a table. */}
+                  app's one bit of decoration inside a table. */}
                 <td
                   className={cx(
                     "font-display xs:px-3 xs:py-3 px-2 py-2 text-right text-xl leading-none",
@@ -195,20 +192,20 @@ function MatchdayButton({
         crossOffset={16}
         containerPadding={4}
         placement="bottom end"
-        className="bg-surface border-subtle shadow-popover relative min-w-64 rounded-lg border p-3 text-sm transition duration-150 ease-out data-entering:scale-95 data-entering:opacity-0 data-exiting:scale-95 data-exiting:opacity-0 data-[placement=bottom]:origin-top data-[placement=top]:origin-bottom"
+        className="bg-surface border-strong shadow-popover relative min-w-64 rounded-lg border p-3 text-sm transition duration-150 ease-out data-entering:scale-95 data-entering:opacity-0 data-exiting:scale-95 data-exiting:opacity-0 data-[placement=bottom]:origin-top data-[placement=top]:origin-bottom"
       >
         <OverlayArrow className="group">
           <svg
             width={12}
             height={12}
             viewBox="0 0 12 12"
-            className="block fill-(--background-color-surface) stroke-(--border-color-subtle) stroke-1 group-data-[placement=bottom]:rotate-180"
+            className="block fill-(--background-color-surface) stroke-(--border-color-strong) stroke-1 group-data-[placement=bottom]:rotate-180"
           >
             <path d="M0 0 L6 6 L12 0" />
           </svg>
         </OverlayArrow>
         <Dialog aria-label={`Aktuelle Tipps von ${name}`} className="flex flex-col outline-none">
-          <p className="text-subtle border-subtle bg-surface absolute -top-2 self-center rounded-sm border px-2 py-1 text-xs font-medium">
+          <p className="text-subtle border-strong bg-surface absolute top-0 -translate-y-1/2 self-center rounded-sm border px-2 py-1 text-xs font-medium">
             {name}
           </p>
           <table className="w-full text-xs" aria-busy={isPending}>
@@ -232,19 +229,19 @@ function MatchdayButton({
                     <td aria-label="Lädt" className="py-1.5 pr-3">
                       <div
                         aria-hidden="true"
-                        className="bg-surface-raised h-3 w-24 animate-pulse rounded"
+                        className="bg-surface-raised h-3 w-24 animate-pulse rounded-sm"
                       />
                     </td>
                     <td aria-label="Lädt" className="px-2 py-1.5">
                       <div
                         aria-hidden="true"
-                        className="bg-surface-raised mx-auto h-3 w-6 animate-pulse rounded"
+                        className="bg-surface-raised mx-auto h-3 w-6 animate-pulse rounded-sm"
                       />
                     </td>
                     <td aria-label="Lädt" className="py-1.5">
                       <div
                         aria-hidden="true"
-                        className="bg-surface-raised mx-auto h-3 w-4 animate-pulse rounded"
+                        className="bg-surface-raised mx-auto h-3 w-4 animate-pulse rounded-sm"
                       />
                     </td>
                   </tr>

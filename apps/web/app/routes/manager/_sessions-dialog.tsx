@@ -94,7 +94,7 @@ export function SessionsDialog({ isOpen, onOpenChange, userId, name }: SessionsD
       isDismissable
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4"
     >
-      <Modal className="bg-surface-raised border-subtle w-full max-w-sm rounded-md border shadow-xl outline-none">
+      <Modal className="bg-surface-raised border-strong w-full max-w-sm rounded-md border shadow-xl outline-none">
         <Dialog className="outline-none">
           <div className="border-subtle border-b px-6 py-4">
             <Heading slot="title" className="text-base font-semibold">

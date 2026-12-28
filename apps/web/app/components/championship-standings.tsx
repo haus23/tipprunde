@@ -56,10 +56,7 @@ export function ChampionshipStandings({
             return (
               <tr
                 key={entry.userId}
-                className={cx(
-                  "border-subtle border-b last:border-b-0",
-                  isUser && "bg-accent-subtle",
-                )}
+                className={cx("border-subtle border-b last:border-b-0", isUser && "own-row")}
               >
                 {/* Every row here is a podium place — accent color throughout,
                     the leader with a star. */}
@@ -90,7 +87,7 @@ export function ChampionshipStandings({
                 </td>
               </tr>
             )}
-            <tr className="border-subtle bg-accent-subtle border-t">
+            <tr className="border-subtle own-row border-t">
               <td className="font-display text-subtle w-px py-2 pr-3 pl-2 text-right text-xl leading-none">
                 <FixedDigits value={userBelowTop3.rank} />
               </td>

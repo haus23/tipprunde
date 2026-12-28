@@ -92,8 +92,10 @@ export default function Import({ loaderData }: Route.ComponentProps) {
   const summary = fetcher.data?.summary;
 
   const selectClass = cx(
-    "border-subtle bg-surface rounded-sm border px-2.5 py-1.5 text-sm",
+    "border-strong bg-surface rounded-sm border px-2.5 py-1.5 text-sm",
     "outline-none data-focused:ring-2 data-focused:ring-accent/60",
+    // On the Select trigger: a button knows nothing of its field's validity.
+    "group-data-invalid:border-error group-data-invalid:data-focused:ring-error",
   );
 
   return (
@@ -116,7 +118,7 @@ export default function Import({ loaderData }: Route.ComponentProps) {
                 isRequired
                 isInvalid={!!errors?.championshipSlug?.length}
                 defaultSelectedKey={championships[0].slug}
-                className="flex max-w-sm flex-col gap-1.5"
+                className="group flex max-w-sm flex-col gap-1.5"
               >
                 <Label>Turnier</Label>
                 <RACButton
@@ -126,8 +128,8 @@ export default function Import({ loaderData }: Route.ComponentProps) {
                   <ChevronDownIcon className="text-muted size-4 shrink-0" />
                 </RACButton>
                 <FieldError>{errors?.championshipSlug?.[0]}</FieldError>
-                <Popover className="bg-surface-raised border-subtle w-[--trigger-width] rounded-sm border shadow-lg outline-none">
-                  <ListBox className="p-1">
+                <Popover className="bg-surface-raised border-strong w-(--trigger-width) rounded-sm border shadow-lg outline-none">
+                  <ListBox className="p-1 outline-none">
                     {championships.map((championship) => (
                       <ListBoxItem
                         key={championship.slug}

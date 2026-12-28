@@ -319,7 +319,10 @@ function QuestionCard({
                 <Input
                   autoFocus={!question.question}
                   placeholder="Frage eingeben ..."
-                  className={cx("w-full", !questionText.trim() && "border-error")}
+                  className={cx(
+                    "w-full",
+                    !questionText.trim() && "border-error data-focused:ring-error",
+                  )}
                 />
               </TextField>
             )}

@@ -1,108 +1,90 @@
-/* Deliberately not the `inline` variant of the theme block: utilities
+/* The plain theme: system font, square corners, and the most contrast the
+   medium allows: black on white by day, white on near-black by night (pure
+   black glared and left raised surfaces hardly any room). Close to the
+   browser's own controls, with firmer edges: controls, popovers, dialogs and
+   cards wear a full-contrast border (border-strong), separators a lighter
+   one (border-subtle). The one hue is a native blue for focus and selection,
+   plus a restrained red for errors. An app dresses it up by overriding these
+   variables under a selector of its own: apps/web does that with its poster
+   theme (apps/web/app/app.css, [data-theme="poster"]).
+
+   Deliberately not the `inline` variant of the theme block: utilities
    reference the variables (`color: var(--text-color-subtle)`) instead of
-   baking the values in, so an app can re-skin a subtree by overriding the
-   variables — the public site's poster theme does exactly that
-   (apps/web/app/app.css). */
+   baking the values in, which is what makes that override work. */
 @theme {
   --color-*: initial; /* Wipe Tailwind's default palette — all colors go through design tokens */
   --color-black: black; /* Modal overlays: bg-black/30 */
   --color-white: white; /* Explicit white when needed outside token system */
 
-  /* sand1 — App background */
-  --background-color-surface: light-dark(
-    color(display-p3 0.992 0.992 0.989),
-    color(display-p3 0.067 0.067 0.063)
-  );
-  /* sand2 — Subtle background */
-  --background-color-surface-raised: light-dark(
-    color(display-p3 0.977 0.977 0.973),
-    color(display-p3 0.098 0.098 0.094)
-  );
-  /* sand3 — UI element background (hover / active) */
-  --background-color-nav-active: light-dark(
-    color(display-p3 0.943 0.942 0.936),
-    color(display-p3 0.135 0.135 0.129)
-  );
-  /* sand4 — Hovered UI element background / control knobs */
-  --background-color-control: light-dark(
-    color(display-p3 0.912 0.908 0.9),
-    color(display-p3 0.162 0.162 0.154)
-  );
-  /* orange9 — Solid accent background */
-  --background-color-accent: light-dark(
-    color(display-p3 0.9 0.45 0.2),
-    color(display-p3 0.9 0.45 0.2)
-  );
-  /* orange10 — Hovered solid accent background */
-  --background-color-accent-hover: light-dark(
-    color(display-p3 0.87 0.409 0.164),
-    color(display-p3 0.98 0.51 0.23)
-  );
-  /* sand12 — Inverted surface (tooltips, toasts): dark in light mode, light in dark mode */
-  --background-color-inverted: light-dark(
-    color(display-p3 0.129 0.126 0.111),
-    color(display-p3 0.933 0.933 0.926)
-  );
+  /* Surfaces: the page, raised panels (cards, popovers, sidebar), hovered and
+     active rows, and filled controls (the chat's text box). */
+  --background-color-surface: light-dark(#ffffff, #121212);
+  --background-color-surface-raised: light-dark(#f5f5f5, #1e1e1e);
+  --background-color-nav-active: light-dark(#e8e8e8, #2e2e2e);
+  /* The bar across the top of a page, set off from it. A token of its own: a
+     theme may want the bar flush with the page instead. */
+  --background-color-header: var(--background-color-surface-raised);
+  --background-color-control: light-dark(#dcdcdc, #3a3a3a);
+  /* The knob of a switch that is off: plain to see, but quieter than one
+     that is on (5.1:1 light, 7.2:1 dark). */
+  --background-color-knob: light-dark(#6e6e6e, #a0a0a0);
+  /* Controls: buttons, switches, checks, links. */
+  --background-color-accent: light-dark(#000000, #ffffff);
+  --background-color-accent-hover: light-dark(#333333, #d4d4d4);
+  /* Selection: the native pale blue. */
+  --background-color-accent-subtle: light-dark(#dbe7ff, #16294a);
+  /* Inverted surface (tooltips, toasts). */
+  --background-color-inverted: light-dark(#000000, #ffffff);
 
-  /* sand12 — High-contrast text */
-  --text-color-app: light-dark(
-    color(display-p3 0.129 0.126 0.111),
-    color(display-p3 0.933 0.933 0.926)
-  );
-  /* sand11 — Low-contrast text (prose / descriptions) */
-  --text-color-subtle: light-dark(
-    color(display-p3 0.388 0.388 0.37),
-    color(display-p3 0.707 0.703 0.68)
-  );
+  --text-color-app: light-dark(#000000, #ffffff);
+  /* Secondary text, still well past AA: 10.4:1 light, 10.7:1 dark. */
+  --text-color-subtle: light-dark(#404040, #c4c4c4);
   /* Section labels — low-contrast, same weight as subtle */
   --text-color-muted: var(--text-color-subtle);
   /* Input placeholders — subtle text dialed back so it reads clearly as a hint */
   --text-color-placeholder: color-mix(in oklab, var(--text-color-subtle) 60%, transparent);
+  --text-color-accent: light-dark(#000000, #ffffff);
+  /* Text on solid accent backgrounds */
+  --text-color-accent-fg: light-dark(#ffffff, #000000);
+  --text-color-inverted: light-dark(#ffffff, #000000);
 
-  /* orange11 — Low-contrast accent text */
-  --text-color-accent: light-dark(color(display-p3 0.76 0.34 0), color(display-p3 1 0.63 0.38));
-  /* white — Text on solid accent backgrounds */
-  --text-color-accent-fg: color(display-p3 1 1 1);
-  /* sand1 — Text on inverted surface */
-  --text-color-inverted: light-dark(
-    color(display-p3 0.992 0.992 0.989),
-    color(display-p3 0.067 0.067 0.063)
-  );
+  /* Brand: decoration only (title rules, the active page's mark, the podium,
+     the logo, unread badges), never a control. Plain has no brand color, so
+     it is the ink itself. */
+  --background-color-brand: light-dark(#000000, #ffffff);
+  --text-color-brand: light-dark(#000000, #ffffff);
+  --text-color-brand-fg: light-dark(#ffffff, #000000);
+  --border-color-brand: light-dark(#000000, #ffffff);
 
-  /* orange9 — Accent border (selected states) */
-  --border-color-accent: light-dark(color(display-p3 0.9 0.45 0.2), color(display-p3 0.9 0.45 0.2));
-  /* orange3 — Subtle accent background (selected states) */
-  --background-color-accent-subtle: light-dark(
-    color(display-p3 0.997 0.944 0.921),
-    color(display-p3 0.168 0.087 0.049)
-  );
-  /* orange9 — Focus ring */
-  --ring-color-accent: light-dark(color(display-p3 0.9 0.45 0.2), color(display-p3 0.9 0.45 0.2));
+  /* Edges. Strong frames what you can use or what floats: controls,
+     popovers, dialogs, cards. Subtle separates: table rows, section rules,
+     the header's bottom edge (3.5:1 light, 3.7:1 dark). */
+  --border-color-strong: light-dark(#000000, #e0e0e0);
+  --border-color-subtle: light-dark(#8a8a8a, #6e6e6e);
+  --border-color-accent: light-dark(#000000, #ffffff);
+  /* Focus ring: the native blue, so it reads apart from the black edges. */
+  --ring-color-accent: light-dark(#0050d0, #6ea8ff);
+  /* The same where focus is an outline (switches, the chart). */
+  --outline-color-accent: var(--ring-color-accent);
 
-  /* red4 — Error input background (subtle tint) */
-  --background-color-error: light-dark(
-    color(display-p3 1 0.897 0.891),
-    color(display-p3 0.197 0.097 0.089)
-  );
-  /* red11 — Error text / icons / borders */
-  --text-color-error: light-dark(
-    color(display-p3 0.481 0.118 0.099),
-    color(display-p3 0.979 0.541 0.481)
-  );
-  /* red9 — Error border (solid, vivid) */
-  --border-color-error: light-dark(
-    color(display-p3 0.82 0.282 0.295),
-    color(display-p3 1 0.425 0.441)
-  );
+  /* Errors: a restrained red, AA as text on the page. */
+  --background-color-error: light-dark(#fbe9e9, #33100f);
+  --text-color-error: light-dark(#a3191e, #ff9a94);
+  --border-color-error: light-dark(#c4232b, #ff6b66);
+  /* Focus on an invalid field: red as well, and opaque. The blue ring beside
+     the red border would blend to purple. */
+  --ring-color-error: var(--border-color-error);
 
-  /* sand6 — Subtle borders and separators */
-  --border-color-subtle: light-dark(
-    color(display-p3 0.854 0.852 0.839),
-    color(display-p3 0.23 0.229 0.217)
-  );
+  /* Display face for big numbers (ranks, points): the system font in plain. */
+  --font-display: ui-sans-serif, system-ui, sans-serif;
 
-  --radius-md: 0.5rem;
-  --radius-sm: 0.25rem;
+  /* Square corners. rounded-full stays round: it is form (switches, radio
+     dots, badges), not style. */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
 
   --shadow-popover: 0 4px 12px rgb(0 0 0 / 0.1); /* dropdowns, popovers, select menus */
   --shadow-overlay: 0 8px 32px rgb(0 0 0 / 0.2); /* dialogs, modals, drawers */
@@ -110,6 +92,43 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* strong ease-out for UI interactions */
 
   --breakpoint-xs: 30rem; /* 480px — custom; below Tailwind's sm (640px) */
+}
+
+/* Page titles: the markup names the role, the theme the look. A theme sets
+   these variables; page-title-rule adds a short brand-colored rule under a
+   centered title where the theme shows one. */
+@layer base {
+  :root {
+    --title-font: var(--font-sans);
+    --title-weight: 700;
+    --title-transform: none;
+    --title-tracking: normal;
+    --title-leading: 1.2;
+    --title-rule-display: none;
+  }
+}
+
+/* line-height goes through --tw-leading too, so a text-* size utility next
+   to it (which reads --tw-leading first) keeps the title's leading. */
+@utility page-title {
+  font-family: var(--title-font);
+  --tw-font-weight: var(--title-weight);
+  font-weight: var(--title-weight);
+  text-transform: var(--title-transform);
+  letter-spacing: var(--title-tracking);
+  --tw-leading: var(--title-leading);
+  line-height: var(--title-leading);
+}
+
+@utility page-title-rule {
+  &::after {
+    content: "";
+    display: var(--title-rule-display);
+    width: 3rem;
+    height: 0.25rem;
+    margin: 0.6rem auto 0;
+    background-color: var(--background-color-brand);
+  }
 }
 
 @custom-variant dark {

@@ -250,8 +250,10 @@ function ResultRow({ match }: { match: ResultMatch }) {
         >
           <Input
             className={cx(
-              "border-subtle w-12 rounded-sm border px-2 py-1 text-sm text-center outline-none focus:ring-2 focus:ring-accent",
-              entry.invalid ? "bg-error dark:bg-surface dark:text-error" : "bg-surface",
+              "border-strong w-12 rounded-sm border px-2 py-1 text-sm text-center outline-none focus:ring-2 focus:ring-accent",
+              entry.invalid
+                ? "bg-error border-error focus:ring-error dark:bg-surface dark:text-error"
+                : "bg-surface",
             )}
           />
         </TextField>

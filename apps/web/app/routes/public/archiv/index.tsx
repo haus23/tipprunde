@@ -25,7 +25,7 @@ export default function Archiv({ loaderData }: Route.ComponentProps) {
     <div className="mx-auto w-full max-w-4xl py-8">
       <title>Archiv · runde.tips</title>
       <div className="mb-10 flex flex-col items-center gap-2">
-        <h1 className="poster-title poster-title-bar text-4xl">Archiv</h1>
+        <h1 className="page-title page-title-rule text-4xl">Archiv</h1>
       </div>
 
       <div className="xs:px-6 flex flex-col gap-10 px-4">
@@ -87,7 +87,7 @@ export default function Archiv({ loaderData }: Route.ComponentProps) {
                         key={entry.userId}
                         className={cx(
                           "border-subtle border-b last:border-b-0",
-                          entry.userId === currentUserId && "bg-accent-subtle",
+                          entry.userId === currentUserId && "own-row",
                         )}
                       >
                         {/* Same display digits and podium colors as the ranking table. */}

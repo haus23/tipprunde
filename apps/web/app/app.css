@@ -6,25 +6,28 @@
 @import "@fontsource/anton/latin-400.css";
 
 @theme {
-  /* Condensed display face for the public site's titles, ranks and points. */
+  /* The app's own typography, whichever theme shows: Anton for big numbers
+     (ranks, points) and, through the title variables below, page titles.
+     Overrides the package's system font. */
   --font-display: "Anton", "Anton Fallback", "Arial Narrow", sans-serif;
 
-  /* Leader's star on the public site. Decorative only (1.6:1 on cream) —
-     never the sole carrier of meaning. */
-  --text-color-gold: #e8b53a;
-
-  /* The poster red as decoration, never as a control: title rules, the
-     active page's mark, the podium, the logo, unread badges. Controls, focus
-     and selection use the accent, which the poster theme sets to ink — so red
-     next to a control means an error. Values only in the poster theme below;
-     these make Tailwind generate the utilities. */
+  /* The app's red, over the plain theme's ink. Decoration only (logo, podium,
+     the active page's mark, the picked line in the Verlauf, badges), never a
+     control: red next to a control means an error. As text 7.4:1 light,
+     6.1:1 dark; white on the red surface 5.7:1. */
   --background-color-brand: #c82028;
-  --text-color-brand: #c82028;
+  --text-color-brand: light-dark(#a81b22, #f1666a);
   --text-color-brand-fg: #ffffff;
-  --border-color-brand: #c82028;
+  --border-color-brand: light-dark(#c82028, #e0343b);
 
-  /* Chat bubbles — the poster theme below sets the real values; these only
-     make Tailwind generate bg-chat-own / bg-chat-other. */
+  /* The logged-in player's own row in a table, see the own-row utility. */
+  --background-color-own-row: light-dark(#ececec, #2a2a2a);
+
+  /* Leader's star. Decorative only — never the sole carrier of meaning. */
+  --text-color-gold: light-dark(#a87b00, #e8b53a);
+
+  /* Chat bubbles, on the plain theme: the other's on the raised surface,
+     your own in the selection blue. The poster theme below sets its own. */
   --background-color-chat-other: var(--background-color-surface-raised);
   --background-color-chat-own: var(--background-color-accent-subtle);
 
@@ -35,11 +38,48 @@
   --breakpoint-dock: 85rem;
 }
 
-/* The poster theme, the whole app's, as light-dark() pairs like the base
-   theme: cream, ink and red by day; warm ink black with cream text and a
-   brighter red by night. Set on <html> by root.tsx and follows the user's own
-   light/dark choice. Only the tokens that differ are overridden; error colors
-   and everything else fall through to the regular theme. Red is decoration
+/* The logged-in player's row: a neutral tint between two red marks, so red
+   says "that's you" here as it does in the Verlauf, and blue stays with
+   focus and selection. A mark at the start alone left the row looking cut off
+   at its end. They sit on the outer cells: WebKit has long ignored box-shadow
+   on table rows. A theme sets --own-row-mark. */
+@utility own-row {
+  background-color: var(--background-color-own-row);
+
+  & > :first-child {
+    box-shadow: inset 3px 0 0 var(--own-row-mark);
+  }
+
+  & > :last-child {
+    box-shadow: inset -3px 0 0 var(--own-row-mark);
+  }
+
+  /* One column only: a match whose tips are not public yet. */
+  & > :only-child {
+    box-shadow:
+      inset 3px 0 0 var(--own-row-mark),
+      inset -3px 0 0 var(--own-row-mark);
+  }
+}
+
+/* Page titles in Anton: condensed caps in its single weight (400 stops a
+   synthetic bold). Unlayered, so it wins over the package's defaults. Whether
+   a rule sits under centered titles is the theme's call. */
+:root {
+  --title-font: var(--font-display);
+  --title-weight: 400;
+  --title-transform: uppercase;
+  --title-tracking: 0.02em;
+  --title-leading: 1.05;
+  --own-row-mark: var(--border-color-brand);
+}
+
+/* The poster theme, no longer shown: the app wears the plain theme. Kept as a
+   second theme to test the tokens against; data-theme="poster" on <html> in
+   root.tsx brings it back. Over the plain theme of @tipprunde/theme, as light-dark() pairs like it: cream, ink and red by day;
+   warm ink black with cream text and a brighter red by night. It overrides every
+   color but the errors, adds the red rule under centered titles and rounds
+   the corners; without the attribute the plain theme shows. Red is decoration
    only (brand); controls are ink (accent). Contrast, light: ink 16.8:1,
    subtle 7.2:1, brand text 6.6:1, white on the red surface 5.7:1. Dark: cream
    15.5:1, subtle 8.0:1, brand text 5.6:1. See
@@ -48,7 +88,10 @@
   --background-color-surface: light-dark(#f8f2e5, #15110e);
   --background-color-surface-raised: light-dark(#f0e7d3, #1e1914);
   --background-color-nav-active: light-dark(#e6dac0, #2a231d);
+  /* The public header lies flush with the page. */
+  --background-color-header: var(--background-color-surface);
   --background-color-control: light-dark(#d8c8a8, #352c24);
+  --background-color-knob: var(--background-color-control);
   /* Controls in ink by day, cream by night: buttons, switches, checks, links
      and the focus ring. Red would read as an error there (the chat's text box
      looked like a failed field). Selection keeps the red's pale rosé. Hover
@@ -57,6 +100,9 @@
   --background-color-accent: light-dark(#15110e, #f2e8d5);
   --background-color-accent-hover: light-dark(#3a3128, #ddd0b6);
   --background-color-accent-subtle: light-dark(#f3d4c8, #3a1619);
+  /* Your own row: the rosé says it alone, no mark. */
+  --background-color-own-row: var(--background-color-accent-subtle);
+  --own-row-mark: transparent;
   --background-color-inverted: light-dark(#15110e, #f2e8d5);
 
   --text-color-app: light-dark(#15110e, #f2e8d5);
@@ -70,7 +116,10 @@
   --text-color-brand-fg: #ffffff;
   --border-color-brand: light-dark(#c82028, #e0343b);
 
+  /* One edge color for frames and separators alike: on cream the poster
+     wants soft edges, not plain's black frames. */
   --border-color-subtle: light-dark(#b5a892, #3a3128);
+  --border-color-strong: light-dark(#b5a892, #3a3128);
 
   /* Chat bubbles. Light is the reference: cream slips on cream, your own in
      the red's pale rosé. Dark reaches for the same effect rather than the same
@@ -80,6 +129,18 @@
   --background-color-chat-own: light-dark(#f3d4c8, #3d2621);
   --border-color-accent: light-dark(#15110e, #f2e8d5);
   --ring-color-accent: light-dark(#15110e, #f2e8d5);
+
+  --text-color-gold: #e8b53a;
+
+  /* The short red rule under centered titles. */
+  --title-rule-display: block;
+
+  /* Tailwind's corners, which plain squares off. */
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
 
   /* The browser's own scrollbar (page and inner scroll areas alike): stone
      thumb on the surface instead of the default white or black track.
@@ -106,26 +167,6 @@
   line-gap-override: 0%;
 }
 
-/* Page titles on the public site: condensed display caps. Anton ships a
-   single weight — the 400 here stops a synthetic bold from `font-semibold`
-   elsewhere. The bar variant adds the red rule for centered titles. */
-.poster-title {
-  font-family: var(--font-display);
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  line-height: 1.05;
-}
-
-.poster-title-bar::after {
-  content: "";
-  display: block;
-  width: 3rem;
-  height: 0.25rem;
-  margin: 0.6rem auto 0;
-  background-color: var(--background-color-brand);
-}
-
 /* Indeterminate sweep for the top navigation progress bar. */
 @keyframes nav-progress {
   0% {
@@ -144,9 +185,8 @@
    narrow-container spacing. */
 .prose {
   container-type: inline-size;
-  /* sand11, not sand12 — the theme's own comment calls this one out for
-     "prose / descriptions" by name, and it's what Regelwerk's <p> already
-     uses via the text-subtle utility. */
+  /* Subtle, not app text — the secondary text color, and what Regelwerk's
+     <p> already uses via the text-subtle utility. */
   color: var(--text-color-subtle);
   font-size: var(--text-base);
   line-height: var(--text-base--line-height);

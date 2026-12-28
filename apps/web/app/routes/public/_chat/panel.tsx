@@ -165,7 +165,7 @@ export default function ChatPanel({ open, docked, onClose }: Props) {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="border-subtle flex h-14 shrink-0 items-center justify-between border-b px-4">
+      <div className="border-subtle bg-header flex h-14 shrink-0 items-center justify-between border-b px-4">
         <h2 className="font-semibold">Chat</h2>
         <Button
           intent="ghost"
@@ -273,7 +273,7 @@ export default function ChatPanel({ open, docked, onClose }: Props) {
             // field-sizing grows the box with its text — progressive
             // enhancement (not Baseline yet); without it the single row
             // scrolls internally.
-            className="border-subtle bg-control placeholder:text-placeholder focus-visible:ring-accent field-sizing-content max-h-32 min-h-9 flex-1 resize-none rounded-md border px-3 py-1.5 text-base outline-none focus-visible:ring-2 sm:text-sm"
+            className="border-strong bg-control placeholder:text-placeholder focus-visible:ring-accent field-sizing-content max-h-32 min-h-9 flex-1 resize-none rounded-md border px-3 py-1.5 text-base outline-none focus-visible:ring-2 sm:text-sm"
           />
           <Button
             type="submit"
@@ -292,7 +292,7 @@ export default function ChatPanel({ open, docked, onClose }: Props) {
         <div className="border-subtle flex shrink-0 justify-center border-t p-3 text-sm">
           <Link
             to={`/login?redirectTo=${encodeURIComponent(location.pathname + location.search)}`}
-            className="text-accent focus-visible:ring-accent flex h-9 items-center rounded px-2 font-semibold outline-none hover:underline focus-visible:ring-2"
+            className="text-accent focus-visible:ring-accent flex h-9 items-center rounded-sm px-2 font-semibold outline-none hover:underline focus-visible:ring-2"
           >
             Zum Mitschreiben anmelden
           </Link>

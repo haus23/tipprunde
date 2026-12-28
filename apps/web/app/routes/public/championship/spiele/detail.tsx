@@ -154,7 +154,7 @@ export default function MatchDetail({ loaderData }: Route.ComponentProps) {
         <div className="flex items-center gap-1.5 lg:px-28">
           <h1
             className={cx(
-              "poster-title text-center text-3xl",
+              "page-title text-center text-3xl",
               match.excludedFromScoring && "text-subtle line-through",
             )}
           >
@@ -271,7 +271,7 @@ export default function MatchDetail({ loaderData }: Route.ComponentProps) {
                 className={cx(
                   "border-subtle border-b last:border-b-0",
                   match.excludedFromScoring && "text-subtle",
-                  row.userId === currentUserId && "bg-accent-subtle",
+                  row.userId === currentUserId && "own-row",
                 )}
               >
                 <td className="xs:px-3 px-2 py-3 font-medium">

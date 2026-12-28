@@ -310,7 +310,7 @@ function MatchComboBox({
         <Input
           placeholder={placeholder}
           className={cx(
-            "border-subtle bg-surface w-full border px-2.5 py-1.5 text-sm outline-none",
+            "border-strong bg-surface w-full border px-2.5 py-1.5 text-sm outline-none",
             onCreate ? "rounded-l-sm border-r-0" : "rounded-sm",
           )}
         />
@@ -319,7 +319,7 @@ function MatchComboBox({
             onPress={onCreate}
             aria-label="Neu anlegen"
             className={cx(
-              "border-subtle bg-surface shrink-0 rounded-r-sm border px-2.5 transition-colors outline-none",
+              "border-strong bg-surface shrink-0 rounded-r-sm border px-2.5 transition-colors outline-none",
               "hover:bg-nav-active",
             )}
           >
@@ -329,7 +329,7 @@ function MatchComboBox({
       </div>
       {/* At least as wide as the field, wider when name and slug need it —
           the team boxes are narrow below lg. */}
-      <Popover className="bg-surface-raised border-subtle max-w-[calc(100vw-2rem)] min-w-(--trigger-width) rounded-sm border shadow-lg outline-none">
+      <Popover className="bg-surface-raised border-strong max-w-[calc(100vw-2rem)] min-w-(--trigger-width) rounded-sm border shadow-lg outline-none">
         <ListBox items={options} className="max-h-60 overflow-y-auto p-1 outline-none">
           {(item) => (
             <ListBoxItem

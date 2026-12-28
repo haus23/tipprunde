@@ -216,7 +216,7 @@ export default function Login({ loaderData, actionData }: Route.ComponentProps) 
     <div className="mx-auto flex w-full max-w-sm flex-col px-4 py-12">
       <title>Anmelden · runde.tips</title>
       <div className="mb-6 text-center">
-        <h1 className="poster-title text-3xl">Anmelden</h1>
+        <h1 className="page-title text-3xl">Anmelden</h1>
         <p className="text-subtle mt-1 text-base">
           {step === "email"
             ? "Melde dich mit deiner E-Mail-Adresse an."
@@ -224,7 +224,7 @@ export default function Login({ loaderData, actionData }: Route.ComponentProps) 
         </p>
       </div>
 
-      <div className="border-subtle bg-surface-raised shadow-popover rounded-md border p-6">
+      <div className="border-strong bg-surface-raised shadow-popover rounded-md border p-6">
         {step === "email" ? (
           <Form method="post" className="flex flex-col gap-4">
             <input type="hidden" name="intent" value="request-code" />

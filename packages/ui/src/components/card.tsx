@@ -1,5 +1,5 @@
 export function Card({ children }: { children: React.ReactNode }) {
-  return <div className="border-subtle bg-surface-raised rounded-md border">{children}</div>;
+  return <div className="border-strong bg-surface-raised rounded-md border">{children}</div>;
 }
 
 export function CardContent({ children }: { children: React.ReactNode }) {
