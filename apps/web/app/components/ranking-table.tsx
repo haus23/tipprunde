@@ -205,7 +205,9 @@ function MatchdayButton({
           </svg>
         </OverlayArrow>
         <Dialog aria-label={`Aktuelle Tipps von ${name}`} className="flex flex-col outline-none">
-          <p className="text-subtle border-strong bg-surface absolute top-0 -translate-y-1/2 self-center rounded-sm border px-2 py-1 text-xs font-medium">
+          {/* The ring, in the popover's own color, keeps the label clear of the
+              points in the row it reaches into. */}
+          <p className="text-subtle border-strong bg-surface absolute top-0 -translate-y-1/2 self-center rounded-sm border px-2 py-1 text-xs font-medium ring-3 ring-(color:--background-color-surface)">
             {name}
           </p>
           <table className="w-full text-xs" aria-busy={isPending}>
