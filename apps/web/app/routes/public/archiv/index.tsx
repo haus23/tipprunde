@@ -40,15 +40,12 @@ export default function Archiv({ loaderData }: Route.ComponentProps) {
           )}
         </section>
 
-        {/* The player page's back link lands here; scroll-mt clears the
-            sticky header. Full-bleed below xs, like the ranking tables: the
+        {/* The player page's back link lands here; the sticky header is
+            cleared by the page's scroll-padding. Full-bleed below xs, like the ranking tables: the
             16px the page adds on each side is what the linked names need at
             360px. Heading and outer cells sit 8px in, so the heading lines
             up with the "Pl." column. */}
-        <section
-          id="ewige-tabelle"
-          className="xs:mx-0 -mx-4 scroll-mt-[calc(var(--sticky-top)+1.5rem)]"
-        >
+        <section id="ewige-tabelle" className="xs:mx-0 -mx-4 scroll-mt-4">
           <h2
             id="ewige-tabelle-titel"
             className="text-muted xs:px-0 mb-3 px-2 text-xs font-medium tracking-wide uppercase"

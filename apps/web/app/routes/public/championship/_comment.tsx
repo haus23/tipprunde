@@ -49,7 +49,7 @@ export function ChampionshipComment({ comment }: { comment: TurnierComment }) {
         // Under the sticky header when the hash scrolls here. From lg up the
         // comment sits at the top beside the table: a margin taller than the
         // screen keeps the page where it is instead of hiding title and tabs.
-        "scroll-mt-20 lg:scroll-mt-[100vh]",
+        "scroll-mt-4 lg:scroll-mt-[100vh]",
         "bg-surface-raised xs:-mx-4 xs:px-8 px-4 py-8",
         "lg:border-brand lg:mx-0 lg:border-l-2 lg:bg-transparent lg:py-0 lg:pr-0 lg:pl-8",
       )}
