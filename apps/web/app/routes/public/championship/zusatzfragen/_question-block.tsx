@@ -43,7 +43,8 @@ export function QuestionBlock({
       // px-4 below xs so the summary prose clears the viewport edge like the
       // rest of the site — and it lands at 16px, exactly where the body's own
       // table text sits (body px-2 + cell px-2), so the two line up.
-      summaryClassName="items-start px-4 xs:px-3"
+      // Gray while open, like an open round (see RoundAccordion).
+      summaryClassName="group-open:bg-surface-raised items-start px-4 xs:px-3"
     >
       <table aria-labelledby={headingId} className="w-full text-base">
         <thead>

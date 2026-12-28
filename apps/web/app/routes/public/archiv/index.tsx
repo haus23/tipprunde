@@ -63,17 +63,21 @@ export default function Archiv({ loaderData }: Route.ComponentProps) {
             <div className="xs:-mx-3 overflow-x-auto">
               <table aria-labelledby="ewige-tabelle-titel" className="w-full text-base">
                 <thead>
-                  <tr className="text-muted border-subtle border-b text-xs tracking-wide uppercase">
-                    <th className="xs:px-3 w-px pr-2 pb-1.5 pl-2 text-right font-medium">
+                  <tr className="bg-surface-raised text-muted border-subtle border-b text-xs tracking-wide uppercase">
+                    <th className="xs:px-3 xs:py-2.5 w-px px-2 py-2 text-right font-medium">
                       {/* The header, not the one- or two-digit ranks, sets
                           this column's width — shortened like the Kicker does. */}
                       <span className="xs:hidden">Pl.</span>
                       <span className="xs:inline hidden">Platz</span>
                     </th>
-                    <th className="xs:pl-3 pb-1.5 pl-2 text-left font-medium">Spieler</th>
-                    <th className="xs:px-3 w-px px-2 pb-1.5 text-center font-medium">Turniere</th>
-                    <th className="xs:px-3 w-px px-2 pb-1.5 text-center font-medium">Siege</th>
-                    <th className="xs:px-3 w-px pr-2 pb-1.5 pl-2 text-right font-medium">
+                    <th className="xs:pl-3 xs:py-2.5 py-2 pl-2 text-left font-medium">Spieler</th>
+                    <th className="xs:px-3 xs:py-2.5 w-px px-2 py-2 text-center font-medium">
+                      Turniere
+                    </th>
+                    <th className="xs:px-3 xs:py-2.5 w-px px-2 py-2 text-center font-medium">
+                      Siege
+                    </th>
+                    <th className="xs:px-3 xs:py-2.5 w-px px-2 py-2 text-right font-medium">
                       <span className="xs:hidden">Pkt</span>
                       <span className="xs:inline hidden">Punkte</span>
                     </th>

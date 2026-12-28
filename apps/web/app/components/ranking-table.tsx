@@ -36,7 +36,7 @@ export function RankingTable({
         className="w-full border-collapse text-base"
       >
         <thead>
-          <tr className="text-muted text-xs tracking-wide uppercase">
+          <tr className="bg-surface-raised text-muted text-xs tracking-wide uppercase">
             <th className="border-subtle xs:px-3 xs:py-2.5 w-px border-b px-2 py-2 text-right font-medium">
               {/* "Pl." below xs, as in the Ewige Tabelle — the header, not the
                   ranks, sets this column's width. */}

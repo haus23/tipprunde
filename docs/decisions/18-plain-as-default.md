@@ -39,7 +39,15 @@ on one page. A public page is one table that structures itself, and on a phone
 frame and padding cost width. The manager's own master-data lists have no
 card either, and look just as strong.
 
-## Open
+## One gray bar over every table (2026-12-28)
 
-Gray head rows (the tables' heads, the rounds on the match list) and a card
-for the Stadionsenf: to be tried in a change of their own.
+Tried in the browser after the switch, then settled:
+
+- **A public table's head row is gray**, the closest thing to the manager's
+  weight without a card.
+- **Where the table sits in an accordion** (rounds, extra questions), the open
+  row is the bar and the head stays plain. Two bars on top of each other were
+  too much, and with every round gray it was hard to see which one was open.
+- **The homepage's small tables** show no head, so they have no bar.
+- **The Stadionsenf keeps its red rule.** A framed card drew the eye away from
+  the table; a gray panel narrowed the text and added yet another gray.
