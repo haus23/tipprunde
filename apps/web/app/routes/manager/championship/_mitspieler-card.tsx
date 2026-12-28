@@ -99,7 +99,7 @@ export function MitspielerCard({ playerUserIds: initialIds, allUsers }: Mitspiel
               className="flex flex-col gap-1.5"
             >
               <Label>Spieler hinzufügen</Label>
-              <div className="flex gap-4">
+              <div className="flex gap-2">
                 <div
                   className={cx(
                     "flex flex-1 rounded-sm",
@@ -117,7 +117,9 @@ export function MitspielerCard({ playerUserIds: initialIds, allUsers }: Mitspiel
                   isDisabled={isBusy}
                   onPress={() => setIsCreateOpen(true)}
                   aria-label="Neuer Spieler"
-                  className="shrink-0"
+                  // Filled, so the icon size's invisible hit area would show: as
+                  // tall as the field instead (the row stretches it), and square.
+                  className="m-0 w-8.5 shrink-0 p-0"
                 >
                   <UserPlusIcon className="size-4" />
                 </Button>
