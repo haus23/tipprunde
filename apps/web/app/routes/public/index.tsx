@@ -1,8 +1,11 @@
 import { cx } from "@tipprunde/ui";
+import { ChevronsUpDownIcon } from "lucide-react";
+import { Button } from "react-aria-components";
 
 import { ChampionshipCurrentMatches } from "#/components/championship-current-matches.tsx";
 import { ChampionshipScopeProvider } from "#/components/championship-scope.tsx";
 import { ChampionshipStandings } from "#/components/championship-standings.tsx";
+import { ChampionshipSwitcher } from "#/components/championship-switcher.tsx";
 import { PostList } from "#/components/post-list.tsx";
 import { SectionHeading } from "#/components/section-heading.tsx";
 import { SectionLink } from "#/components/section-link.tsx";
@@ -13,7 +16,6 @@ import { getCurrentMatches } from "#/lib/spiele.server.ts";
 
 import type { Route } from "./+types/index";
 import { StadionsenfTeaser } from "./_stadionsenf-teaser.tsx";
-import { ChampionshipSwitcher } from "./_switcher.tsx";
 
 /** How many of the latest articles the homepage teases. */
 const LATEST_POSTS = 3;
@@ -79,8 +81,15 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             <ChampionshipSwitcher
               championships={switcherChampionships}
               currentSlug={championship.slug}
-              triggerClassName="absolute left-full top-1/2 ml-1 -translate-y-1/2"
-            />
+              showArchiveLink
+            >
+              <Button
+                aria-label="Turnier wechseln"
+                className="text-subtle data-hovered:bg-nav-active data-hovered:text-app data-focus-visible:ring-accent absolute top-1/2 left-full ml-1 flex size-7 -translate-y-1/2 items-center justify-center rounded-sm transition ease-out outline-none data-focus-visible:ring-2 data-pressed:scale-[0.97]"
+              >
+                <ChevronsUpDownIcon className="size-4" />
+              </Button>
+            </ChampionshipSwitcher>
           </p>
         )}
       </div>

@@ -1,5 +1,5 @@
 import { cx } from "@tipprunde/ui";
-import { CheckIcon, ChevronsUpDownIcon, FoldersIcon, SearchIcon } from "lucide-react";
+import { CheckIcon, FoldersIcon, SearchIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
   Autocomplete,
@@ -14,6 +14,8 @@ import {
 } from "react-aria-components";
 import { useNavigate } from "react-router";
 
+import { centerInMenu } from "#/components/center-in-menu.ts";
+
 interface SwitchChampionship {
   slug: string;
   name: string;
@@ -24,9 +26,12 @@ interface SwitchChampionship {
 interface Props {
   championships: SwitchChampionship[];
   currentSlug: string;
-  /** Positions the trigger relative to a `relative` ancestor — see the two
-   * call sites in championship/index.tsx for why. */
-  triggerClassName?: string;
+  /** The button that opens it. */
+  children: React.ReactNode;
+  /** The fixed "Archiv | Ewige Tabelle" row below the list. */
+  showArchiveLink?: boolean;
+  /** Which edge of the trigger the popover lines up with; centred without. */
+  align?: "start";
 }
 
 /** Diacritic-insensitive contains, so "ru" matches "Rückrunde". */
@@ -62,13 +67,10 @@ function usePopoverPlacement(): "bottom" | "end" {
 }
 
 /**
- * Season switcher next to the championship name — mirrors MatchSwitch /
- * PlayerSwitch (chevron-only trigger, Autocomplete popover). Search earns its
- * keep here specifically: the list only has 5 entries today, but two decades
- * of legacy seasons are still being imported (see docs/decisions/02-hosting-railway.md).
- *
- * Lives on the homepage, next to the running championship's name. The
- * season-chrome bar's own Archiv link covers every championship view.
+ * Season switcher — mirrors MatchSwitch / PlayerSwitch (Autocomplete popover).
+ * The list spans two decades of seasons, hence the search and the capped
+ * height. Used on the homepage, next to the running championship's name, and
+ * in the manager's header; each brings its own trigger.
  *
  * "Archiv | Ewige Tabelle" is a fixed footer, not a `MenuItem` — it sits
  * outside the `Autocomplete`'s filtered collection (same reasoning as the
@@ -77,21 +79,22 @@ function usePopoverPlacement(): "bottom" | "end" {
  * text, and — once the championship list is long — could scroll out of
  * reach even unfiltered. A fixed row can do neither.
  */
-export function ChampionshipSwitcher({ championships, currentSlug, triggerClassName }: Props) {
+export function ChampionshipSwitcher({
+  championships,
+  currentSlug,
+  children,
+  showArchiveLink = false,
+  align,
+}: Props) {
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const placement = usePopoverPlacement();
 
   return (
     <DialogTrigger isOpen={isOpen} onOpenChange={setIsOpen}>
-      <Button
-        aria-label="Turnier wechseln"
-        className={`text-subtle data-hovered:bg-nav-active data-hovered:text-app data-focus-visible:ring-accent flex size-7 items-center justify-center rounded-sm transition ease-out outline-none data-focus-visible:ring-2 data-pressed:scale-[0.97] ${triggerClassName ?? ""}`}
-      >
-        <ChevronsUpDownIcon className="size-4" />
-      </Button>
+      {children}
       <Popover
-        placement={placement}
+        placement={placement === "bottom" && align ? `bottom ${align}` : placement}
         offset={6}
         className={cx(
           "border-strong bg-surface-raised shadow-popover flex w-64 flex-col overflow-hidden rounded-md border transition duration-150 ease-out data-entering:scale-95 data-entering:opacity-0 data-exiting:scale-95 data-exiting:opacity-0",
@@ -123,7 +126,7 @@ export function ChampionshipSwitcher({ championships, currentSlug, triggerClassN
               </SearchField>
             </div>
             <Menu
-              className="min-h-0 flex-1 overflow-auto p-1 outline-none"
+              className="relative max-h-72 min-h-0 flex-1 overflow-auto p-1 outline-none"
               onAction={(key) => {
                 setIsOpen(false);
                 const target = championships.find((c) => c.slug === key);
@@ -138,6 +141,7 @@ export function ChampionshipSwitcher({ championships, currentSlug, triggerClassN
               {championships.map((c) => (
                 <MenuItem
                   key={c.slug}
+                  ref={c.slug === currentSlug ? centerInMenu : undefined}
                   id={c.slug}
                   textValue={c.name}
                   className="text-app data-focused:bg-nav-active relative flex cursor-default items-center rounded-sm py-1.5 pr-2.5 pl-8 text-sm outline-none select-none"
@@ -150,18 +154,20 @@ export function ChampionshipSwitcher({ championships, currentSlug, triggerClassN
               ))}
             </Menu>
           </Autocomplete>
-          <div className="border-subtle shrink-0 border-t p-1">
-            <Button
-              onPress={() => {
-                setIsOpen(false);
-                void navigate("/archiv");
-              }}
-              className="text-accent data-hovered:bg-nav-active data-focus-visible:ring-accent flex w-full cursor-default items-center gap-2 rounded-sm px-2.5 py-1.5 text-sm outline-none data-focus-visible:ring-2"
-            >
-              <FoldersIcon className="size-3.5 shrink-0" />
-              Archiv | Ewige Tabelle
-            </Button>
-          </div>
+          {showArchiveLink && (
+            <div className="border-subtle shrink-0 border-t p-1">
+              <Button
+                onPress={() => {
+                  setIsOpen(false);
+                  void navigate("/archiv");
+                }}
+                className="text-accent data-hovered:bg-nav-active data-focus-visible:ring-accent flex w-full cursor-default items-center gap-2 rounded-sm px-2.5 py-1.5 text-sm outline-none data-focus-visible:ring-2"
+              >
+                <FoldersIcon className="size-3.5 shrink-0" />
+                Archiv | Ewige Tabelle
+              </Button>
+            </div>
+          )}
         </Dialog>
       </Popover>
     </DialogTrigger>
