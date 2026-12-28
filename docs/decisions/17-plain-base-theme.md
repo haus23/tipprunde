@@ -81,7 +81,8 @@ attribute.
 
 - **The login mail keeps its Sand/Orange** (`_login-mail.server.ts`): mail
   clients take no custom properties, so its colors are hand-copied and
-  follow neither theme.
+  follow neither theme. _Update 2026-12-28:_ they are the plain theme's now,
+  still copied by hand.
 - **No switch in the UI.** Plain is reached by removing the attribute; a
   theme choice for users is not planned.
 - **Not every page was checked in plain.** Homepage, championship page, login

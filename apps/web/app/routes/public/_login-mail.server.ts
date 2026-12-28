@@ -5,24 +5,24 @@ import type { Mail } from "#/lib/mail.server.ts";
  *
  * Hand-rolled HTML on purpose. Mail clients are stuck two decades behind the
  * browser: layout goes through tables, styles have to be inline, and anything
- * modern (flex, grid, custom properties) is unreliable. The app's own tokens
- * are display-p3, which no client supports — so the Radix Sand/Orange values
- * below are their sRGB equivalents, kept in sync by hand.
+ * modern (flex, grid, custom properties) is unreliable. So the colors below
+ * are copied from the plain theme (packages/theme/src/theme.css) and kept in
+ * sync by hand, square corners included.
  */
 
-const ACCENT_TEXT = "#cc4e00"; // orange11 — accent on light, for text
-const SAND_1 = "#fdfdfc";
-const SAND_2 = "#f9f9f8";
-const SAND_6 = "#dad9d6";
-const SAND_11 = "#63635e";
-const SAND_12 = "#21201c";
+const SURFACE = "#ffffff";
+const RAISED = "#f5f5f5";
+const EDGE = "#000000"; // border-strong
+const RULE = "#8a8a8a"; // border-subtle
+const TEXT = "#000000";
+const TEXT_SUBTLE = "#404040";
 
-const DARK_SAND_1 = "#111110";
-const DARK_SAND_2 = "#191918";
-const DARK_SAND_6 = "#3b3a37";
-const DARK_SAND_11 = "#b5b3ad";
-const DARK_SAND_12 = "#eeeeec";
-const DARK_ACCENT_TEXT = "#ffa057"; // orangeDark11
+const DARK_SURFACE = "#121212";
+const DARK_RAISED = "#1e1e1e";
+const DARK_EDGE = "#e0e0e0";
+const DARK_RULE = "#6e6e6e";
+const DARK_TEXT = "#ffffff";
+const DARK_TEXT_SUBTLE = "#c4c4c4";
 
 /**
  * Absolute, because mail has no relative paths. Deliberately the apex and not
@@ -73,13 +73,12 @@ export function loginCodeMail(code: string, expiresIn: number): Omit<Mail, "to">
       /* Only Apple Mail, iOS and Outlook.com honour this — Gmail ignores it
          entirely, so the inline light styles have to stand on their own. */
       @media (prefers-color-scheme: dark) {
-        .page { background-color: ${DARK_SAND_1} !important; }
-        .card { background-color: ${DARK_SAND_2} !important; border-color: ${DARK_SAND_6} !important; }
-        .heading, .code { color: ${DARK_SAND_12} !important; }
-        .prose { color: ${DARK_SAND_11} !important; }
-        .wordmark, .accent { color: ${DARK_ACCENT_TEXT} !important; }
-        .rule { border-color: ${DARK_SAND_6} !important; }
-        .codebox { background-color: ${DARK_SAND_1} !important; border-color: ${DARK_SAND_6} !important; }
+        .page { background-color: ${DARK_SURFACE} !important; }
+        .card { background-color: ${DARK_RAISED} !important; border-color: ${DARK_EDGE} !important; }
+        .wordmark, .heading, .code { color: ${DARK_TEXT} !important; }
+        .prose { color: ${DARK_TEXT_SUBTLE} !important; }
+        .rule { border-color: ${DARK_RULE} !important; }
+        .codebox { background-color: ${DARK_SURFACE} !important; border-color: ${DARK_EDGE} !important; }
       }
     </style>
     <!--[if mso]>
@@ -89,10 +88,10 @@ export function loginCodeMail(code: string, expiresIn: number): Omit<Mail, "to">
     </style>
     <![endif]-->
   </head>
-  <body class="page" style="margin:0; padding:0; width:100%; background-color:${SAND_1};">
+  <body class="page" style="margin:0; padding:0; width:100%; background-color:${SURFACE};">
     <div style="display:none; max-height:0; overflow:hidden; opacity:0; mso-hide:all;">${preheader}</div>
 
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="page" style="background-color:${SAND_1};">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="page" style="background-color:${SURFACE};">
       <tr>
         <td align="center" style="padding:32px 16px;">
           <!--[if mso]>
@@ -110,7 +109,7 @@ export function loginCodeMail(code: string, expiresIn: number): Omit<Mail, "to">
                       <img src="${LOGO_URL}" width="40" height="33" alt="" style="display:block; width:40px; height:33px; border:0;" />
                     </td>
                     <td valign="middle" style="font-family:${FONT_STACK}; font-size:15px; font-weight:600; letter-spacing:-0.01em;">
-                      <span class="wordmark" style="color:${ACCENT_TEXT};">runde.tips</span>
+                      <span class="wordmark" style="color:${TEXT};">runde.tips</span>
                     </td>
                   </tr>
                 </table>
@@ -118,34 +117,34 @@ export function loginCodeMail(code: string, expiresIn: number): Omit<Mail, "to">
             </tr>
 
             <tr>
-              <td class="card" style="background-color:${SAND_2}; border:1px solid ${SAND_6}; border-radius:8px; padding:28px 28px 24px 28px;">
+              <td class="card" style="background-color:${RAISED}; border:1px solid ${EDGE}; padding:28px 28px 24px 28px;">
 
-                <p class="heading" style="margin:0 0 6px 0; font-family:${FONT_STACK}; font-size:17px; font-weight:600; color:${SAND_12};">
+                <p class="heading" style="margin:0 0 6px 0; font-family:${FONT_STACK}; font-size:17px; font-weight:600; color:${TEXT};">
                   Dein Anmelde-Code
                 </p>
-                <p class="prose" style="margin:0 0 20px 0; font-family:${FONT_STACK}; font-size:14px; line-height:1.5; color:${SAND_11};">
+                <p class="prose" style="margin:0 0 20px 0; font-family:${FONT_STACK}; font-size:14px; line-height:1.5; color:${TEXT_SUBTLE};">
                   Gib diesen Code im Anmelde-Fenster ein, um dich anzumelden.
                 </p>
 
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                   <tr>
-                    <td class="codebox" align="center" style="background-color:${SAND_1}; border:1px solid ${SAND_6}; border-radius:6px; padding:16px 12px;">
-                      <span class="code" style="font-family:${MONO_STACK}; font-size:30px; font-weight:600; letter-spacing:0.22em; color:${SAND_12};">${code}</span>
+                    <td class="codebox" align="center" style="background-color:${SURFACE}; border:1px solid ${EDGE}; padding:16px 12px;">
+                      <span class="code" style="font-family:${MONO_STACK}; font-size:30px; font-weight:600; letter-spacing:0.22em; color:${TEXT};">${code}</span>
                     </td>
                   </tr>
                 </table>
 
-                <p class="prose" style="margin:16px 0 0 0; font-family:${FONT_STACK}; font-size:13px; line-height:1.5; color:${SAND_11};">
+                <p class="prose" style="margin:16px 0; font-family:${FONT_STACK}; font-size:13px; line-height:1.5; color:${TEXT_SUBTLE};">
                   ${validity}
                 </p>
 
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                   <tr>
-                    <td class="rule" style="border-top:1px solid ${SAND_6}; font-size:0; line-height:0; height:1px; padding:0;">&nbsp;</td>
+                    <td class="rule" style="border-top:1px solid ${RULE}; font-size:0; line-height:0; height:1px; padding:0;">&nbsp;</td>
                   </tr>
                 </table>
 
-                <p class="prose" style="margin:16px 0 0 0; font-family:${FONT_STACK}; font-size:13px; line-height:1.5; color:${SAND_11};">
+                <p class="prose" style="margin:16px 0 0 0; font-family:${FONT_STACK}; font-size:13px; line-height:1.5; color:${TEXT_SUBTLE};">
                   Du wolltest dich gar nicht anmelden? Dann ignoriere diese Mail einfach — ohne den
                   Code passiert nichts.
                 </p>
@@ -154,7 +153,7 @@ export function loginCodeMail(code: string, expiresIn: number): Omit<Mail, "to">
             </tr>
 
             <tr>
-              <td class="prose" style="padding:16px 4px 0 4px; font-family:${FONT_STACK}; font-size:12px; line-height:1.5; color:${SAND_11};">
+              <td class="prose" style="padding:16px 4px 0 4px; font-family:${FONT_STACK}; font-size:12px; line-height:1.5; color:${TEXT_SUBTLE};">
                 Haus23 Tipprunde
               </td>
             </tr>
