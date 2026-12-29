@@ -19,11 +19,13 @@ export function ChampionshipStandings({
   const scoped = useScopedPath();
   const userId = useCurrentUser()?.id;
   const headingId = useId();
-  const top3 = ranking.slice(0, 3);
+  // While the championship runs, three rows — early on many players can share a
+  // podium rank. Once it is over, everyone who finished on the podium is shown.
+  const podium = completed ? ranking.filter((e) => e.rank <= 3) : ranking.slice(0, 3);
   const userEntry = userId !== undefined ? ranking.find((e) => e.userId === userId) : undefined;
-  const userBelowTop3 =
-    userEntry && !top3.some((e) => e.userId === userEntry.userId) ? userEntry : undefined;
-  const hasGap = userBelowTop3 ? ranking.indexOf(userBelowTop3) > 3 : false;
+  const userBelowPodium =
+    userEntry && !podium.some((e) => e.userId === userEntry.userId) ? userEntry : undefined;
+  const hasGap = userBelowPodium ? ranking.indexOf(userBelowPodium) > podium.length : false;
 
   return (
     <section className="flex flex-col">
@@ -33,7 +35,7 @@ export function ChampionshipStandings({
       <table aria-labelledby={headingId} className="w-full text-base">
         {/* The outer cells sit 8px in, so the highlighted row of the reader does
             not end flush with its digits. */}
-        {/* No visible header — three rows read fine without one — but the
+        {/* No visible header — a few rows read fine without one — but the
             columns still get names for screen readers. The row collapses to
             nothing: the cells hold only visually hidden text. */}
         <thead>
@@ -50,8 +52,8 @@ export function ChampionshipStandings({
           </tr>
         </thead>
         <tbody>
-          {top3.map((entry, index) => {
-            const sharesRankAbove = index > 0 && top3[index - 1].rank === entry.rank;
+          {podium.map((entry, index) => {
+            const sharesRankAbove = index > 0 && podium[index - 1].rank === entry.rank;
             const isUser = userId === entry.userId;
             return (
               <tr
@@ -78,7 +80,7 @@ export function ChampionshipStandings({
             );
           })}
         </tbody>
-        {userBelowTop3 && (
+        {userBelowPodium && (
           <tbody>
             {hasGap && (
               <tr>
@@ -89,15 +91,15 @@ export function ChampionshipStandings({
             )}
             <tr className="border-subtle own-row border-t">
               <td className="font-display text-subtle w-px py-2 pr-3 pl-2 text-right text-xl leading-none">
-                <FixedDigits value={userBelowTop3.rank} />
+                <FixedDigits value={userBelowPodium.rank} />
               </td>
               <td className="py-2 font-medium">
-                <AppLink href={scoped(`/tipps/${userBelowTop3.slug}`)}>
-                  {userBelowTop3.name}
+                <AppLink href={scoped(`/tipps/${userBelowPodium.slug}`)}>
+                  {userBelowPodium.name}
                 </AppLink>
               </td>
               <td className="font-display py-2 pr-2 text-right text-xl leading-none">
-                <FixedDigits value={formatPoints(userBelowTop3.total)} />
+                <FixedDigits value={formatPoints(userBelowPodium.total)} />
               </td>
             </tr>
           </tbody>
