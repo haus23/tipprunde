@@ -1,5 +1,13 @@
 # Changelog
 
+## v4.7.0
+
+[compare changes](https://github.com/haus23/tipprunde/compare/v4.6.0...v4.7.0)
+
+### 🚀 Enhancements
+
+- **web:** Show the full podium once a championship is over ([23b084f](https://github.com/haus23/tipprunde/commit/23b084f))
+
 ## v4.6.0
 
 [compare changes](https://github.com/haus23/tipprunde/compare/v4.5.0...v4.6.0)
