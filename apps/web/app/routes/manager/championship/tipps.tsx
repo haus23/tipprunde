@@ -338,6 +338,7 @@ type TipGridProps = {
   vorrundeJokerCount: number;
   hasExtraJoker: boolean;
   extraJokerCount: number;
+  roundExtraJokerCount: number;
 };
 
 function TipGrid({
@@ -350,6 +351,7 @@ function TipGrid({
   vorrundeJokerCount,
   hasExtraJoker,
   extraJokerCount,
+  roundExtraJokerCount,
 }: TipGridProps) {
   // Only used for bulk paste — a single grid-wide action, so a shared fetcher
   // is safe here (per-row saves get their own fetcher in TipRow instead).
@@ -379,7 +381,8 @@ function TipGrid({
     const currentlyChecked = tipEntries[matchId]?.joker ?? false;
     if (
       jokerRuleId === "einmal-pro-runde" ||
-      jokerRuleId === "einmal-pro-runde-plus-zwei-zusatzjoker"
+      jokerRuleId === "einmal-pro-runde-plus-zwei-zusatzjoker" ||
+      jokerRuleId === "einmal-pro-runde-plus-ein-zusatzjoker-pro-runde"
     )
       return roundJokerCount === 0 || currentlyChecked;
     if (jokerRuleId === "zwei-pro-turnier") return jokerCount < 2 || currentlyChecked;
@@ -400,6 +403,8 @@ function TipGrid({
   function isExtraJokerAllowed(matchId: number): boolean {
     if (tipEntries[matchId]?.joker) return false;
     const currentlyChecked = tipEntries[matchId]?.extraJoker ?? false;
+    if (jokerRuleId === "einmal-pro-runde-plus-ein-zusatzjoker-pro-runde")
+      return roundExtraJokerCount === 0 || currentlyChecked;
     return extraJokerCount < 2 || currentlyChecked;
   }
 
@@ -687,10 +692,13 @@ export default function Tipps({ loaderData }: Route.ComponentProps) {
   const currentMatches = allMatches.filter((m) => m.roundId === currentRound?.id);
 
   // Joker counts derived from server-confirmed data (allMatches)
-  const hasExtraJoker = jokerRuleId === "einmal-pro-runde-plus-zwei-zusatzjoker";
+  const hasExtraJoker =
+    jokerRuleId === "einmal-pro-runde-plus-zwei-zusatzjoker" ||
+    jokerRuleId === "einmal-pro-runde-plus-ein-zusatzjoker-pro-runde";
   const jokerCount = allMatches.filter((m) => m.tips[0]?.joker).length;
   const roundJokerCount = currentMatches.filter((m) => m.tips[0]?.joker).length;
   const extraJokerCount = allMatches.filter((m) => m.tips[0]?.extraJoker).length;
+  const roundExtraJokerCount = currentMatches.filter((m) => m.tips[0]?.extraJoker).length;
   // "drei-joker-vorrunde-dann-einmal-pro-runde" pools its budget across the
   // first three rounds (the WM group stage) rather than per round.
   const vorrundeRoundIds = new Set(rounds.filter((r) => r.nr <= 3).map((r) => r.id));
@@ -765,6 +773,7 @@ export default function Tipps({ loaderData }: Route.ComponentProps) {
               vorrundeJokerCount={vorrundeJokerCount}
               hasExtraJoker={hasExtraJoker}
               extraJokerCount={extraJokerCount}
+              roundExtraJokerCount={roundExtraJokerCount}
             />
           </CardContent>
         </Card>

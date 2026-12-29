@@ -38,6 +38,12 @@ export const JOKER_RULES = [
       "Auf einen Tipp kann ein Joker gesetzt werden. Die Punkte dieses Tipps werden verdoppelt. Pro Runde kann maximal ein Joker gesetzt werden. Zusätzlich können im gesamten Turnier bis zu zwei zusätzliche Joker für je 1 Euro gekauft werden. Auf einen Tipp können nicht beide Joker gesetzt werden.",
   },
   {
+    value: "einmal-pro-runde-plus-ein-zusatzjoker-pro-runde" as const,
+    label: "Genau einmal pro Runde plus ein Zusatzjoker pro Runde",
+    description:
+      "Auf einen Tipp kann ein Joker gesetzt werden. Die Punkte dieses Tipps werden verdoppelt. Pro Runde kann maximal ein Joker gesetzt werden. Zusätzlich kann in jeder Runde ein Zusatzjoker für 1 Euro gekauft werden. Auf einen Tipp können nicht beide Joker gesetzt werden.",
+  },
+  {
     value: "drei-joker-vorrunde-dann-einmal-pro-runde" as const,
     label: "Drei Joker in der Vorrunde, danach einmal pro Runde",
     description:
