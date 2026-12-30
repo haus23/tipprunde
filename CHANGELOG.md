@@ -1,5 +1,13 @@
 # Changelog
 
+## v4.8.0
+
+[compare changes](https://github.com/haus23/tipprunde/compare/v4.7.0...v4.8.0)
+
+### 🚀 Enhancements
+
+- Joker rule for one extra joker per round ([b22ba33](https://github.com/haus23/tipprunde/commit/b22ba33))
+
 ## v4.7.0
 
 [compare changes](https://github.com/haus23/tipprunde/compare/v4.6.0...v4.7.0)
